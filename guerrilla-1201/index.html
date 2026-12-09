@@ -4377,11 +4377,12 @@ REA를 이용해서 ○○ 기능 추가해보자</code></pre>
 
   function loadState() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
-    catch (e) { return {}; }
+    catch (e) { console.warn('localStorage read failed:', e); return {}; }
   }
 
   function saveState(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) { console.warn('localStorage write failed:', e); }
   }
 
   function updateProgress() {
@@ -4460,9 +4461,12 @@ REA를 이용해서 ○○ 기능 추가해보자</code></pre>
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); }
+    catch (e) { console.warn('execCommand copy failed:', e); }
     document.body.removeChild(ta);
-    cb();
+    if (ok) cb();
+    else showToast('직접 선택 후 복사(⌘C)해 주세요');
   }
 
   // Q&A Category Filter
