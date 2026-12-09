@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="스위칭쇼츠 2기 공지방·사담방·프리미엄방 쇼츠대폭발 볼케이노맵(VolcanoMap) 활용 공식 7가지, 매일 5분 루틴, AI 명령어 5종, 30장 매뉴얼 요약 및 실전 스크린샷 18장 총정리">
+<meta property="og:type" content="article">
+<meta property="og:title" content="볼케이노맵(VolcanoMap) 쇼츠대폭발 활용법 총정리">
+<meta property="og:description" content="핵심 활용 공식 7가지 · 매일 5분 루틴 · AI/클코 명령어 5종 · 30장 매뉴얼 핵심 요약 · 12/04~12/09 원문 발언 & 실전 캡처 18장">
+<meta property="og:url" content="https://1pronano.github.io/orj-brief/volcano-map-guide/">
+<meta property="og:image" content="https://1pronano.github.io/orj-brief/volcano-map-guide/media/p_open1.jpg">
+<title>볼케이노맵(VolcanoMap) 쇼츠대폭발 활용법 총정리 (12/04~12/09 전수)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #fbfaf7;
+    --surface-3: #f1ede4;
+    --text: #1c1917;
+    --text-2: #44403c;
+    --text-3: #78716c;
+    --border: #e5e0d5;
+    --border-strong: #d6cfc0;
+    --accent: #ea580c;
+    --accent-soft: #fff7ed;
+    --accent-border: #fed7aa;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --purple: #7e22ce;
+    --purple-soft: #faf5ff;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+    --radius: 14px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #111215;
+    --surface: #181a1f;
+    --surface-2: #1f2228;
+    --surface-3: #262a32;
+    --text: #f3f4f6;
+    --text-2: #d1d5db;
+    --text-3: #9ca3af;
+    --border: #2c313c;
+    --border-strong: #3d4454;
+    --accent: #fb923c;
+    --accent-soft: rgba(251, 146, 60, 0.12);
+    --accent-border: rgba(251, 146, 60, 0.35);
+    --green: #4ade80;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --blue: #60a5fa;
+    --blue-soft: rgba(96, 165, 250, 0.12);
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.12);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top Sticky Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .search-wrap {
+    flex: 1 1 240px;
+    max-width: 420px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; color: var(--text-3); pointer-events: none;
+  }
+  .top-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    text-decoration: none;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+  /* Layout */
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static !important; }
+  }
+
+  /* Sidebar TOC */
+  .sidebar {
+    position: sticky;
+    top: 72px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .side-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    margin: 0 0 10px;
+  }
+  .toc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toc a {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .toc a:hover, .toc a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .side-divider {
+    height: 1px; background: var(--border); margin: 14px 0;
+  }
+  .quick-links {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .quick-links a {
+    font-size: 12.5px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .quick-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+    border: 1px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    padding: 4px 11px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    line-height: 1.28;
+    letter-spacing: -0.03em;
+  }
+  .hero-lead {
+    margin: 0 0 20px;
+    color: var(--text-2);
+    font-size: 15.5px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 780px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 3px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 34px;
+    scroll-margin-top: 76px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-sub {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  /* Core 7 Cards */
+  .core-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .core-grid { grid-template-columns: 1fr; }
+  }
+  .core-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .core-card.full { grid-column: 1 / -1; background: var(--accent-soft); border-color: var(--accent-border); }
+  .core-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px; border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .core-card h3 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.35; }
+  .core-card p, .core-card li { margin: 0; font-size: 14.5px; color: var(--text-2); }
+  .core-card ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+  /* Checklist */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chk-item:hover { border-color: var(--accent); }
+  .chk-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  .chk-item.done { opacity: 0.62; text-decoration: line-through; }
+
+  /* Prompts */
+  .prompt-list { display: flex; flex-direction: column; gap: 14px; }
+  .prompt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .prompt-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .prompt-head h4 { margin: 0; font-size: 15.5px; }
+  .prompt-when { font-size: 12px; color: var(--text-3); }
+  .prompt-desc { margin: 0 0 10px; font-size: 14px; color: var(--text-2); }
+  .prompt-code {
+    margin: 0;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .copy-btn {
+    flex: none;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px; font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--accent); color: #fff; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .b-green { background: var(--green-soft); color: var(--green); }
+  .b-blue { background: var(--blue-soft); color: var(--blue); }
+  .b-gray { background: var(--surface-3); color: var(--text-3); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+
+  /* Filter Bar for Timeline */
+  .filter-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Timeline Cards */
+  .tl-list { display: flex; flex-direction: column; gap: 18px; }
+  .tl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .tl-card.hidden { display: none; }
+  .tl-badges {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .room-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+  }
+  .room-gongji { background: var(--amber-soft); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent); }
+  .room-sadam { background: var(--blue-soft); color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+  .room-premium { background: var(--purple-soft); color: var(--purple); border: 1px solid color-mix(in srgb, var(--purple) 30%, transparent); }
+  .date-pill {
+    font-family: var(--font-mono);
+    font-size: 12.5px; color: var(--text-3); font-weight: 600;
+  }
+  .tl-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag {
+    font-size: 12px; color: var(--text-3);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 6px;
+  }
+  .sub-label {
+    font-size: 12px; font-weight: 800; color: var(--accent);
+    letter-spacing: 0.04em; margin-bottom: 6px;
+  }
+  .tl-summary {
+    background: var(--surface-2);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+  }
+  .tl-summary ul {
+    margin: 0; padding-left: 18px;
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 14.5px; color: var(--text);
+  }
+  .tl-summary code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--surface-3);
+    padding: 1px 6px; border-radius: 5px;
+  }
+
+  /* Screenshots */
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .shot {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface-2);
+    cursor: zoom-in;
+    transition: transform .15s, border-color .15s;
+  }
+  .shot:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .shot img {
+    width: 100%; height: 150px; object-fit: cover; display: block;
+    background: #111;
+  }
+  .shot figcaption {
+    padding: 7px 9px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+  .ev-note {
+    font-size: 13px; color: var(--text-3);
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Quote Details */
+  .quote-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .quote-box summary {
+    padding: 9px 14px;
+    font-size: 13.5px; font-weight: 700;
+    color: var(--text-2);
+    cursor: pointer;
+    user-select: none;
+  }
+  .quote-box summary:hover { color: var(--accent); }
+  .quote-list {
+    padding: 6px 14px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .quote-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 13px;
+  }
+  .quote-meta {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .q-time { font-family: var(--font-mono); color: var(--text-3); }
+  .q-who { font-weight: 800; color: var(--accent); }
+  .quote-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  /* Hook 10 Grid */
+  .hook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .hook-grid { grid-template-columns: 1fr; } }
+  .hook-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .hook-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 14.5px; }
+  .hook-num {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .hook-formula { font-size: 13.5px; color: var(--text-2); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0, 0, 0, 0.88);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    max-width: 92vw; max-height: 92vh;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .lb-inner img {
+    max-width: 90vw; max-height: 78vh;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+  .lb-cap {
+    color: #f3f4f6; font-size: 14px; text-align: center;
+    background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 999px;
+  }
+  .lb-nav {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.14); color: #fff;
+    border: none; border-radius: 50%; width: 46px; height: 46px;
+    font-size: 22px; cursor: pointer;
+  }
+  .lb-nav:hover { background: var(--accent); }
+  .lb-prev { left: 18px; }
+  .lb-next { right: 18px; }
+  .lb-close {
+    position: fixed; top: 18px; right: 20px;
+    background: rgba(255,255,255,0.16); color: #fff;
+    border: none; border-radius: 10px; padding: 8px 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .lb-close:hover { background: var(--accent); }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--text-3);
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-3);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>볼케이노맵 활용 백서</div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="search" placeholder="키워드 검색 (예: 기발한 비틀기, 장원영, 클코, #rank, 트리소나…)" oninput="applyFilters()">
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-primary" href="https://volcanoai.io/map" target="_blank" rel="noopener">🌋 볼케이노맵 열기</a>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 다크 모드</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-title">목차</div>
+    <ul class="toc">
+      <li><a href="#sec-core">1. 핵심 활용 공식 7가지</a></li>
+      <li><a href="#sec-routine">2. 매일 5분 루틴 체크리스트</a></li>
+      <li><a href="#sec-prompts">3. 실전 AI · 클코 명령어 5종</a></li>
+      <li><a href="#sec-manual">4. 공식 매뉴얼(30장) 핵심 요약</a></li>
+      <li><a href="#sec-timeline">5. 방별·날짜별 원문 전수 (12/04~09)</a></li>
+      <li><a href="#sec-hooks">6. 보너스: 후킹 10대 전략</a></li>
+    </ul>
+    <div class="side-divider"></div>
+    <div class="side-title">바로가기</div>
+    <div class="quick-links">
+      <a href="https://volcanoai.io/map" target="_blank" rel="noopener"><span>트래픽 지도 메인</span><span>↗</span></a>
+      <a href="https://volcanoai.io/map/#rank" target="_blank" rel="noopener"><span>잘되는 쇼츠 #rank</span><span>↗</span></a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="hero-eyebrow">스위칭쇼츠 2기 · 공지방 · 사담방 · 프리미엄방 전수 수집</div>
+      <h1>볼케이노맵(VolcanoMap) 쇼츠대폭발 활용법 총정리</h1>
+      <p class="hero-lead">
+        2026-12-04 첫 예고 및 12-05 BETA 공식 배포부터 2026-12-09 새벽 최신 발언('기발한 비틀기' 7종 시연)까지,
+        공지방·사담방·프리미엄방 3개 방에서 쇼츠대폭발님이 설명한 볼케이노맵 활용법과 실제 캡처 18장을 누락 없이 한눈에 정리했습니다.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">🚀 공식 배포일 (BETA)</div>
+          <div class="kpi-val">2026-12-05 02:44</div>
+          <div class="kpi-sub">전날 12/04 22:23 첫 예고 · 공지방 30장 매뉴얼</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">🔐 접속 · 로그인</div>
+          <div class="kpi-val">volcanoai.io/map</div>
+          <div class="kpi-sub">볼케이노 앱 등록 이메일 (비밀번호 불필요)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">🗂 수집 범위 (3개 방 전수)</div>
+          <div class="kpi-val">12/04 ~ 12/09 오전</div>
+          <div class="kpi-sub">공지방 1 · 사담방 3 · 프리미엄방 7 (총 11세션)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">🖼 실전 스크린샷</div>
+          <div class="kpi-val">원본 18장 수록</div>
+          <div class="kpi-sub">클릭 시 전체 화면 확대 · PC·모바일 쾌적 열람</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: CORE 7 -->
+    <section id="sec-core">
+      <div class="sec-head">
+        <h2>1. 쇼츠대폭발 핵심 활용 공식 7가지</h2>
+        <span class="sec-sub">3개 방 발언 전수에서 반복·강조된 본질만 압축</span>
+      </div>
+      <div class="core-grid">
+        <div class="core-card">
+          <span class="core-num">RULE 01</span>
+          <h3>다른 건 다 잊어도 「트래픽 지도」 하루 1회</h3>
+          <p>추측으로 아무 소재나 만들지 말고, 매일 업데이트되는 <strong>트래픽 지도</strong>에서 지금 사람이 몰리는 대상부터 확인하세요. 계속 보다 보면 터지는 패턴이 눈에 들어오고, 그 감각을 <strong>체득</strong>하는 것이 가장 중요합니다.</p>
+        </div>
+        <div class="core-card">
+          <span class="core-num">RULE 02</span>
+          <h3>각도(관점비틀기) + 꼬꼬무(연관 파도타기) + 기발한 비틀기</h3>
+          <p>단순 급등 영상 복제가 아닙니다. <strong>각도</strong>로 중복도를 피해 새 관점으로 들어가고, <strong>꼬꼬무 마인드맵</strong>으로 이어서 찾는 말까지 파도를 타며, 12/09 추가된 <strong>기발한 비틀기</strong>로 사고를 확장하세요.</p>
+        </div>
+        <div class="core-card">
+          <span class="core-num">RULE 03</span>
+          <h3>AI(AGY · 클코)에 주소 그대로 넣고 결에 맞게 뽑기</h3>
+          <p><code>volcanoai.io/map</code> 주소를 채팅창에 붙여넣거나 <code>jev-search + 볼케이노킷</code>으로 연결해 <em>"내 채널 결에 맞는 트래픽 지도 빈집 소재 추천해 줘"</em>라고 지시하세요. 맵 안에 <strong>프리셋 추천</strong>도 들어 있습니다.</p>
+        </div>
+        <div class="core-card">
+          <span class="core-num">RULE 04</span>
+          <h3>롱폼·쇼츠 무관 — 중요한 건 '구조와 감정선'</h3>
+          <p>쇼츠든 롱폼이든 상관없습니다. <strong>기발한 비틀기 5개를 하나로 묶어 '장원영 알쓸신잡 TOP 5' 롱폼</strong>으로 풀 수도 있고, <strong>고진감래 · 권선징악 · 비교·대결</strong> 감정선과 AI 카운팅(베스티 3색) 구조로 승부하세요.</p>
+        </div>
+        <div class="core-card">
+          <span class="core-num">RULE 05</span>
+          <h3>쇼츠 피드 침체기엔 '빈집 인물형 롱폼' 병행</h3>
+          <p>쇼츠 피드가 줄어든 채널이라도 <strong>기존 쇼츠는 절대 지우지 마세요.</strong> 트래픽 지도의 빈집 인물 소재를 골라 볼케이노 인물형 롱폼을 1~2일 1편 병행하고, 잘되는 쇼츠는 <code>volcanoai.io/map/#rank</code>에서 확인하세요.</p>
+        </div>
+        <div class="core-card">
+          <span class="core-num">RULE 06</span>
+          <h3>편집 잡도리 ↓ · 소재/재료 수급 + 음성(트리소나) ↑</h3>
+          <p>편집에 매달리지 말고 <strong>① 트래픽 지도 카테고리 선정 ② 자료(물증) 수급 잡도리 ③ 트리소나 음성 차별화 ④ 트래픽 소스 믹스</strong>에 힘을 쏟으세요. 영/드짜도 시의성 있는 것부터 진입합니다.</p>
+        </div>
+        <div class="core-card full">
+          <span class="core-num">RULE 07 · 12/09 04:56 한 줄 요약</span>
+          <h3>"한 줄 요약 : 남초 · 감정 · 믹스 · 쿠키"</h3>
+          <p>남성 시청자층(고단가·반응 강함) + 보편적 감정선(고진감래·권선징악·비교/대결) + 트래픽지도 검증 소스 믹스 + 볼케이노킷 사람 같은 쿠키 워밍업 루틴을 결합할 때 성과가 폭발합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DAILY ROUTINE -->
+    <section id="sec-routine">
+      <div class="sec-head">
+        <h2>2. 매일 5분 볼케이노맵 실전 루틴 체크리스트</h2>
+        <span class="sec-sub">공식 매뉴얼 28쪽 + 12/05~09 방장 실전 팁 결합 (체크 상태 자동 저장)</span>
+      </div>
+      <div class="checklist" id="routineList">
+        <label class="chk-item"><input type="checkbox" data-chk="r1"><span><strong>Step 1. 트래픽 지도 열기</strong> — <code>volcanoai.io/map</code> 접속(볼케이노 MCP 등록 이메일) → 오른쪽 위 빨간 점 갱신 시각 확인 → 추세 <strong>«▲ 올라가는 중»</strong> 클릭</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="r2"><span><strong>Step 2. 내 분야 좁히기</strong> — 분야 탭(인물·사건·작품·밈·형식) 선택 → 대상 카드의 <strong>«왜 지금»</strong>과 7일 그래프(우상향) 확인</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="r3"><span><strong>Step 3. 빈집·들어갈 만함 각도 고르기</strong> — 각도 6개 중 <strong>빈집(3개 이하)</strong> 또는 <strong>들어갈 만함(4~9개)</strong> 선택 (붐빔 10개+는 패스)</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="r4"><span><strong>Step 4. 마인드맵 & 기발한 비틀기 펼치기</strong> — <strong>마인드맵 펼치기</strong> 클릭 → 수요 크고 경쟁 3개 이하인 빈집 칸 + <strong>기발한 비틀기</strong> 확인 (롱폼이면 5개 묶어 TOP 5 기획)</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="r5"><span><strong>Step 5. 재료 수급 + 음성 차별화 제작</strong> — 링크 복사 → 자료·물증 수급 집중 → 트리소나 음성 + 후킹 10대 전략 적용 후 즉시 업로드</span></label>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROMPTS -->
+    <section id="sec-prompts">
+      <div class="sec-head">
+        <h2>3. 바로 복사해 쓰는 AI · 클코 연동 명령어 5종</h2>
+        <span class="sec-sub">쇼츠대폭발님 카톡방 직접 안내 기반</span>
+      </div>
+      <div class="prompt-list">
+        
+        <div class="prompt-card" data-search="① 볼케이노맵 주소 직접 투입 (agy · 클로드 코드) 볼케이노맵 웹 주소를 그대로 채팅창에 주고 내 채널 결에 맞는 소재를 고르게 하는 기본 명령. https://volcanoai.io/map 에 들어가서 지금 트래픽 지도(▲ 올라가는 중 · 빈집/들어갈 만함)를 확인해 줘.
+우리 채널(주제: [내 채널 주제/예시 url]) 결에 가장 잘 맞는 롱폼/쇼츠 소재 3개를 골라 각도(관점비틀기)와 추천 프리셋까지 정리하고, 1순위 소재로 제작 설계해 줘.">
+          <div class="prompt-head">
+            <div>
+              <h4>① 볼케이노맵 주소 직접 투입 (AGY · 클로드 코드)</h4>
+              <span class="prompt-when">출처: 12/07 04:03 프리미엄방</span>
+            </div>
+            <button class="copy-btn" onclick="copyText(this, 'prompt-1')">📋 복사</button>
+          </div>
+          <p class="prompt-desc">볼케이노맵 웹 주소를 그대로 채팅창에 주고 내 채널 결에 맞는 소재를 고르게 하는 기본 명령.</p>
+          <pre class="prompt-code" id="prompt-1">https://volcanoai.io/map 에 들어가서 지금 트래픽 지도(▲ 올라가는 중 · 빈집/들어갈 만함)를 확인해 줘.
+우리 채널(주제: [내 채널 주제/예시 URL]) 결에 가장 잘 맞는 롱폼/쇼츠 소재 3개를 골라 각도(관점비틀기)와 추천 프리셋까지 정리하고, 1순위 소재로 제작 설계해 줘.</pre>
+        </div>
+        
+
+        <div class="prompt-card" data-search="② 클로드 코드(클코) + jev-search + 볼케이노킷 연동 추천 클코에서도 볼케이노맵을 그대로 연동해 내 채널 결에 맞는 트래픽 지도 소재를 자동 추천받는 명령. jev-search + 볼케이노킷으로 https://volcanoai.io/map 트래픽 지도를 확인해서,
+내가 운영하는 채널([채널 주소 또는 분야])이랑 결이 맞는 소재 중 지금 트래픽 지도에 있는 빈집/들어갈 만함 소재만 골라 우선순위 표로 추천해 줘!">
+          <div class="prompt-head">
+            <div>
+              <h4>② 클로드 코드(클코) + jev-search + 볼케이노킷 연동 추천</h4>
+              <span class="prompt-when">출처: 12/08 18:26 프리미엄방</span>
+            </div>
+            <button class="copy-btn" onclick="copyText(this, 'prompt-2')">📋 복사</button>
+          </div>
+          <p class="prompt-desc">클코에서도 볼케이노맵을 그대로 연동해 내 채널 결에 맞는 트래픽 지도 소재를 자동 추천받는 명령.</p>
+          <pre class="prompt-code" id="prompt-2">jev-search + 볼케이노킷으로 https://volcanoai.io/map 트래픽 지도를 확인해서,
+내가 운영하는 채널([채널 주소 또는 분야])이랑 결이 맞는 소재 중 지금 트래픽 지도에 있는 빈집/들어갈 만함 소재만 골라 우선순위 표로 추천해 줘!</pre>
+        </div>
+        
+
+        <div class="prompt-card" data-search="③ 기발한 비틀기 → 롱폼 top 5 묶기 기획 단일 쇼츠로 끝내지 않고, 트래픽 인물의 &#x27;기발한 비틀기&#x27; 빈집 각도 5개를 한 편의 롱폼으로 엮는 방식. 볼케이노맵 트래픽 지도에서 [대상 인물/주제]의 &#x27;기발한 비틀기&#x27; 빈집 각도 5개를 묶어서
+&#x27;[대상] 알쓸신잡 top 5&#x27; 구조의 롱폼 기획안을 짜 줘.
+편집 잡도리보다 5개 각도별 실제 물증 자료(기사·영상·데이터) 수급 목록부터 먼저 확보하고, 트리소나 음성 톤에 맞춰 말맛 대본을 작성해 줘.">
+          <div class="prompt-head">
+            <div>
+              <h4>③ 기발한 비틀기 → 롱폼 TOP 5 묶기 기획</h4>
+              <span class="prompt-when">출처: 12/09 02:24 프리미엄방 (장원영 알쓸신잡 예시)</span>
+            </div>
+            <button class="copy-btn" onclick="copyText(this, 'prompt-3')">📋 복사</button>
+          </div>
+          <p class="prompt-desc">단일 쇼츠로 끝내지 않고, 트래픽 인물의 &#x27;기발한 비틀기&#x27; 빈집 각도 5개를 한 편의 롱폼으로 엮는 방식.</p>
+          <pre class="prompt-code" id="prompt-3">볼케이노맵 트래픽 지도에서 [대상 인물/주제]의 &#x27;기발한 비틀기&#x27; 빈집 각도 5개를 묶어서
+&#x27;[대상] 알쓸신잡 TOP 5&#x27; 구조의 롱폼 기획안을 짜 줘.
+편집 잡도리보다 5개 각도별 실제 물증 자료(기사·영상·데이터) 수급 목록부터 먼저 확보하고, 트리소나 음성 톤에 맞춰 말맛 대본을 작성해 줘.</pre>
+        </div>
+        
+
+        <div class="prompt-card" data-search="④ 쇼츠 침체기 돌파 — 기존 쇼츠 유지 + 빈집 인물형 롱폼 병행 쇼츠 피드가 줄어든 채널에서 기존 영상을 삭제하지 않고 트래픽 지도 빈집 인물형 롱폼을 투입하는 공식. https://volcanoai.io/map 트래픽 지도에서 지금 검색·조회 수요는 높은데 영상 수가 3개 이하(빈집)인 인물 소재를 찾아 줘.
+기존 쇼츠는 삭제하지 않고 그대로 둔 채, 이 빈집 인물로 볼케이노 인물형 롱폼 1편을 제작할 수 있게 시의성 이유·비틀기 각도·자료 출처를 정리해 줘.">
+          <div class="prompt-head">
+            <div>
+              <h4>④ 쇼츠 침체기 돌파 — 기존 쇼츠 유지 + 빈집 인물형 롱폼 병행</h4>
+              <span class="prompt-when">출처: 12/08 17:46 프리미엄방</span>
+            </div>
+            <button class="copy-btn" onclick="copyText(this, 'prompt-4')">📋 복사</button>
+          </div>
+          <p class="prompt-desc">쇼츠 피드가 줄어든 채널에서 기존 영상을 삭제하지 않고 트래픽 지도 빈집 인물형 롱폼을 투입하는 공식.</p>
+          <pre class="prompt-code" id="prompt-4">https://volcanoai.io/map 트래픽 지도에서 지금 검색·조회 수요는 높은데 영상 수가 3개 이하(빈집)인 인물 소재를 찾아 줘.
+기존 쇼츠는 삭제하지 않고 그대로 둔 채, 이 빈집 인물로 볼케이노 인물형 롱폼 1편을 제작할 수 있게 시의성 이유·비틀기 각도·자료 출처를 정리해 줘.</pre>
+        </div>
+        
+
+        <div class="prompt-card" data-search="⑤ 트래픽지도 소스 믹스 + ai 카운팅 비틀기 트래픽 도는 여러 쇼츠 소스를 섞거나, ai가 직접 세어 주는 데이터형 &#x27;기발한 비틀기&#x27;로 차별화. 볼케이노맵 트래픽 지도에서 확인된 [대상]의 인기 쇼츠 소스들을 수집해서 중복도를 피한 새 구조(비교·대결 / 순위 top 5 / ai 카운팅 비틀기)로 믹스 기획해 줘.
+고진감래·권선징악·비교 대결 감정선을 살리고, 초반 3초는 아래 후킹 10대 전략 중 가장 강한 1가지를 적용해 줘.">
+          <div class="prompt-head">
+            <div>
+              <h4>⑤ 트래픽지도 소스 믹스 + AI 카운팅 비틀기</h4>
+              <span class="prompt-when">출처: 12/09 04:02 · 04:44 프리미엄방 (베스티 3색 / 빠꼼이 믹스)</span>
+            </div>
+            <button class="copy-btn" onclick="copyText(this, 'prompt-5')">📋 복사</button>
+          </div>
+          <p class="prompt-desc">트래픽 도는 여러 쇼츠 소스를 섞거나, AI가 직접 세어 주는 데이터형 &#x27;기발한 비틀기&#x27;로 차별화.</p>
+          <pre class="prompt-code" id="prompt-5">볼케이노맵 트래픽 지도에서 확인된 [대상]의 인기 쇼츠 소스들을 수집해서 중복도를 피한 새 구조(비교·대결 / 순위 TOP 5 / AI 카운팅 비틀기)로 믹스 기획해 줘.
+고진감래·권선징악·비교 대결 감정선을 살리고, 초반 3초는 아래 후킹 10대 전략 중 가장 강한 1가지를 적용해 줘.</pre>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- SECTION 4: OFFICIAL MANUAL SUMMARY -->
+    <section id="sec-manual">
+      <div class="sec-head">
+        <h2>4. 공지방 공식 매뉴얼(30장) 핵심 구조 압축판</h2>
+        <span class="sec-sub">2026-12-05 공지방 첨부 <code>볼케이노맵_매뉴얼_카톡공유용.html</code> 정본 요약</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>화면 메뉴 (5가지)</th>
+              <th>핵심 기능 & 기준</th>
+              <th>이럴 때 바로 사용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 트래픽 지도</strong><br><span class="badge b-green">매일 1순위</span></td>
+              <td>이번 주 터진 영상을 같은 사람·작품·사건으로 묶어 <strong>왜 지금 뜨는지 · 각도 6개(빈집 실측) · 꼬꼬무 마인드맵 · 기발한 비틀기 · 먹힌 각도 공식</strong>을 한눈에 제공</td>
+              <td>오늘 무엇을 만들지 고를 때, 중복도를 피한 관점 비틀기가 필요할 때</td>
+            </tr>
+            <tr>
+              <td><strong>2. 누운 영상</strong></td>
+              <td>조회 <strong>100만 회+</strong> 검증됐고 올린 지 90일 지났으며 지금 <strong>시간당 100회 이하</strong>로 조용한 영상</td>
+              <td>재미가 이미 검증된 소재를 이번 주 먹힌 각도 공식으로 부활시킬 때</td>
+            </tr>
+            <tr>
+              <td><strong>3. 뉴스·검색 소재</strong></td>
+              <td>검색 순위에 올랐는데 관련 쇼츠 경쟁이 적은 소재. <strong>쇼츠 3편(①무슨 일 ②왜 ③지금은) + 롱폼 1편 제목</strong>까지 자동 제안</td>
+              <td>오늘 뉴스/이슈로 빠르게 선점할 때 (<em>«단정 금지·신고 주의»</em> 배지 소재는 확인된 사실만 작성)</td>
+            </tr>
+            <tr>
+              <td><strong>4. 쇼츠</strong></td>
+              <td>최근 8일 내 그 채널 평소(중간값)의 <strong>3배 이상</strong> 터진 쇼츠 (형식·분야·평소 대비 순 정렬 · <code>#rank</code> 연동)</td>
+              <td>조회수 절대치보다 '평소 몇 배 터졌는지'로 포맷·소재력을 검증할 때</td>
+            </tr>
+            <tr>
+              <td><strong>5. 롱폼</strong></td>
+              <td>쇼츠와 동일 기준(8일 내 평소 3배+) + <strong>«작은 채널만(구독 10만 이하)»</strong> 필터 제공</td>
+              <td>소형 채널이 롱폼으로 터뜨린 레퍼런스를 찾을 때</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>배지 / 추세 구분</th>
+              <th>정확한 판정 기준 (매뉴얼 13쪽)</th>
+              <th>행동 지침</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-green">빈집</span></td>
+              <td>같은 각도(또는 이번 주 꼬꼬무) 쇼츠 <strong>3개 이하</strong></td>
+              <td>최우선 진입 — 먼저 올리면 선점 기회</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">들어갈 만함</span></td>
+              <td>같은 각도 쇼츠 <strong>4~9개</strong></td>
+              <td>각도를 살짝 더 비틀거나 소스 믹스로 진입</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-gray">붐빔</span> / <span class="badge b-gray">조용함</span></td>
+              <td>붐빔: <strong>10개 이상</strong> / 조용함(꼬꼬무): 시간당 조회 합 100 미만</td>
+              <td>붐빔이면 다른 각도나 «이어지는 대상» 카드로 이동</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">▲ 올라가는 중</span></td>
+              <td>최근 24시간 시간당 조회 속도가 앞 48시간의 <strong>1.3배 이상</strong></td>
+              <td>가장 먼저 볼 추세 (▼ 꺾이는 중 = 0.6배 이하 / 막 올라옴 = 신규)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FULL TIMELINE -->
+    <section id="sec-timeline">
+      <div class="sec-head">
+        <h2>5. 방별 · 날짜별 쇼츠대폭발 원문 & 실전 스크린샷 전수 (12/04~12/09)</h2>
+        <span class="sec-sub" id="matchCount">총 11개 세션 표시 중</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all" onclick="setRoomFilter('all', this)">전체 (11)</button>
+          <button class="chip" data-filter="gongji" onclick="setRoomFilter('gongji', this)">📢 공지방 (1)</button>
+          <button class="chip" data-filter="sadam" onclick="setRoomFilter('sadam', this)">💬 사담방 (3)</button>
+          <button class="chip" data-filter="premium" onclick="setRoomFilter('premium', this)">👑 프리미엄방 (7)</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" onclick="toggleAllQuotes(true)">원문 모두 펼치기</button>
+          <button class="btn" onclick="toggleAllQuotes(false)">원문 모두 접기</button>
+        </div>
+      </div>
+
+      <div class="tl-list" id="timelineList">
+        
+        <article class="tl-card" id="e1" data-room="premium" data-search="2026-12-04 (금) 22:23 ~ 22:28 프리미엄방 볼케이노맵 최초 티저 공개 — &#x27;비틀기 + 꼬꼬무&#x27; 기획 의도 최초예고 관점비틀기 꼬꼬무 기획의도 소재가 중요하다고 늘 강조해 온 만큼, 단순 급등 영상 리스트가 아니라 &lt;strong&gt;비틀기(관점 차별화) + 꼬꼬무(연관 파도타기)&lt;/strong&gt;까지 담은 도구로 직접 개발. 예시 시연: &lt;em&gt;&#x27;보석으로 풀려난 연예인의 행보&#x27;&lt;/em&gt;처럼 지금 뜨는 인물/사건 트래픽에 비틀기 각도를 얹어 제작. 곧 배포해드릴 볼케이노맵도 거의 다 만들어 갑니다
+맨날 제가 소재가 중요하다 그러면서 만들어 드리지 못한 것 같아서
+비틀기 + 꼬꼬무
+단순 급등 영상이 아니에요
+리스트업은 하되 꼬꼬무랑 비틀기까지 다 들어갑니다 예를 들면 보석으로 풀려난 연예인의 행보
+이런식으로 만들 수 있는 거죠 소재를 더 고민해보시면 되는데 제가 최대한 빠르게 배포해 드릴게요!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-04 (금) · 22:23 ~ 22:28</span>
+            </div>
+            <h3 class="tl-title">볼케이노맵 최초 티저 공개 — &#x27;비틀기 + 꼬꼬무&#x27; 기획 의도</h3>
+            <div class="tag-row"><span class="tag">#최초예고</span><span class="tag">#관점비틀기</span><span class="tag">#꼬꼬무</span><span class="tag">#기획의도</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li>소재가 중요하다고 늘 강조해 온 만큼, 단순 급등 영상 리스트가 아니라 <strong>비틀기(관점 차별화) + 꼬꼬무(연관 파도타기)</strong>까지 담은 도구로 직접 개발.</li><li>예시 시연: <em>'보석으로 풀려난 연예인의 행보'</em>처럼 지금 뜨는 인물/사건 트래픽에 비틀기 각도를 얹어 제작.</li></ul>
+          </div>
+          <div class="shot-grid"><figure class="shot" data-img-key="p_teaser1" onclick="openLightbox('p_teaser1')"><img src="media/p_teaser1.jpg" decoding="async" alt="12/04 22:24 · 첫 티저 — 비틀기 + 꼬꼬무 화면" loading="lazy"><figcaption>12/04 22:24 · 첫 티저 — 비틀기 + 꼬꼬무 화면</figcaption></figure><figure class="shot" data-img-key="p_teaser2" onclick="openLightbox('p_teaser2')"><img src="media/p_teaser2.jpg" decoding="async" alt="12/04 22:25 · 예시 — 보석으로 풀려난 연예인의 행보" loading="lazy"><figcaption>12/04 22:25 · 예시 — 보석으로 풀려난 연예인의 행보</figcaption></figure></div>
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (3묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">22:23</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">곧 배포해드릴 볼케이노맵도 거의 다 만들어 갑니다<br>맨날 제가 소재가 중요하다 그러면서 만들어 드리지 못한 것 같아서<br>비틀기 + 꼬꼬무<br>단순 급등 영상이 아니에요<br>리스트업은 하되 꼬꼬무랑 비틀기까지 다 들어갑니다</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">22:25</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">예를 들면 보석으로 풀려난 연예인의 행보<br>이런식으로 만들 수 있는 거죠</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">22:28</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">소재를 더 고민해보시면 되는데 제가 최대한 빠르게 배포해 드릴게요!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e2" data-room="sadam" data-search="2026-12-04 (금) 23:21 ~ 23:26 사담방 사담방 예고 — 매일 브리핑 약속 &amp; 실행·선점 강조 최초예고 관점비틀기 꼬꼬무 실행력 공식 오픈 3시간 전, 사담방에 볼케이노맵 제작 소식과 스크린샷 2장(이강인 꼬꼬무 등)을 선공개. 핵심 구조는 &lt;strong&gt;관점비틀기 + 꼬꼬무&lt;/strong&gt;이며, 매일 소재를 브리핑해 줄 테니 &lt;strong&gt;빠르게 선점하고 무조건 실행&lt;/strong&gt;하라고 강조. 자, 여러분 빨리 영상 만들러 가시고 소재 찾으러 가세요
+지금 여러분들에게 배포해 드릴려고 볼케이노맵 서비스도 만들고 있으니 얼른 가셔서 소재 찾으시고 영상 제작하셔요! [볼케이노맵 스샷 2장 첨부]
+관점비틀기 + 꼬꼬무입니다 소재까지 매일 매일 브리핑해드릴테니 무조건 실행하세요
+빠르게 움직이고 선점하시고 실행하셔서 성과 내셔야 합니다!!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-sadam">💬 사담방</span>
+              <span class="date-pill">2026-12-04 (금) · 23:21 ~ 23:26</span>
+            </div>
+            <h3 class="tl-title">사담방 예고 — 매일 브리핑 약속 &amp; 실행·선점 강조</h3>
+            <div class="tag-row"><span class="tag">#최초예고</span><span class="tag">#관점비틀기</span><span class="tag">#꼬꼬무</span><span class="tag">#실행력</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li>공식 오픈 3시간 전, 사담방에 볼케이노맵 제작 소식과 스크린샷 2장(이강인 꼬꼬무 등)을 선공개.</li><li>핵심 구조는 <strong>관점비틀기 + 꼬꼬무</strong>이며, 매일 소재를 브리핑해 줄 테니 <strong>빠르게 선점하고 무조건 실행</strong>하라고 강조.</li></ul>
+          </div>
+          
+          <div class="ev-note">ℹ️ 사담방 23:24 첨부 사진 2장은 서버 원본 미보관(대화 기록상 이강인 꼬꼬무 스샷으로 확인됨).</div>
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (3묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">23:21~23:22</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">자, 여러분 빨리 영상 만들러 가시고 소재 찾으러 가세요<br>지금 여러분들에게 배포해 드릴려고 볼케이노맵 서비스도 만들고 있으니 얼른 가셔서 소재 찾으시고 영상 제작하셔요!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">23:24</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">[볼케이노맵 스샷 2장 첨부]<br>관점비틀기 + 꼬꼬무입니다</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">23:25~23:26</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">소재까지 매일 매일 브리핑해드릴테니 무조건 실행하세요<br>빠르게 움직이고 선점하시고 실행하셔서 성과 내셔야 합니다!!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e3" data-room="premium" data-search="2026-12-05 (토) 02:23 ~ 02:53 프리미엄방 새벽반 선물 공개 — 각도(관점비틀기)·꼬꼬무 정의 &amp; 카리나 실전 각도기 정식오픈 각도기 마인드맵 카리나예시 공식 용어 정의: &lt;strong&gt;각도 = 관점 차별화 / 비틀기&lt;/strong&gt;, &lt;strong&gt;꼬꼬무 = 연관 파도 타기&lt;/strong&gt;. &lt;strong&gt;트래픽 지도&lt;/strong&gt;와 &lt;strong&gt;마인드맵&lt;/strong&gt;을 적극 활용해 소재 고민을 끝내라고 안내. 카리나 산타 복장 직캠 트래픽 화면을 직접 보여 주며, 핫한 트래픽에 &lt;strong&gt;&#x27;각도기(관점비틀기)&#x27;&lt;/strong&gt;를 대입해 들어가는 실전 예시 시연. 새벽반 선물 나갑니다! 배포는 다 되었고, 매뉴얼도 거의 다 됐습니다!
+진짜 고민 많이 해서 만들었습니다 ㅠㅠ
+그놈의 소재…. 중요하다고 침이 마르도록 말했던 소재…. 카이저 소제.. 각도는 (관점차별화/비틀기)
+꼬꼬무는 (연관 파도 타기)
+입니다! 소재 고민되실때 잘 활용해보세요!
+트래픽 지도 적극 활용해보세요! 마인드맵이랑요! 이런 각도기입니다(관점비틀기)
+이런식으로 풀어내시면 좋아요
+지금 카리나 산타 복장이 완전 핫하기 때문에 이런 식으로 들어가는 거예요">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-05 (토) · 02:23 ~ 02:53</span>
+            </div>
+            <h3 class="tl-title">새벽반 선물 공개 — 각도(관점비틀기)·꼬꼬무 정의 &amp; 카리나 실전 각도기</h3>
+            <div class="tag-row"><span class="tag">#정식오픈</span><span class="tag">#각도기</span><span class="tag">#마인드맵</span><span class="tag">#카리나예시</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li>공식 용어 정의: <strong>각도 = 관점 차별화 / 비틀기</strong>, <strong>꼬꼬무 = 연관 파도 타기</strong>.</li><li><strong>트래픽 지도</strong>와 <strong>마인드맵</strong>을 적극 활용해 소재 고민을 끝내라고 안내.</li><li>카리나 산타 복장 직캠 트래픽 화면을 직접 보여 주며, 핫한 트래픽에 <strong>'각도기(관점비틀기)'</strong>를 대입해 들어가는 실전 예시 시연.</li></ul>
+          </div>
+          <div class="shot-grid"><figure class="shot" data-img-key="p_open1" onclick="openLightbox('p_open1')"><img src="media/p_open1.jpg" decoding="async" alt="12/05 02:25 · 새벽반 선물 공개 ① 트래픽 지도" loading="lazy"><figcaption>12/05 02:25 · 새벽반 선물 공개 ① 트래픽 지도</figcaption></figure><figure class="shot" data-img-key="p_open2" onclick="openLightbox('p_open2')"><img src="media/p_open2.jpg" decoding="async" alt="12/05 02:25 · 새벽반 선물 공개 ② 쇼츠 트렌드" loading="lazy"><figcaption>12/05 02:25 · 새벽반 선물 공개 ② 쇼츠 트렌드</figcaption></figure><figure class="shot" data-img-key="p_open3" onclick="openLightbox('p_open3')"><img src="media/p_open3.jpg" decoding="async" alt="12/05 02:25 · 새벽반 선물 공개 ③ 꼬꼬무(연관 파도타기)" loading="lazy"><figcaption>12/05 02:25 · 새벽반 선물 공개 ③ 꼬꼬무(연관 파도타기)</figcaption></figure><figure class="shot" data-img-key="p_karina" onclick="openLightbox('p_karina')"><img src="media/p_karina.jpg" decoding="async" alt="12/05 02:52 · 카리나 산타 복장 관점비틀기(각도기)" loading="lazy"><figcaption>12/05 02:52 · 카리나 산타 복장 관점비틀기(각도기)</figcaption></figure></div>
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (4묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">02:23~02:24</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">새벽반 선물 나갑니다! 배포는 다 되었고, 매뉴얼도 거의 다 됐습니다!<br>진짜 고민 많이 해서 만들었습니다 ㅠㅠ<br>그놈의 소재…. 중요하다고 침이 마르도록 말했던 소재…. 카이저 소제..</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:26</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">각도는 (관점차별화/비틀기)<br>꼬꼬무는 (연관 파도 타기)<br>입니다!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:45~02:46</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">소재 고민되실때 잘 활용해보세요!<br>트래픽 지도 적극 활용해보세요! 마인드맵이랑요!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:52~02:53</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">이런 각도기입니다(관점비틀기)<br>이런식으로 풀어내시면 좋아요<br>지금 카리나 산타 복장이 완전 핫하기 때문에 이런 식으로 들어가는 거예요</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e4" data-room="gongji" data-search="2026-12-05 (토) 02:44 공지방 📢 볼케이노맵 beta 공식 오픈 &amp; 30장 사용 매뉴얼 배포 공식배포 로그인방법 공식매뉴얼 소재순서28쪽 &lt;strong&gt;최초 공식 배포 시점&lt;/strong&gt;: &lt;code&gt;https://volcanoai.io/map&lt;/code&gt; 오픈. 로그인 방법: &lt;strong&gt;볼케이노 앱에 등록한 이메일(2기 수강생 전용)&lt;/strong&gt;만 입력 (비밀번호 불필요, 열람 동의 체크). 공지방 첨부 파일 &lt;code&gt;볼케이노맵_매뉴얼_카톡공유용.html&lt;/code&gt; (총 30장 · 실제 화면 캡처 23장) 배포 — &lt;strong&gt;처음은 4쪽부터, 소재 고르는 순서는 28쪽&lt;/strong&gt; 참고. @all
+📢 볼케이노맵 beta를 열었습니다!
+제가 소재를 찾을 때 쓰는 방식과 생각의 흐름을 그대로 옮겨 담았습니다
+🔗 volcanoai.io/map
+볼케이노 앱에 등록한 이메일로 들어오세요!
+✅ 처음이시면 첨부한 매뉴얼 4쪽부터 보세요
+소재 고르는 순서는 28쪽에 정리했습니다
+막히는 부분 있으면 언제든 말씀해주세요!! 볼케이노맵_매뉴얼_카톡공유용.html (5.0mb · 총 30장 · 실제 화면 캡처 23장)">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-gongji">📢 공지방</span>
+              <span class="date-pill">2026-12-05 (토) · 02:44</span>
+            </div>
+            <h3 class="tl-title">📢 볼케이노맵 BETA 공식 오픈 &amp; 30장 사용 매뉴얼 배포</h3>
+            <div class="tag-row"><span class="tag">#공식배포</span><span class="tag">#로그인방법</span><span class="tag">#공식매뉴얼</span><span class="tag">#소재순서28쪽</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li><strong>최초 공식 배포 시점</strong>: <code>https://volcanoai.io/map</code> 오픈.</li><li>로그인 방법: <strong>볼케이노 앱에 등록한 이메일(2기 수강생 전용)</strong>만 입력 (비밀번호 불필요, 열람 동의 체크).</li><li>공지방 첨부 파일 <code>볼케이노맵_매뉴얼_카톡공유용.html</code> (총 30장 · 실제 화면 캡처 23장) 배포 — <strong>처음은 4쪽부터, 소재 고르는 순서는 28쪽</strong> 참고.</li></ul>
+          </div>
+          
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (2묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">02:44</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">@all<br>📢 볼케이노맵 BETA를 열었습니다!<br>제가 소재를 찾을 때 쓰는 방식과 생각의 흐름을 그대로 옮겨 담았습니다<br>🔗 volcanoai.io/map<br>볼케이노 앱에 등록한 이메일로 들어오세요!<br>✅ 처음이시면 첨부한 매뉴얼 4쪽부터 보세요<br>소재 고르는 순서는 28쪽에 정리했습니다<br>막히는 부분 있으면 언제든 말씀해주세요!!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:44</span><span class="q-who">첨부파일</span></div><div class="quote-text">볼케이노맵_매뉴얼_카톡공유용.html (5.0MB · 총 30장 · 실제 화면 캡처 23장)</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e5" data-room="sadam" data-search="2026-12-06 (일) 20:28 ~ 20:29 사담방 · 프리미엄방 동시 공지 12월 6일자 트래픽 지도 업데이트 공지 (사담방 20:28 · 프리미엄방 20:29) 일일업데이트 트래픽지도 사담방과 프리미엄방 양쪽에 12월 6일자 트래픽 지도 업데이트 소식을 동시 공지하며 즉각 제작·업로드 독려. @all
+12월 6일자 업데이트 됐습니다!
+여러분 volcanoai.io/map 접속해서 트래픽 지도 확인하시고 제작해서 올리세요!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-sadam">💬 사담방 · 프리미엄방 동시 공지</span>
+              <span class="date-pill">2026-12-06 (일) · 20:28 ~ 20:29</span>
+            </div>
+            <h3 class="tl-title">12월 6일자 트래픽 지도 업데이트 공지 (사담방 20:28 · 프리미엄방 20:29)</h3>
+            <div class="tag-row"><span class="tag">#일일업데이트</span><span class="tag">#트래픽지도</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li>사담방과 프리미엄방 양쪽에 12월 6일자 트래픽 지도 업데이트 소식을 동시 공지하며 즉각 제작·업로드 독려.</li></ul>
+          </div>
+          
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (1묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">20:28 (사담방) / 20:29 (프리미엄방)</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">@all<br>12월 6일자 업데이트 됐습니다!<br>여러분 volcanoai.io/map 접속해서 트래픽 지도 확인하시고 제작해서 올리세요!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e6" data-room="premium" data-search="2026-12-07 (월) 04:03 ~ 04:14 프리미엄방 ai 채팅창 주소 붙여넣기 연동법 · 영/드짜 시의성 · 프리셋 추천 · 롱폼 적용 ai연동 영드짜 프리셋추천 롱폼적용 &lt;strong&gt;영/드짜 진입법&lt;/strong&gt;: 아무 작품이나 만들지 말고, &lt;strong&gt;볼케이노맵에서 시의성 있는 것&lt;/strong&gt;을 보고 진입. &lt;strong&gt;ai 채팅창 활용법&lt;/strong&gt;: &lt;code&gt;volcanoai.io/map&lt;/code&gt; 주소 자체를 채팅창에 붙여넣고 &lt;em&gt;&#x27;내 롱폼/쇼츠 결에 맞게 골라서 만들어 달라&#x27;&lt;/em&gt;고 주문 (디테일 주문 필수). 볼케이노맵 안에 &lt;strong&gt;프리셋 추천 기능&lt;/strong&gt;도 탑재되어 있으며, 유라짱 프리셋과 함께 활용 가능. 쇼츠뿐 아니라 &lt;strong&gt;롱폼도 트래픽 지도에서 소재 선정&lt;/strong&gt; 후 진입 권장. 그리고 여러분 볼케이노맵에서 시의성 있는 걸 보고 영/드짜를 들어가세요
+지금 그 부분도 업데이트 시키고 있습니다 볼케이노맵 주소 자체를 채팅창에 붙여넣기 하시고
+여기서 여러분들이 하시는 롱폼/쇼츠 결에 맞게 골라서 만들어 달라고 해보세요 (물론 여기서 디테일한 주문이 들어가야 하지만)
+이미 유라짱님이 프리셋을 대거 배포해 주셨고
+볼케이노맵에도 프리셋 추천이 들어가 있습니다! 잘풀리는하루님! 롱폼도 트래픽 지도 보시고 소재 선정해서 들어가보세요!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-07 (월) · 04:03 ~ 04:14</span>
+            </div>
+            <h3 class="tl-title">AI 채팅창 주소 붙여넣기 연동법 · 영/드짜 시의성 · 프리셋 추천 · 롱폼 적용</h3>
+            <div class="tag-row"><span class="tag">#AI연동</span><span class="tag">#영드짜</span><span class="tag">#프리셋추천</span><span class="tag">#롱폼적용</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li><strong>영/드짜 진입법</strong>: 아무 작품이나 만들지 말고, <strong>볼케이노맵에서 시의성 있는 것</strong>을 보고 진입.</li><li><strong>AI 채팅창 활용법</strong>: <code>volcanoai.io/map</code> 주소 자체를 채팅창에 붙여넣고 <em>'내 롱폼/쇼츠 결에 맞게 골라서 만들어 달라'</em>고 주문 (디테일 주문 필수).</li><li>볼케이노맵 안에 <strong>프리셋 추천 기능</strong>도 탑재되어 있으며, 유라짱 프리셋과 함께 활용 가능.</li><li>쇼츠뿐 아니라 <strong>롱폼도 트래픽 지도에서 소재 선정</strong> 후 진입 권장.</li></ul>
+          </div>
+          
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (3묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">04:03</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">그리고 여러분 볼케이노맵에서 시의성 있는 걸 보고 영/드짜를 들어가세요<br>지금 그 부분도 업데이트 시키고 있습니다</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">04:03~04:04</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">볼케이노맵 주소 자체를 채팅창에 붙여넣기 하시고<br>여기서 여러분들이 하시는 롱폼/쇼츠 결에 맞게 골라서 만들어 달라고 해보세요 (물론 여기서 디테일한 주문이 들어가야 하지만)<br>이미 유라짱님이 프리셋을 대거 배포해 주셨고<br>볼케이노맵에도 프리셋 추천이 들어가 있습니다!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">04:14</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">잘풀리는하루님! 롱폼도 트래픽 지도 보시고 소재 선정해서 들어가보세요!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e7" data-room="premium" data-search="2026-12-07 (월) 23:20 ~ 23:22 프리미엄방 영/드/예/인물 확대 업데이트 &amp; &#x27;하루 1회 트래픽 지도 체득&#x27; 강력 당부 영드예인물 하루1회 패턴체득 존박마인드맵 영화·드라마·예능·인물 등 트래픽 있는 분야를 대폭 추가 업데이트 (인물 &#x27;존박&#x27; 마인드맵 사진 4장 예시: 빈집 → 수요 큰 순). &lt;strong&gt;최우선 강조&lt;/strong&gt;: &lt;em&gt;&#x27;다른 건 다 잊어도 트래픽 지도만큼은 하루에 한 번씩 꼭 보고 제작에 활용하라&#x27;&lt;/em&gt;. 매일 보다 보면 &lt;strong&gt;터지는 패턴이 눈에 보이고, 그 감각을 체득&lt;/strong&gt;하는 것이 가장 중요. [존박 마인드맵 등 사진 4장 첨부]
+볼케이노맵 활용해서 올리세요!!!
+영/드/예/인물 등등 트래픽이 있는 거 더 업데이트 했어요 여러분 다른 건 잊어도 볼케이노맵에 올라오는
+특히 트래픽지도는 꼭 하루에 한번씩 보시고 꼭 제작에 활용하세요!!!!!!
+흘려듣지 마시고 정말로요!!!!! 계속 보시다 보면 패턴들이 보이실거예요! 이걸 체득하시는게 가장 중요합니다!!!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-07 (월) · 23:20 ~ 23:22</span>
+            </div>
+            <h3 class="tl-title">영/드/예/인물 확대 업데이트 &amp; &#x27;하루 1회 트래픽 지도 체득&#x27; 강력 당부</h3>
+            <div class="tag-row"><span class="tag">#영드예인물</span><span class="tag">#하루1회</span><span class="tag">#패턴체득</span><span class="tag">#존박마인드맵</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li>영화·드라마·예능·인물 등 트래픽 있는 분야를 대폭 추가 업데이트 (인물 '존박' 마인드맵 사진 4장 예시: 빈집 → 수요 큰 순).</li><li><strong>최우선 강조</strong>: <em>'다른 건 다 잊어도 트래픽 지도만큼은 하루에 한 번씩 꼭 보고 제작에 활용하라'</em>.</li><li>매일 보다 보면 <strong>터지는 패턴이 눈에 보이고, 그 감각을 체득</strong>하는 것이 가장 중요.</li></ul>
+          </div>
+          
+          <div class="ev-note">ℹ️ 23:20 사진 4장은 인물 &#x27;존박&#x27; 마인드맵(출연작·이어서 찾는 말마다 빈집·들어갈 만함·붐빔·조용함 표시, 만드는 순서: 빈집 먼저 → 같은 상태면 이번 주 수요 큰 순).</div>
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (3묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">23:20</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">[존박 마인드맵 등 사진 4장 첨부]<br>볼케이노맵 활용해서 올리세요!!!<br>영/드/예/인물 등등 트래픽이 있는 거 더 업데이트 했어요</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">23:21</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">여러분 다른 건 잊어도 볼케이노맵에 올라오는<br>특히 트래픽지도는 꼭 하루에 한번씩 보시고 꼭 제작에 활용하세요!!!!!!<br>흘려듣지 마시고 정말로요!!!!!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">23:22</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">계속 보시다 보면 패턴들이 보이실거예요! 이걸 체득하시는게 가장 중요합니다!!!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e8" data-room="sadam" data-search="2026-12-08 (화) 17:20 ~ 17:54 사담방 사담방 눈높이 q&amp;a &amp; 아일릿(원희 vs 이로하) 실전 화면 시연 로그인faq 중복회피 트래픽지도 연예인쇼츠예시 마인드맵 &lt;strong&gt;접속 &amp; 계정&lt;/strong&gt;: &lt;code&gt;volcanoai.io/map&lt;/code&gt; / 볼케이노 mcp 로그인 이메일과 동일 (텔레그램 브리핑과 동일). &lt;strong&gt;존재 이유&lt;/strong&gt;: &lt;em&gt;&#x27;오늘은 뭘 만들지? 지금 트래픽이 있는 건 뭐지? 인기 많은 소재에서 중복도를 피해 어떤 다른 관점으로 들어갈지&#x27;&lt;/em&gt;를 직접 떠먹여 주는 지도. &lt;strong&gt;초보자 가이드 (&#x27;봐도 모르겠다&#x27; 질문 답변)&lt;/strong&gt;: 다른 건 안 봐도 &lt;strong&gt;트래픽 지도만이라도&lt;/strong&gt; 봐라. 추측으로 아무거나 만들지 말고, 지금 트래픽이 도는 소재(예: 아일릿 1,210만 → &lt;em&gt;&#x27;원희 vs 이로하, 일본 예능 적응력 비교&#x27;&lt;/em&gt;)를 골라 제작하며 공부해 나가는 것. 마인드맵도 같은 취지. 다른 분들도 볼케이노맵 꼭 사용해서 제작하세요!!
+네, 트래픽 지도 보시고 소재 골라서 제작해 주시면 됩니다! q. 트래픽지도는 어디서 보나요? mcp와 같은 계정인가요? 제브 기능 포함인가요?
+a. volcanoai.io/map &lt;&lt; 여기서 확인하실 수 있습니다!
+네, mcp 로그인 계정과 같은 이메일 주소를 입력해서 로그인해주시면 됩니다 (텔레그램 브리핑과 동일해요!)
+제가 작업해서 올려드리는 거예요! 오늘은 뭘 만들지? 어떤게 트래픽이 있지? 이거 요즘에 인기가 많은데, 어떻게 중복도 피해서 다른 관점으로 들어가야지를 보실 수 있어요! q. 볼케이노맵 봐도 모르겠다 ㅋㅋㅋㅋㅋ
+a. 다른 건 안 보셔도 트래픽지도만이라도 꼭 봐주세요
+내가 오늘 추측해서 아무거나 만드는게 아니라 지금 트래픽이 있는 소재들을 가지고 만드는거예요
+예를 들어 내가 연예인 쇼츠를 한다고 하면 [아일릿 트래픽 스샷]
+지금 보이시죠??? 원희 vs 이로하, 일본 예능 적응력 비교 에 관련된 걸 해서 올리시는 거예요
+어렵지 않습니다! 그냥 소재 자체를 셀렉하는 거고 이걸 보시고 공부를 해 나가셔야 합니다
+[마인드맵 스샷] 마인드맵도 그런 차원에서 만들어 드린 거예요">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-sadam">💬 사담방</span>
+              <span class="date-pill">2026-12-08 (화) · 17:20 ~ 17:54</span>
+            </div>
+            <h3 class="tl-title">사담방 눈높이 Q&amp;A &amp; 아일릿(원희 vs 이로하) 실전 화면 시연</h3>
+            <div class="tag-row"><span class="tag">#로그인FAQ</span><span class="tag">#중복회피</span><span class="tag">#트래픽지도</span><span class="tag">#연예인쇼츠예시</span><span class="tag">#마인드맵</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li><strong>접속 & 계정</strong>: <code>volcanoai.io/map</code> / 볼케이노 MCP 로그인 이메일과 동일 (텔레그램 브리핑과 동일).</li><li><strong>존재 이유</strong>: <em>'오늘은 뭘 만들지? 지금 트래픽이 있는 건 뭐지? 인기 많은 소재에서 중복도를 피해 어떤 다른 관점으로 들어갈지'</em>를 직접 떠먹여 주는 지도.</li><li><strong>초보자 가이드 ('봐도 모르겠다' 질문 답변)</strong>: 다른 건 안 봐도 <strong>트래픽 지도만이라도</strong> 봐라. 추측으로 아무거나 만들지 말고, 지금 트래픽이 도는 소재(예: 아일릿 1,210만 → <em>'원희 vs 이로하, 일본 예능 적응력 비교'</em>)를 골라 제작하며 공부해 나가는 것. 마인드맵도 같은 취지.</li></ul>
+          </div>
+          <div class="shot-grid"><figure class="shot" data-img-key="s_illit" onclick="openLightbox('s_illit')"><img src="media/s_illit.jpg" decoding="async" alt="12/08 17:53 · 사담방 시연 ① 아일릿(원희 vs 이로하) 트래픽 1,210만" loading="lazy"><figcaption>12/08 17:53 · 사담방 시연 ① 아일릿(원희 vs 이로하) 트래픽 1,210만</figcaption></figure><figure class="shot" data-img-key="s_mindmap" onclick="openLightbox('s_mindmap')"><img src="media/s_mindmap.jpg" decoding="async" alt="12/08 17:54 · 사담방 시연 ② 이어서 찾는 말 마인드맵" loading="lazy"><figcaption>12/08 17:54 · 사담방 시연 ② 이어서 찾는 말 마인드맵</figcaption></figure></div>
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (3묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">17:20~17:21</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">다른 분들도 볼케이노맵 꼭 사용해서 제작하세요!!<br>네, 트래픽 지도 보시고 소재 골라서 제작해 주시면 됩니다!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">17:24~17:27</span><span class="q-who">Q&amp;A (사이키 → 쇼츠대폭발)</span></div><div class="quote-text">Q. 트래픽지도는 어디서 보나요? MCP와 같은 계정인가요? 제브 기능 포함인가요?<br>A. volcanoai.io/map &lt;&lt; 여기서 확인하실 수 있습니다!<br>네, mcp 로그인 계정과 같은 이메일 주소를 입력해서 로그인해주시면 됩니다 (텔레그램 브리핑과 동일해요!)<br>제가 작업해서 올려드리는 거예요! 오늘은 뭘 만들지? 어떤게 트래픽이 있지? 이거 요즘에 인기가 많은데, 어떻게 중복도 피해서 다른 관점으로 들어가야지를 보실 수 있어요!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">17:52~17:54</span><span class="q-who">Q&amp;A (쇼츠뿌셔 → 쇼츠대폭발)</span></div><div class="quote-text">Q. 볼케이노맵 봐도 모르겠다 ㅋㅋㅋㅋㅋ<br>A. 다른 건 안 보셔도 트래픽지도만이라도 꼭 봐주세요<br>내가 오늘 추측해서 아무거나 만드는게 아니라 지금 트래픽이 있는 소재들을 가지고 만드는거예요<br>예를 들어 내가 연예인 쇼츠를 한다고 하면 [아일릿 트래픽 스샷]<br>지금 보이시죠??? 원희 vs 이로하, 일본 예능 적응력 비교 에 관련된 걸 해서 올리시는 거예요<br>어렵지 않습니다! 그냥 소재 자체를 셀렉하는 거고 이걸 보시고 공부를 해 나가셔야 합니다<br>[마인드맵 스샷] 마인드맵도 그런 차원에서 만들어 드린 거예요</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e9" data-room="premium" data-search="2026-12-08 (화) 17:46 ~ 18:26 프리미엄방 쇼츠 침체기 롱폼 병행 처방 · #rank 페이지 · 클로드 코드(클코) 연동법 롱폼전환 빈집인물형 #rank 클코연동 jev-search &lt;strong&gt;쇼츠 피드 급감 채널 대응&lt;/strong&gt;: 기존 쇼츠(예: 리센느 쇼츠)는 절대 지우지 말고 그대로 둔 채, 트래픽 지도의 &lt;strong&gt;빈집 인물 소재 → 볼케이노 인물형 롱폼&lt;/strong&gt;을 1일 1영상 또는 2일 1영상으로 병행 업로드. &lt;strong&gt;잘되는 쇼츠 랭킹 확인&lt;/strong&gt;: &lt;code&gt;https://volcanoai.io/map/#rank&lt;/code&gt; 직접 안내 (쇼츠도 잘되는 채널은 여전히 잘됨). &lt;strong&gt;잡탕/해짜 수창 채널&lt;/strong&gt;: 마찬가지로 트래픽 지도에서 소재를 골라 롱폼으로 올려볼 것. &lt;strong&gt;클로드 코드(클코) 연동 q&amp;a&lt;/strong&gt;: 볼케이노맵을 클코에 넣어도 되며, &lt;code&gt;jev-search + 볼케이노킷으로 확인해서 추천해줘!&lt;/code&gt; 또는 &lt;code&gt;내 채널과 결 맞는 것 중 트래픽 지도에 있는 거 추천해줘&lt;/code&gt; 방식으로 지시. 지금은 쇼츠 피드가 같이 줄어든 시기라 이럴 때 롱폼을 같이 올려 두시는 게 제일 좋습니다!
+volcanoai.io/map 들어가셔서 트래픽 지도를 보시면 지금 사람들이 많이 찾는데 아직 영상이 적은 빈집 소재가 나와요
+거기서 인물형으로 들어갈 만한 인물 소재를 골라 볼케이노 인물형으로 만들어 올려 보세요!
+채널은 그대로 두시고 예전 리센느 쇼츠도 지우지 마시고요
+트래픽 지도는 매일 바뀌니까 하루에 한 번씩 꼭 보시고 소재 고르실 때 활용해 주세요! 쇼츠도 잘되는 채널은 여전히 잘됩니다!
+https://volcanoai.io/map/#rank
+여기 확인해 보세요!! 네, 그러시면 볼케이노맵 트래픽 지도 보시고 소재 선정하셔서 롱폼으로 만들어서 올려보세요! q. 볼케이노 맵도 클코에 넣어도 되나여?
+a. 그럼요!! jev-search + 볼케이노킷으로 확인해서 추천해줘! 이런 식으로 하셔도 되고
+하시는 채널이랑 결 맞는 것중 트래픽 지도에 있는 거 추천해줘 이렇게 하셔도 됩니다!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-08 (화) · 17:46 ~ 18:26</span>
+            </div>
+            <h3 class="tl-title">쇼츠 침체기 롱폼 병행 처방 · #rank 페이지 · 클로드 코드(클코) 연동법</h3>
+            <div class="tag-row"><span class="tag">#롱폼전환</span><span class="tag">#빈집인물형</span><span class="tag">##rank</span><span class="tag">#클코연동</span><span class="tag">#jev-search</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li><strong>쇼츠 피드 급감 채널 대응</strong>: 기존 쇼츠(예: 리센느 쇼츠)는 절대 지우지 말고 그대로 둔 채, 트래픽 지도의 <strong>빈집 인물 소재 → 볼케이노 인물형 롱폼</strong>을 1일 1영상 또는 2일 1영상으로 병행 업로드.</li><li><strong>잘되는 쇼츠 랭킹 확인</strong>: <code>https://volcanoai.io/map/#rank</code> 직접 안내 (쇼츠도 잘되는 채널은 여전히 잘됨).</li><li><strong>잡탕/해짜 수창 채널</strong>: 마찬가지로 트래픽 지도에서 소재를 골라 롱폼으로 올려볼 것.</li><li><strong>클로드 코드(클코) 연동 Q&A</strong>: 볼케이노맵을 클코에 넣어도 되며, <code>jev-search + 볼케이노킷으로 확인해서 추천해줘!</code> 또는 <code>내 채널과 결 맞는 것 중 트래픽 지도에 있는 거 추천해줘</code> 방식으로 지시.</li></ul>
+          </div>
+          
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (4묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">17:46</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">지금은 쇼츠 피드가 같이 줄어든 시기라 이럴 때 롱폼을 같이 올려 두시는 게 제일 좋습니다!<br>volcanoai.io/map 들어가셔서 트래픽 지도를 보시면 지금 사람들이 많이 찾는데 아직 영상이 적은 빈집 소재가 나와요<br>거기서 인물형으로 들어갈 만한 인물 소재를 골라 볼케이노 인물형으로 만들어 올려 보세요!<br>채널은 그대로 두시고 예전 리센느 쇼츠도 지우지 마시고요<br>트래픽 지도는 매일 바뀌니까 하루에 한 번씩 꼭 보시고 소재 고르실 때 활용해 주세요!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">17:59</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">쇼츠도 잘되는 채널은 여전히 잘됩니다!<br>https://volcanoai.io/map/#rank<br>여기 확인해 보세요!!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">18:14</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">네, 그러시면 볼케이노맵 트래픽 지도 보시고 소재 선정하셔서 롱폼으로 만들어서 올려보세요!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">18:25~18:26</span><span class="q-who">Q&amp;A (헤일리A → 쇼츠대폭발)</span></div><div class="quote-text">Q. 볼케이노 맵도 클코에 넣어도 되나여?<br>A. 그럼요!! jev-search + 볼케이노킷으로 확인해서 추천해줘! 이런 식으로 하셔도 되고<br>하시는 채널이랑 결 맞는 것중 트래픽 지도에 있는 거 추천해줘 이렇게 하셔도 됩니다!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e10" data-room="premium" data-search="2026-12-09 (수) 02:22 ~ 02:52 프리미엄방 ★신기능 &#x27;기발한 비틀기&#x27; 발표 · 장원영 top 5 롱폼 묶기 · 트리소나 조합 기발한비틀기 장원영예시 롱폼묶기 트리소나 영화저작권 &lt;strong&gt;신기능 &#x27;기발한 비틀기&#x27; 추가&lt;/strong&gt;: 같은 트래픽 인물을 완전히 엉뚱·신선한 각도로 비트는 기능 (버튼 위치: 대상 카드 → 마인드맵 펼치기 직접 캡처 안내). &lt;strong&gt;장원영 롱폼 확장 예시&lt;/strong&gt;: 기발한 비틀기 카드 여러 개를 하나로 묶어 &lt;strong&gt;&#x27;장원영 알쓸신잡 top 5&#x27;&lt;/strong&gt; 같은 롱폼 한 편으로 제작. &lt;strong&gt;롱폼 제작 핵심 루틴&lt;/strong&gt;: 편집 잡도리에 힘 빼지 말고 &lt;strong&gt;자료(소스) 수급 잡도리&lt;/strong&gt;에 집중 → &lt;strong&gt;특강 추천 채널 벤치마킹 + 볼케이노맵 트래픽지도 카테고리 선정 + 트리소나 음성&lt;/strong&gt; 조합. &lt;strong&gt;영화 섹션 q&amp;a&lt;/strong&gt;: 최신 넷플릭스/영화는 롱폼은 저작권 민감하지만(2010년 이전 구작 권장), 쇼츠는 최신작도 많이 제작. bhs님 제가 볼케이노맵 올려드린 거 보고 기발하게 비틀기 기능 추가했어요! 그거 보시고 콘텐츠 제작해서 올려보세요!
+장원영 트래픽이면 [스샷 2장]
+저 기발한 비틀기를 하나의 롱폼으로 담아서 장원영 알쓸신잡 top 5 이런식으로 해도 되죠! q. 비틀기 기능은 어디에 있는 거예요?
+a. [마인드맵 펼치기 버튼 위치 캡처] 여기 눌러서 확인해 보시면 됩니다! 카테고리 다양하게 해보세요!! 볼케이노맵 매일 업데이트 중인데 트래픽 지도만 보셔도 좋습니다! 롱폼 너무 잡도리 하지 마시고 오히려 작업 자료 수급 하는거 잡도리를 하세요
+제가 오프특강 &amp; 소규모 줌 특강 때 알려드렸던 채널 보시면서 볼케이노맵 트래픽지도에서 채널에 맞는 카테고리 선정하셔서 트리소나로 목소리 만들고 진행해보세요 q. 볼케이노 맵 영화 섹션에 요즘 작품이 나와 있는데 넷플릭스 드라마/영화도 되나요?
+a. (롱폼은) 저작권 관련해서 더 민감할 수 있어요! 특히 한국 드라마는요! / (쇼츠는) 네, 쇼츠는 많이 해요! 경제, 부동산쪽도 좋습니다!">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-09 (수) · 02:22 ~ 02:52</span>
+            </div>
+            <h3 class="tl-title">★신기능 &#x27;기발한 비틀기&#x27; 발표 · 장원영 TOP 5 롱폼 묶기 · 트리소나 조합</h3>
+            <div class="tag-row"><span class="tag">#기발한비틀기</span><span class="tag">#장원영예시</span><span class="tag">#롱폼묶기</span><span class="tag">#트리소나</span><span class="tag">#영화저작권</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li><strong>신기능 '기발한 비틀기' 추가</strong>: 같은 트래픽 인물을 완전히 엉뚱·신선한 각도로 비트는 기능 (버튼 위치: 대상 카드 → 마인드맵 펼치기 직접 캡처 안내).</li><li><strong>장원영 롱폼 확장 예시</strong>: 기발한 비틀기 카드 여러 개를 하나로 묶어 <strong>'장원영 알쓸신잡 TOP 5'</strong> 같은 롱폼 한 편으로 제작.</li><li><strong>롱폼 제작 핵심 루틴</strong>: 편집 잡도리에 힘 빼지 말고 <strong>자료(소스) 수급 잡도리</strong>에 집중 → <strong>특강 추천 채널 벤치마킹 + 볼케이노맵 트래픽지도 카테고리 선정 + 트리소나 음성</strong> 조합.</li><li><strong>영화 섹션 Q&A</strong>: 최신 넷플릭스/영화는 롱폼은 저작권 민감하지만(2010년 이전 구작 권장), 쇼츠는 최신작도 많이 제작.</li></ul>
+          </div>
+          <div class="shot-grid"><figure class="shot" data-img-key="p_jwy1" onclick="openLightbox('p_jwy1')"><img src="media/p_jwy1.jpg" decoding="async" alt="12/09 02:23 · 기발한 비틀기 ① 장원영 빈집 카드 (시간당 5.7만)" loading="lazy"><figcaption>12/09 02:23 · 기발한 비틀기 ① 장원영 빈집 카드 (시간당 5.7만)</figcaption></figure><figure class="shot" data-img-key="p_jwy2" onclick="openLightbox('p_jwy2')"><img src="media/p_jwy2.jpg" decoding="async" alt="12/09 02:24 · 기발한 비틀기 ② 장원영 6개 각도 마인드맵 → 알쓸신잡 TOP 5" loading="lazy"><figcaption>12/09 02:24 · 기발한 비틀기 ② 장원영 6개 각도 마인드맵 → 알쓸신잡 TOP 5</figcaption></figure><figure class="shot" data-img-key="p_btn" onclick="openLightbox('p_btn')"><img src="media/p_btn.jpg" decoding="async" alt="12/09 02:29 · 비틀기 / 마인드맵 펼치기 버튼 위치 안내" loading="lazy"><figcaption>12/09 02:29 · 비틀기 / 마인드맵 펼치기 버튼 위치 안내</figcaption></figure></div>
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (5묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">02:22~02:25</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">BHS님 제가 볼케이노맵 올려드린 거 보고 기발하게 비틀기 기능 추가했어요! 그거 보시고 콘텐츠 제작해서 올려보세요!<br>장원영 트래픽이면 [스샷 2장]<br>저 기발한 비틀기를 하나의 롱폼으로 담아서 장원영 알쓸신잡 TOP 5 이런식으로 해도 되죠!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:29</span><span class="q-who">Q&amp;A (리즈랩 → 쇼츠대폭발)</span></div><div class="quote-text">Q. 비틀기 기능은 어디에 있는 거예요?<br>A. [마인드맵 펼치기 버튼 위치 캡처] 여기 눌러서 확인해 보시면 됩니다!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:39</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">카테고리 다양하게 해보세요!! 볼케이노맵 매일 업데이트 중인데 트래픽 지도만 보셔도 좋습니다!</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:41~02:43</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">롱폼 너무 잡도리 하지 마시고 오히려 작업 자료 수급 하는거 잡도리를 하세요<br>제가 오프특강 &amp; 소규모 줌 특강 때 알려드렸던 채널 보시면서 볼케이노맵 트래픽지도에서 채널에 맞는 카테고리 선정하셔서 트리소나로 목소리 만들고 진행해보세요</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">02:50~02:52</span><span class="q-who">Q&amp;A (초보아자자 → 쇼츠대폭발)</span></div><div class="quote-text">Q. 볼케이노 맵 영화 섹션에 요즘 작품이 나와 있는데 넷플릭스 드라마/영화도 되나요?<br>A. (롱폼은) 저작권 관련해서 더 민감할 수 있어요! 특히 한국 드라마는요! / (쇼츠는) 네, 쇼츠는 많이 해요! 경제, 부동산쪽도 좋습니다!</div></div></div>
+          </details>
+        </article>
+        
+
+        <article class="tl-card" id="e11" data-room="premium" data-search="2026-12-09 (수) 04:02 ~ 04:56 프리미엄방 트래픽지도 소스 믹스 · 7종 실전 화면 폭풍 시연 · 롱/숏 공통 구조 원리 소스믹스 기발한비틀기7종 고진감래·권선징악 비교대결 롱숏무관 한줄요약 &lt;strong&gt;소스 믹스&lt;/strong&gt;: 트래픽지도에서 발견한 터지는 쇼츠 소스들을 여러 개 끌어와 합치기(믹스). &lt;strong&gt;제작 본질&lt;/strong&gt;: 어마어마한 편집 잡도리보다 &lt;strong&gt;① 음성 차별화 ② 소재 선정 ③ 재료 수급 잡도리&lt;/strong&gt;. &lt;strong&gt;감정 공식&lt;/strong&gt;: 사람들이 느끼는 감정은 똑같다 — &lt;strong&gt;고진감래 / 권선징악 / 비교·대결&lt;/strong&gt; (예: 기부왕 김장훈 vs 션, 원희 일본어 망언 top5, 손흥민 시그니처 턴 top5). &lt;strong&gt;ai 카운팅 기발한 비틀기&lt;/strong&gt;: &lt;em&gt;&#x27;베스티 무대 의상 색을 세어 보면 어떤 색이 가장 많을까&#x27;&lt;/em&gt; → 색상 카운팅도 ai가 다 해주며 제목 예시(&lt;em&gt;&#x27;바로 입덕 시켜버리는 베스티 다혜 3색&#x27;&lt;/em&gt;)까지 제공. &lt;strong&gt;롱·숏 공통 원리&lt;/strong&gt;: 롱폼이든 쇼츠든 상관없다. &lt;strong&gt;중요한 건 이 구조·구성 그 자체&lt;/strong&gt;. 기발한 비틀기를 읽으며 사고를 확장할 것. &lt;strong&gt;최종 당부 &amp; 한 줄 요약&lt;/strong&gt;: &lt;em&gt;&#x27;트래픽 지도 하나만이라도 꼭 좀 봐주세요! 제가 공을 들인 파트입니다 ㅠㅠ&#x27;&lt;/em&gt; / &lt;strong&gt;한 줄 요약: 남초, 감정, 믹스, 쿠키&lt;/strong&gt;. 트래픽지도에서 발견한 소스를 지금 빠꼼이님이 말씀하신 것처럼 섞어 보세요 그렇게 어마어마한 잡도리가 필요하지가 않아요 ㅠㅠ
+오히려 음성으로 차별화주고 소재 잘 선정하고 그 소재에 들어가는 재료 수급하는 걸 잡도리 하세요
+네, 기발한 비틀기도 꼭 한번씩 읽어보시면서 사고의 확장을 해 나가세요 [인물형·비교·순위·기발한 비틀기 스샷 7장 연속 공개]
+사람들이 느끼는 감정은 거의 똑같아요
+고진감래 / 권선징악 / 저렇게 대결하는, 비교하는 것도 좋아하고요
+아니오. 롱도 숏도 상관없어요. 롱으로 풀으셔도 되고, 숏으로 풀어내셔도 됩니다. 중요한 건 이 구조, 구성 그 자체예요 베스티 트래픽을 이렇게 이용해 보세요. 어짜피 색상도 ai가 다 카운팅하니까요.
+심지어 제가 제목까지 예시로 나오게 했잖아요! &#x27;바로 입덕 시켜버리는 베스티 다혜 3색&#x27;
+볼케이노맵 트래픽 지도 하나만이라도 꼭 좀 봐주세요! 제가 공을 들린 파트입니다 ㅠㅠ 한 줄 요약 : 남초, 감정, 믹스, 쿠키">
+          <div class="tl-head">
+            <div class="tl-badges">
+              <span class="room-badge room-premium">👑 프리미엄방</span>
+              <span class="date-pill">2026-12-09 (수) · 04:02 ~ 04:56</span>
+            </div>
+            <h3 class="tl-title">트래픽지도 소스 믹스 · 7종 실전 화면 폭풍 시연 · 롱/숏 공통 구조 원리</h3>
+            <div class="tag-row"><span class="tag">#소스믹스</span><span class="tag">#기발한비틀기7종</span><span class="tag">#고진감래·권선징악</span><span class="tag">#비교대결</span><span class="tag">#롱숏무관</span><span class="tag">#한줄요약</span></div>
+          </div>
+          <div class="tl-summary">
+            <div class="sub-label">핵심 활용 포인트</div>
+            <ul><li><strong>소스 믹스</strong>: 트래픽지도에서 발견한 터지는 쇼츠 소스들을 여러 개 끌어와 합치기(믹스).</li><li><strong>제작 본질</strong>: 어마어마한 편집 잡도리보다 <strong>① 음성 차별화 ② 소재 선정 ③ 재료 수급 잡도리</strong>.</li><li><strong>감정 공식</strong>: 사람들이 느끼는 감정은 똑같다 — <strong>고진감래 / 권선징악 / 비교·대결</strong> (예: 기부왕 김장훈 vs 션, 원희 일본어 망언 TOP5, 손흥민 시그니처 턴 TOP5).</li><li><strong>AI 카운팅 기발한 비틀기</strong>: <em>'베스티 무대 의상 색을 세어 보면 어떤 색이 가장 많을까'</em> → 색상 카운팅도 AI가 다 해주며 제목 예시(<em>'바로 입덕 시켜버리는 베스티 다혜 3색'</em>)까지 제공.</li><li><strong>롱·숏 공통 원리</strong>: 롱폼이든 쇼츠든 상관없다. <strong>중요한 건 이 구조·구성 그 자체</strong>. 기발한 비틀기를 읽으며 사고를 확장할 것.</li><li><strong>최종 당부 & 한 줄 요약</strong>: <em>'트래픽 지도 하나만이라도 꼭 좀 봐주세요! 제가 공을 들인 파트입니다 ㅠㅠ'</em> / <strong>한 줄 요약: 남초, 감정, 믹스, 쿠키</strong>.</li></ul>
+          </div>
+          <div class="shot-grid"><figure class="shot" data-img-key="p_ex1" onclick="openLightbox('p_ex1')"><img src="media/p_ex1.jpg" decoding="async" alt="12/09 04:41 · 실전 ① 순위·TOP 일본어 망언 TOP5 (수요 시간당 2.2만)" loading="lazy"><figcaption>12/09 04:41 · 실전 ① 순위·TOP 일본어 망언 TOP5 (수요 시간당 2.2만)</figcaption></figure><figure class="shot" data-img-key="p_ex2" onclick="openLightbox('p_ex2')"><img src="media/p_ex2.jpg" decoding="async" alt="12/09 04:42 · 실전 ② 비교·대결 기부왕 김장훈 vs 션" loading="lazy"><figcaption>12/09 04:42 · 실전 ② 비교·대결 기부왕 김장훈 vs 션</figcaption></figure><figure class="shot" data-img-key="p_ex3" onclick="openLightbox('p_ex3')"><img src="media/p_ex3.jpg" decoding="async" alt="12/09 04:43 · 실전 ③ 비교·대결 솔로 성적 비교 (빈집)" loading="lazy"><figcaption>12/09 04:43 · 실전 ③ 비교·대결 솔로 성적 비교 (빈집)</figcaption></figure><figure class="shot" data-img-key="p_ex4" onclick="openLightbox('p_ex4')"><img src="media/p_ex4.jpg" decoding="async" alt="12/09 04:43 · 실전 ④ 순위·TOP 정국 피처링 곡 성적 TOP5" loading="lazy"><figcaption>12/09 04:43 · 실전 ④ 순위·TOP 정국 피처링 곡 성적 TOP5</figcaption></figure><figure class="shot" data-img-key="p_ex5" onclick="openLightbox('p_ex5')"><img src="media/p_ex5.jpg" decoding="async" alt="12/09 04:43 · 실전 ⑤ 순위·TOP 무대 의상 레전드 TOP5" loading="lazy"><figcaption>12/09 04:43 · 실전 ⑤ 순위·TOP 무대 의상 레전드 TOP5</figcaption></figure><figure class="shot" data-img-key="p_ex6" onclick="openLightbox('p_ex6')"><img src="media/p_ex6.jpg" decoding="async" alt="12/09 04:44 · 실전 ⑥ 순위·TOP 손흥민 시그니처 턴에 당한 수비수 TOP5" loading="lazy"><figcaption>12/09 04:44 · 실전 ⑥ 순위·TOP 손흥민 시그니처 턴에 당한 수비수 TOP5</figcaption></figure><figure class="shot" data-img-key="p_ex7" onclick="openLightbox('p_ex7')"><img src="media/p_ex7.jpg" decoding="async" alt="12/09 04:44 · 실전 ⑦ 기발한 비틀기 — 베스티 무대 의상 색 AI 카운팅" loading="lazy"><figcaption>12/09 04:44 · 실전 ⑦ 기발한 비틀기 — 베스티 무대 의상 색 AI 카운팅</figcaption></figure></div>
+          
+          <details class="quote-box" open>
+            <summary>원문 발언 보기 (5묶음)</summary>
+            <div class="quote-list"><div class="quote-item"><div class="quote-meta"><span class="q-time">04:02</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">트래픽지도에서 발견한 소스를 지금 빠꼼이님이 말씀하신 것처럼 섞어 보세요</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">04:39~04:40</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">그렇게 어마어마한 잡도리가 필요하지가 않아요 ㅠㅠ<br>오히려 음성으로 차별화주고 소재 잘 선정하고 그 소재에 들어가는 재료 수급하는 걸 잡도리 하세요<br>네, 기발한 비틀기도 꼭 한번씩 읽어보시면서 사고의 확장을 해 나가세요</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">04:41~04:44</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">[인물형·비교·순위·기발한 비틀기 스샷 7장 연속 공개]<br>사람들이 느끼는 감정은 거의 똑같아요<br>고진감래 / 권선징악 / 저렇게 대결하는, 비교하는 것도 좋아하고요<br>아니오. 롱도 숏도 상관없어요. 롱으로 풀으셔도 되고, 숏으로 풀어내셔도 됩니다. 중요한 건 이 구조, 구성 그 자체예요</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">04:44~04:46</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">베스티 트래픽을 이렇게 이용해 보세요. 어짜피 색상도 ai가 다 카운팅하니까요.<br>심지어 제가 제목까지 예시로 나오게 했잖아요! &#x27;바로 입덕 시켜버리는 베스티 다혜 3색&#x27;<br>볼케이노맵 트래픽 지도 하나만이라도 꼭 좀 봐주세요! 제가 공을 들린 파트입니다 ㅠㅠ</div></div><div class="quote-item"><div class="quote-meta"><span class="q-time">04:56</span><span class="q-who">쇼츠대폭발</span></div><div class="quote-text">한 줄 요약 : 남초, 감정, 믹스, 쿠키</div></div></div>
+          </details>
+        </article>
+        
+      </div>
+      <div class="empty-state" id="emptyState">검색 조건에 맞는 항목이 없습니다. 검색어를 지우거나 필터를 «전체»로 바꿔 보세요.</div>
+    </section>
+
+    <!-- SECTION 6: HOOK 10 STRATEGIES -->
+    <section id="sec-hooks">
+      <div class="sec-head">
+        <h2>6. 보너스: 트래픽지도 소스에 바로 얹는 후킹 10대 전략</h2>
+        <span class="sec-sub">2026-12-09 04:38 프리미엄방 쇼츠대폭발 직접 공유</span>
+      </div>
+      <div class="hook-grid">
+        <div class="hook-card"><div class="hook-top"><span class="hook-num">전략 1</span><strong>결말 선공개형</strong></div><div class="hook-formula">[결말/최고조 대사] → [발단] → [전개] → [위기]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 2</span><strong>충격 폭로형</strong></div><div class="hook-formula">[결정적 폭로/망언] → [주변인 경악 리액션] → [사건의 전말(과거)] → [결말]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 3</span><strong>감정 폭발형</strong></div><div class="hook-formula">[가장 분노/오열/웃는 대사] → [왜 이렇게 됐는지 이유 설명] → [결말]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 4</span><strong>인지부조화/급발진형</strong></div><div class="hook-formula">[가장 평온한 대사] → [0.1초 만에 갑작스러운 파국/갈등 대사] → [발단]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 5</span><strong>미스터리 떡밥형</strong></div><div class="hook-formula">[의문스러운 한마디] → [내레이션의 추리/질문] → [진실 폭로(하이라이트)]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 6</span><strong>제3자 관찰자/리액션 먼저형</strong></div><div class="hook-formula">[주변인/패널의 황당해하는 리액션] → [메인 화자들의 갈등] → [일침/결론]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 7</span><strong>타임어택 카운트다운형</strong></div><div class="hook-formula">[파국 직전의 긴박한 대사] → [내레이션: &quot;정확히 X시간 전&quot;] → [점층적 갈등 고조]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 8</span><strong>시점 교차/핑퐁형</strong></div><div class="hook-formula">[A의 변명/주장] → [B의 반박] → [내레이션 개입] → [진짜 팩트 폭로]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 9</span><strong>사이다/참교육형</strong></div><div class="hook-formula">[답답한 빌런/고구마 발언] → [참다못한 사이다 일침(하이라이트)] → [당황하는 리액션]</div></div>
+<div class="hook-card"><div class="hook-top"><span class="hook-num">전략 10</span><strong>만약에/분기점형</strong></div><div class="hook-formula">[파국 결말] → [내레이션: &quot;이때 이 말을 안 했다면?&quot;] → [결정적 말실수 대사] → [나비효과 폭발]</div></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>기준 데이터: 스위칭쇼츠 2기 공지방·사담방·프리미엄방 원본 브리핑 (2026-12-04 ~ 2026-12-09 오전 동기화분) + 공지방 공식 매뉴얼 30장</div>
+      <div>공유용 웹 가이드 · 링크로 누구나 열람 가능</div>
+    </footer>
+  </main>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕ 닫기 (ESC)</button>
+  <button class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+  <button class="lb-nav lb-next" onclick="stepLightbox(1)">›</button>
+</div>
+
+<script>
+const GALLERY = {
+  "p_teaser1": { caption: '12/04 22:24 · 첫 티저 — 비틀기 + 꼬꼬무 화면', meta: '2026-12-04 (금) 프리미엄방' },
+  "p_teaser2": { caption: '12/04 22:25 · 예시 — 보석으로 풀려난 연예인의 행보', meta: '2026-12-04 (금) 프리미엄방' },
+  "p_open1": { caption: '12/05 02:25 · 새벽반 선물 공개 ① 트래픽 지도', meta: '2026-12-05 (토) 프리미엄방' },
+  "p_open2": { caption: '12/05 02:25 · 새벽반 선물 공개 ② 쇼츠 트렌드', meta: '2026-12-05 (토) 프리미엄방' },
+  "p_open3": { caption: '12/05 02:25 · 새벽반 선물 공개 ③ 꼬꼬무(연관 파도타기)', meta: '2026-12-05 (토) 프리미엄방' },
+  "p_karina": { caption: '12/05 02:52 · 카리나 산타 복장 관점비틀기(각도기)', meta: '2026-12-05 (토) 프리미엄방' },
+  "s_illit": { caption: '12/08 17:53 · 사담방 시연 ① 아일릿(원희 vs 이로하) 트래픽 1,210만', meta: '2026-12-08 (화) 사담방' },
+  "s_mindmap": { caption: '12/08 17:54 · 사담방 시연 ② 이어서 찾는 말 마인드맵', meta: '2026-12-08 (화) 사담방' },
+  "p_jwy1": { caption: '12/09 02:23 · 기발한 비틀기 ① 장원영 빈집 카드 (시간당 5.7만)', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_jwy2": { caption: '12/09 02:24 · 기발한 비틀기 ② 장원영 6개 각도 마인드맵 → 알쓸신잡 TOP 5', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_btn": { caption: '12/09 02:29 · 비틀기 / 마인드맵 펼치기 버튼 위치 안내', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex1": { caption: '12/09 04:41 · 실전 ① 순위·TOP 일본어 망언 TOP5 (수요 시간당 2.2만)', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex2": { caption: '12/09 04:42 · 실전 ② 비교·대결 기부왕 김장훈 vs 션', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex3": { caption: '12/09 04:43 · 실전 ③ 비교·대결 솔로 성적 비교 (빈집)', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex4": { caption: '12/09 04:43 · 실전 ④ 순위·TOP 정국 피처링 곡 성적 TOP5', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex5": { caption: '12/09 04:43 · 실전 ⑤ 순위·TOP 무대 의상 레전드 TOP5', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex6": { caption: '12/09 04:44 · 실전 ⑥ 순위·TOP 손흥민 시그니처 턴에 당한 수비수 TOP5', meta: '2026-12-09 (수) 프리미엄방' },
+  "p_ex7": { caption: '12/09 04:44 · 실전 ⑦ 기발한 비틀기 — 베스티 무대 의상 색 AI 카운팅', meta: '2026-12-09 (수) 프리미엄방' }
+};
+const GALLERY_ORDER = ["p_teaser1", "p_teaser2", "p_open1", "p_open2", "p_open3", "p_karina", "s_illit", "s_mindmap", "p_jwy1", "p_jwy2", "p_btn", "p_ex1", "p_ex2", "p_ex3", "p_ex4", "p_ex5", "p_ex6", "p_ex7"];
+let currentFilter = 'all';
+let currentLbIdx = 0;
+
+function setRoomFilter(room, btn) {
+  currentFilter = room;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const cards = document.querySelectorAll('.tl-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const roomOk = currentFilter === 'all' || card.dataset.room === currentFilter || (currentFilter === 'premium' && card.id === 'e5');
+    const textOk = !q || (card.dataset.search || '').includes(q);
+    if (roomOk && textOk) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('matchCount').textContent = `총 ${visible}개 세션 표시 중`;
+  document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
+}
+
+function toggleAllQuotes(open) {
+  document.querySelectorAll('.quote-box').forEach(d => d.open = open);
+}
+
+function safeStoreGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (err) {
+    console.warn('localStorage read unavailable:', err);
+    return null;
+  }
+}
+function safeStoreSet(key, val) {
+  try {
+    window.localStorage.setItem(key, val);
+  } catch (err) {
+    console.warn('localStorage write unavailable:', err);
+  }
+}
+
+function copyText(btn, preId) {
+  const el = document.getElementById(preId);
+  if (!el) return;
+  const text = el.innerText;
+  const markCopied = () => {
+    const orig = btn.textContent;
+    btn.textContent = '✅ 복사됨!';
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  };
+  const fallbackCopy = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (err) {
+      console.warn('Fallback copy failed:', err);
+    }
+    document.body.removeChild(ta);
+    if (ok) {
+      markCopied();
+    } else {
+      window.prompt('아래 명령어를 복사해 사용하세요:', text);
+    }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(markCopied).catch((err) => {
+      console.warn('Clipboard API failed, trying fallback:', err);
+      fallbackCopy();
+    });
+  } else {
+    fallbackCopy();
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  safeStoreSet('vmap_guide_theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ 라이트 모드' : '🌙 다크 모드';
+}
+(function initTheme() {
+  const saved = safeStoreGet('vmap_guide_theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').textContent = '☀️ 라이트 모드';
+  }
+})();
+
+// Checklist persistence
+(function initChecklist() {
+  document.querySelectorAll('#routineList input[type="checkbox"]').forEach(cb => {
+    const k = 'vmap_chk_' + cb.dataset.chk;
+    if (safeStoreGet(k) === '1') {
+      cb.checked = true;
+      cb.closest('.chk-item').classList.add('done');
+    }
+    cb.addEventListener('change', () => {
+      safeStoreSet(k, cb.checked ? '1' : '0');
+      cb.closest('.chk-item').classList.toggle('done', cb.checked);
+    });
+  });
+})();
+
+// Lightbox
+function openLightbox(key) {
+  const idx = GALLERY_ORDER.indexOf(key);
+  if (idx === -1) return;
+  currentLbIdx = idx;
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('open');
+}
+function renderLightbox() {
+  const key = GALLERY_ORDER[currentLbIdx];
+  const item = GALLERY[key];
+  const imgEl = document.querySelector(`[data-img-key="${key}"] img`);
+  document.getElementById('lbImg').src = imgEl ? imgEl.src : '';
+  document.getElementById('lbCap').textContent = `${currentLbIdx + 1} / ${GALLERY_ORDER.length} · [${item.meta}] ${item.caption}`;
+}
+function stepLightbox(delta) {
+  currentLbIdx = (currentLbIdx + delta + GALLERY_ORDER.length) % GALLERY_ORDER.length;
+  renderLightbox();
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') stepLightbox(-1);
+  if (e.key === 'ArrowRight') stepLightbox(1);
+});
+</script>
+</body>
+</html>
