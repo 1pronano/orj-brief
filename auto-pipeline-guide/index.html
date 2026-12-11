@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1번 단독 · 소재 발굴 → 영상 업로드 완전 자동화 마스터 가이드</title>
+<meta name="description" content="스위칭쇼츠 2기 전수조사 기반 소재장전·황금키워드·앞단 5중 검문소·GPU 1회 렌더·3종 썸네일·무API 예약 업로드 완전 자동화 셋팅 및 자동공장 CLI 정본" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="1번 단독 · 소재 발굴 → 영상 업로드 완전 자동화 마스터 가이드" />
+<meta property="og:description" content="스위칭쇼츠 2기 전수조사 기반 소재장전·황금키워드·앞단 5중 검문소·GPU 1회 렌더·3종 썸네일·무API 예약 업로드 완전 자동화 셋팅 및 자동공장 CLI 정본" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --teal: #0f766e;
+  --teal-soft: #f0fdfa;
+  --teal-border: #99f6e4;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --rose-border: #fecdd3;
+  --green: #047857;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --code-bg: #0b1220;
+  --code-bar: #162033;
+  --code-text: #e2e8f0;
+  --shadow: 0 10px 28px rgba(15, 23, 42, .07);
+  --radius: 16px;
+}
+body.dark {
+  --bg: #090e1a;
+  --surface: #111827;
+  --surface-2: #192336;
+  --border: #25344d;
+  --border-strong: #374c6e;
+  --text: #dbe4f0;
+  --text-strong: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, .16);
+  --accent-border: rgba(96, 165, 250, .35);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(20, 184, 166, .14);
+  --teal-border: rgba(45, 212, 191, .35);
+  --purple: #a78bfa;
+  --purple-soft: rgba(139, 92, 246, .15);
+  --purple-border: rgba(167, 139, 250, .35);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, .14);
+  --amber-border: rgba(251, 191, 36, .35);
+  --rose: #fb7185;
+  --rose-soft: rgba(244, 63, 94, .14);
+  --rose-border: rgba(251, 113, 133, .35);
+  --green: #34d399;
+  --green-soft: rgba(16, 185, 129, .14);
+  --green-border: rgba(52, 211, 153, .35);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 16px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1140px; margin: 0 auto; padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  font-family: 'Paperlogy', sans-serif; font-weight: 800; font-size: 15px;
+  color: var(--text-strong); text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.nav-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-pill {
+  text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
+  transition: all .15s ease;
+}
+.nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+.nav-pill.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.theme-btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong);
+  border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 28px 18px 80px; }
+.hero {
+  border-radius: 22px; padding: 34px 30px; color: #fff; box-shadow: var(--shadow);
+  margin-bottom: 26px; position: relative; overflow: hidden;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Paperlogy', sans-serif; font-weight: 800;
+  font-size: clamp(24px, 4vw, 36px); line-height: 1.25; margin: 0 0 12px;
+}
+.hero p { margin: 0; font-size: 15.5px; opacity: .94; max-width: 820px; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px; margin-top: 22px;
+}
+.kpi {
+  background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22);
+  border-radius: 14px; padding: 13px 15px;
+}
+.kpi .val { font-family: 'Paperlogy', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.kpi .lbl { font-size: 12.5px; opacity: .88; margin-top: 4px; }
+
+.toc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 20px; margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+}
+.toc strong { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.toc a {
+  font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none;
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  padding: 4px 11px; border-radius: 999px;
+}
+.toc a:hover { filter: brightness(.95); }
+
+.sec {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 26px 26px; margin-bottom: 22px; box-shadow: var(--shadow);
+  scroll-margin-top: 72px;
+}
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.sec-num {
+  font-family: 'Paperlogy', sans-serif; font-size: 13px; font-weight: 800;
+  padding: 4px 10px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+}
+.sec h2 {
+  font-family: 'Paperlogy', sans-serif; font-size: 21px; font-weight: 800;
+  color: var(--text-strong); margin: 0;
+}
+.sec h3 {
+  font-size: 16.5px; font-weight: 800; color: var(--text-strong); margin: 20px 0 8px;
+}
+.lead { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 17px 18px;
+}
+.card.accent { background: var(--accent-soft); border-color: var(--accent-border); }
+.card.teal { background: var(--teal-soft); border-color: var(--teal-border); }
+.card.purple { background: var(--purple-soft); border-color: var(--purple-border); }
+.card.amber { background: var(--amber-soft); border-color: var(--amber-border); }
+.card.rose { background: var(--rose-soft); border-color: var(--rose-border); }
+.card.green { background: var(--green-soft); border-color: var(--green-border); }
+.card-title { font-weight: 800; font-size: 15.5px; color: var(--text-strong); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+.card ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.2px; }
+.card li { margin-bottom: 5px; }
+
+.tag {
+  display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+}
+.tag.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+.tag.warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.tag.stop { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+.tag.info { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+.flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0;
+}
+.step-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 14px; position: relative;
+}
+.step-box .st-no {
+  font-family: 'Paperlogy', sans-serif; font-size: 12px; font-weight: 800; color: var(--accent);
+  margin-bottom: 4px;
+}
+.step-box .st-title { font-weight: 800; font-size: 15px; color: var(--text-strong); margin-bottom: 6px; }
+.step-box .st-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+.tbl-wrap { overflow-x: auto; margin: 12px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 800; color: var(--text-strong); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+.code-card {
+  background: var(--code-bg); color: var(--code-text); border-radius: 14px; overflow: hidden;
+  margin: 12px 0; border: 1px solid #1e293b;
+}
+.code-bar {
+  background: var(--code-bar); padding: 8px 14px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 12.5px; color: #94a3b8; gap: 10px;
+}
+.copy-btn {
+  background: #2563eb; color: #fff; border: 0; border-radius: 7px; padding: 4px 10px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: #1d4ed8; }
+pre {
+  margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 13.3px; line-height: 1.62;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+}
+code {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: .9em; background: var(--surface-2); padding: 2px 6px; border-radius: 6px;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; }
+
+.callout {
+  border-left: 4px solid var(--accent); background: var(--accent-soft);
+  padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 14px 0; font-size: 14.3px;
+}
+.callout.rose { border-left-color: var(--rose); background: var(--rose-soft); }
+.callout.green { border-left-color: var(--green); background: var(--green-soft); }
+.callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+
+.timeline { border-left: 3px solid var(--accent-border); margin: 14px 0 6px 10px; padding-left: 20px; }
+.tl-item { position: relative; margin-bottom: 18px; }
+.tl-item::before {
+  content: ''; position: absolute; left: -28px; top: 5px; width: 13px; height: 13px;
+  border-radius: 50%; background: var(--accent); border: 3px solid var(--surface);
+}
+.tl-time { font-family: 'Paperlogy', sans-serif; font-size: 13px; font-weight: 800; color: var(--accent); }
+.tl-title { font-weight: 800; font-size: 15.5px; color: var(--text-strong); margin: 2px 0 4px; }
+.tl-body { font-size: 14px; color: var(--text); }
+
+.link-hub {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px;
+}
+.hub-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 15px;
+  padding: 18px; transition: transform .15s ease, border-color .15s ease;
+}
+.hub-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.hub-card .hub-kicker { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+.hub-card .hub-name { font-family: 'Paperlogy', sans-serif; font-size: 17px; font-weight: 800; color: var(--text-strong); margin-bottom: 6px; }
+.hub-card .hub-desc { font-size: 13.5px; color: var(--muted); }
+
+footer {
+  text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 680px) {
+  .hero { padding: 24px 20px; }
+  .sec { padding: 20px 16px; }
+  body { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://1pronano.github.io/orj-brief/master-automation-tower/">🚀 스위칭쇼츠 2기 자동화 · 관제탑 정본</a>
+    <nav class="nav-pills" aria-label="문서 전환">
+      <a class="nav-pill active" href="https://1pronano.github.io/orj-brief/auto-pipeline-guide/">1번 · 완전자동화</a>
+      <a class="nav-pill " href="https://1pronano.github.io/orj-brief/control-tower-guide/">2번 · 관제탑·모바일</a>
+      <a class="nav-pill " href="https://1pronano.github.io/orj-brief/master-automation-tower/">1+2 통합 마스터</a>
+      <button type="button" id="themeToggle" class="theme-btn">🌙 다크</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="background:linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0f766e 100%);">
+    
+    <div class="hero-badge">⚙️ 공유링크 1 (단독판) · 2026-12-12 실측 구현 완료</div>
+    <h1>소재 발굴 → 영상 업로드<br/>완전 자동화 프로세스 마스터 가이드</h1>
+    <p>스위칭쇼츠 2기 전체 강의(35강 + 11/19·11/25·11/28·12/01·12/02 특강)와 카카오톡 프리미엄방·사담방·공지방 95일 대화 전수조사를 바탕으로, <strong>0순위 앞단 완결·사후 검수 금지·GPU 1회 렌더·무API 예약 업로드</strong>를 단일 CLI(<code>자동공장</code>)로 묶은 최효율 셋팅 정본입니다.</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="val">6단계</div><div class="lbl">발굴→승인→검문→렌더→납품→예약</div></div>
+      <div class="kpi"><div class="val">10 / 10</div><div class="lbl">로컬 자동화 핵심 CLI 연동 완료</div></div>
+      <div class="kpi"><div class="val">1회 렌더</div><div class="lbl">앞단 완결 · 사후 검수 0회 · GPU 전용</div></div>
+      <div class="kpi"><div class="val">API 0원</div><div class="lbl">볼케이노킷(:8777) 스튜디오 예약 출격</div></div>
+    </div>
+    
+  </section>
+
+  <nav class="toc" aria-label="목차">
+    <strong>빠른 이동</strong>
+    <a href="#overview">6단계 한눈에 보기</a><a href="#stage1">① 소재 발굴 자동화</a><a href="#stage2">② 10% 휴먼터치 &amp; 앞단 검문소</a><a href="#stage3">③ 제작·오디오·GPU 1회 렌더</a><a href="#stage4">④ 3종 썸네일 &amp; 단일 납품</a><a href="#stage5">⑤ 무API 예약 업로드 &amp; 다국어</a><a href="#cli">실제 구현 CLI(자동공장)</a><a href="#rules">전수조사 핵심 수치·금지표</a>
+  </nav>
+
+  
+  <section class="sec" id="overview">
+    <div class="sec-head"><span class="sec-num">00</span><h2>전수조사 결론: 가장 효율적인 6단계 자동화 뼈대</h2></div>
+    <p class="lead">강의(10/06·10/24·10/25·11/19·11/28·12/01)와 실전 고수들(쇼츠대폭발·오르제이·개발남노씨·따라가자·유라짱·초보아자자·빠꼼이)의 공통 결론은 <strong>«사후 검수로 재렌더하지 말고, 앞단에서 100% 검증해 1회 렌더 후 시간차 예약 출격»</strong>입니다.</p>
+    <div class="flow">
+      <div class="step-box"><div class="st-no">STEP 1</div><div class="st-title">소재 자동 장전</div><div class="st-desc">매일 08:40 <code>소재장전</code> + <code>황금키워드</code>(트래픽85+제브15) + <code>파인더3총사</code></div></div>
+      <div class="step-box"><div class="st-no">STEP 2</div><div class="st-title">10% 입구 승인</div><div class="st-desc">사장은 상위 후보 낙점 + 첫 1.5초 후킹 문장만 30초 컨펌(<code>자동공장 approve</code>)</div></div>
+      <div class="step-box"><div class="st-no">STEP 3</div><div class="st-title">앞단 물리 검문소</div><div class="st-desc">렌더 전 <code>pre-gate5</code> + <code>SOURCES.md</code> + 1:1 물증·무반복 AST 차단(Exit 0)</div></div>
+      <div class="step-box"><div class="st-no">STEP 4</div><div class="st-title">GPU 1회 렌더</div><div class="st-desc"><code>tts_cache</code> + 정본 SFX/BGM(2,016종) + <code>h264_videotoolbox</code> 1회 렌더</div></div>
+      <div class="step-box"><div class="st-no">STEP 5</div><div class="st-title">3종 썸네일·납품</div><div class="st-desc"><code>thumb3abc</code> A/B/C 3장 + <code>vt state done DELIVER</code> ORICO_SSD 단일 납품</div></div>
+      <div class="step-box"><div class="st-no">STEP 6</div><div class="st-title">무API 예약·다국어</div><div class="st-desc"><code>자동공장 next-slot</code> 속도 조절 + 볼케이노킷 예약 + <code>vk-ytlangs</code> 6~20개국</div></div>
+    </div>
+    <div class="callout rose">
+      <strong>⚠️ 0순위 최상위 규칙 (절대 불변):</strong> 영상을 다 만들고 나서 사후 검수(<code>scan.py</code>, 48칸 필름시트, 미세 px/0.05초 재판독)로 재렌더하지 않습니다. 모든 사실 대조·자막·물증·구도·오디오 검증은 <strong>렌더 전 앞단</strong>에서 끝내고, 렌더 후에는 파일 정상 생성(sanity)만 확인하고 즉시 납품·예약합니다.
+    </div>
+  </section>
+
+  <section class="sec" id="stage1">
+    <div class="sec-head"><span class="sec-num">01</span><h2>1단계: 소재 발굴 완전 자동화 (매일 08:40 무인 장전)</h2></div>
+    <p class="lead">«편집보다 소재=중복도(한국 빈집 ✔ + 누운 소재 😴)가 90%» — 쇼츠대폭발 11/25·12/01 특강</p>
+    <div class="grid-3">
+      <div class="card accent">
+        <div class="card-title">🌅 매일 08:40 자동 장전 <span class="tag ok">가동 중</span></div>
+        <ul>
+          <li><code>com.dongkeun.sojae-jangjeon.plist</code>가 매일 08:40 자동 실행</li>
+          <li>3갈래 수집: ① 틱허브 24h 급상승 ② 카톡 «나에게» 링크 ③ 뉴스·커뮤니티 랭킹</li>
+          <li><strong>제브(jev-1.14.0) 100점 점수화</strong>: 후킹30 · 물증30 · 스토리20 · 적합20</li>
+          <li><code>~/마스터/공장/대기열.md</code> 자동 누적(현재 <strong>115건</strong> 장전 확인)</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <div class="card-title">🏆 황금키워드 30위 표 <span class="tag ok">설치됨</span></div>
+        <ul>
+          <li>명령어: <code>황금키워드 후보.jsonl</code></li>
+          <li>정렬 공식: <strong>트래픽 85%</strong>(월15·주간15·상승25·노출처10·언급10·조회10) + <strong>제브 15%</strong></li>
+          <li>이름만 덩그러니 금지 → 검색 의도 구체 문구 + 한 줄 설명 + 경쟁 색(🟢🟡🔴)</li>
+          <li><code>jev-search</code> + 볼케이노킷 연동 시 900건 21초 수집(12/01 특강)</li>
+        </ul>
+      </div>
+      <div class="card purple">
+        <div class="card-title">🧭 파인더 3총사 · 빈집 선점 <span class="tag info">로컬 :8999</span></div>
+        <ul>
+          <li>명령어: <code>파인더3총사</code> (NexLev + Channel Finder + Remix Finder)</li>
+          <li><strong>빈집 기준:</strong> 한국어 검색 0개(✔) + <strong>누운 소재(😴)</strong>(누적 100만↑ &amp; 현재 시간당 100회↓)</li>
+          <li><strong>해외 롱폼 아웃라이어:</strong> 구독 1K~50K · 배수 10~100x · RPM $10+ · 최근 30일 35편 이하 VPH ≥ 400</li>
+          <li>유튜브 수집은 순차 1줄 · 총 250회 이내(병렬 IP 차단 방지)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stage2">
+    <div class="sec-head"><span class="sec-num">02</span><h2>2~3단계: 10% 휴먼터치 입구 승인 + 앞단 5중 물리 검문소</h2></div>
+    <p class="lead">«딸깍 100%는 안 터진다 — 입구 10%(소재 낙점 + 첫 1.5초 후킹)만 사람이 찍고, 거짓 완료 보고는 코드 검문소(Exit 0)로 원천 차단한다» — 오르제이 #2331 &amp; 10/24 강의</p>
+    <div class="grid-2">
+      <div class="card green">
+        <div class="card-title">✅ 10% 휴먼터치 (30초 컨펌)</div>
+        <ul>
+          <li><code>자동공장 discover</code>로 100점 상위 후보 확인</li>
+          <li>마음에 드는 순위를 <code>자동공장 approve 1 --channel 찰나도파민</code>으로 1초 승인</li>
+          <li><strong>제작 앞단 순서 고정:</strong> <strong>썸네일 카피 → 90초 콜드오픈(쇼츠는 0.0초 훅) → 본편</strong></li>
+          <li>원본 자료 길이 = 목표 영상 길이 확인(짧은 자료로 억지 20분 금지)</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <div class="card-title">🛡️ 앞단 물리 검문소 (<code>pre-gate5</code> · <code>자동공장 precheck</code>)</div>
+        <ul>
+          <li><strong>① 사실 대조:</strong> <code>SOURCES.md</code> 실제 출처 URL 실존 확인(허위·날조 0%)</li>
+          <li><strong>② 말대본 게이트:</strong> 0~15초 설명문/연대기 도입 차단, 구어체·숫자 한글 발음·열린 루프 확인</li>
+          <li><strong>③ 무루프 AST 차단:</strong> 빌드 코드 내 <code>% len</code>, <code>itertools.cycle</code>, 동일 구간 겹침 기계 차단</li>
+          <li><strong>④ 구도·크롭 앞단 확정:</strong> <code>cropcheck</code>으로 얼굴·스코어보드·원본 자막 잘림만 선제 제거(오감 불가 미세 px 무시)</li>
+          <li><strong>⑤ GPU 강제 게이트:</strong> <code>gates.json</code> <code>gpu_encode.fallback=false</code> 확인 후 Exit 0 통과본만 렌더</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stage3">
+    <div class="sec-head"><span class="sec-num">03</span><h2>4단계: 2세대 고속 제작 · 정본 오디오 · GPU 1회 렌더</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>영역</th><th>스위칭2기 최신 정본 세팅</th><th>로컬 구현 도구</th><th>효율/절감 효과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>음성(TTS)</strong></td>
+            <td>대본 확정 후 1회 생성 + 문장 해시 <code>tts_cache/&lt;hash&gt;.wav</code> 캐싱 (쇼츠 타입캐스트 / 해외·다큐 ElevenLabs v4 API)</td>
+            <td><code>tts_cache</code> · <code>Speechmatics</code> (Whisper 금지)</td>
+            <td>수정 시 변경 문장만 재합성 → <strong>크레딧 70~80% 절감</strong></td>
+          </tr>
+          <tr>
+            <td><strong>효과음·BGM</strong></td>
+            <td>정본 라이브러리(고유 SFX 1,297 + BGM 719 = 2,016종) · <code>-14 LUFS</code>(±2 LU) · True Peak <code>-1.0 dBFS↓</code> · 보컬포켓 <code>2.2kHz -6dB</code></td>
+            <td><code>sfx-pick longform-kit</code> (ORICO_SSD 직결)</td>
+            <td>0.85s 라이저→0.25s Silence Drop→시네마틱 붐 자동 매핑</td>
+          </tr>
+          <tr>
+            <td><strong>이미지·영상 생성</strong></td>
+            <td>구글 플로우 에이전트(한 통 10개 · 사람 손 속도 · 이미지 <strong>0크레딧</strong> · 영상 ≤15크레딧) · 누끼 Cloudflare 월 5,000장 무료</td>
+            <td><code>flow-kit</code> (볼케이노킷 <code>:8777</code> 전용)</td>
+            <td>유료 API 과금 0원 · 봇 경고 시 즉시 중단 안전장치</td>
+          </tr>
+          <tr>
+            <td><strong>2세대 GPU 렌더</strong></td>
+            <td>4K 대신 <code>1080p + cas=0.86 + unsharp</code> · 2-Pass(.ass 분리) · 720p 앞단 프리뷰 + <code>concat -c copy</code> · <strong>2-Slot RAM 보호 큐</strong></td>
+            <td><code>~/.local/bin/ffmpeg</code> (<code>h264_videotoolbox</code> 강제) · <code>esrgan-auto</code> (CoreML ALL 57.4fps)</td>
+            <td>렌더 속도 <strong>4배 가속</strong> · M1/M-시리즈 16GB OOM 크래시 0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="stage4">
+    <div class="sec-head"><span class="sec-num">04</span><h2>5단계: AI 티 0% 3종 썸네일 &amp; ORICO_SSD 단일 납품</h2></div>
+    <div class="grid-2">
+      <div class="card purple">
+        <div class="card-title">🎨 3단 극대비 A/B/C 3종 썸네일 (<code>thumb3abc</code>)</div>
+        <ul>
+          <li><strong>3종 동시 생성(1280×720):</strong> ① 컬러 분할 극대비 ② 단독 중앙 얼빡+스포트라이트 ③ 흑백 인물+컬러 오브젝트</li>
+          <li><strong>규격:</strong> OpenCV 얼굴 자동 클로즈업 + 핵심 오브젝트 1개 + 결말 숨긴 4~7자 2줄 굵은 고딕(자간 -15~-20)</li>
+          <li><strong>유튜브 A/B/C 테스트 직결 + 0~3초 첫 컷 1:1 연결</strong></li>
+          <li><strong>24시간 심폐소생:</strong> 공개 24h 뒤 CTR 저조작 자동 감지 → V2 썸네일 교체 (현재 실측 대상 37건 추적 중)</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <div class="card-title">📦 ORICO_SSD 단일 납품 (<code>vt state done DELIVER</code>)</div>
+        <ul>
+          <li>경로: <code>/Volumes/ORICO_SSD/video-media/outputs/&lt;프리셋&gt;/&lt;날짜&gt;/&lt;최종제목&gt;.mp4</code></li>
+          <li><strong>끝자리 <code>_2</code>·<code>_3</code>·중간본 중복 납품 영구 금지</strong> (구버전은 <code>out/_old/</code> 자동 격리)</li>
+          <li>6단계 출고 보고서(<code>-report.html</code>) 생성 + 완료 음성(<code>작업완료</code>) 자동 송출</li>
+          <li><code>자동공장 package --review</code>로 세션실 검수함(앞단 점수 포함) 자동 등록</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stage5">
+    <div class="sec-head"><span class="sec-num">05</span><h2>6단계: 무API 예약 업로드 · 속도 조절 루틴 · 다국어 자동화</h2></div>
+    <p class="lead">«유튜브 API는 일일 할당량(하루 몇 개)에 막힌다 → 볼케이노킷(:8777 /studio)으로 크롬 프로필 스튜디오를 직접 제어해 API 비용·쿼터 0원으로 무제한 예약한다» — 쇼츠대폭발 11/28·12/01 · 초보아자자</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>채널 단계 (최근 48시간 조회수)</th><th>일일 업로드 횟수</th><th>자동 산출 예약 시각 (<code>자동공장 next-slot</code>)</th><th>운영 수칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>초기·안정화 (48h 1만 미만)</td><td><strong>일 1편</strong> (<code>--tier 1</code>)</td><td><code>18:00</code></td><td>비공개→저작권(CID) 클린 확인 후 예약</td></tr>
+          <tr><td>성장 구간 (48h 1만 초과)</td><td><strong>일 2편</strong> (<code>--tier 2</code>)</td><td><code>10:00</code> · <code>18:00</code></td><td>기존 예약 슬롯(<code>업로드기록.jsonl</code>) 자동 회피</td></tr>
+          <tr><td>확장 구간 (3편 체제)</td><td><strong>일 3편</strong> (<code>--tier 3</code>)</td><td><code>09:00</code> · <code>15:00</code> · <code>21:00</code></td><td>4~6시간 간격 흩뿌리기</td></tr>
+          <tr><td>폭발 구간 (48h 10만 초과)</td><td><strong>일 4편</strong> (<code>--tier 4</code>)</td><td><code>07:00</code> · <code>12:00</code> · <code>17:00</code> · <code>21:00</code></td><td>조회 미달 시 4→2→1 자동 하향 · 500회 미만 회수(<code>쇼츠업로더</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="card accent">
+        <div class="card-title">🌐 다국어 무인 등록 (<code>vk-ytlangs</code>)</div>
+        <ul>
+          <li>한국 채널: 롱폼 <strong>6개국</strong>(영·스·일·태·중간·중번) / 플리 <strong>20개국</strong></li>
+          <li>사전 필수: 스튜디오 <strong>«자동 더빙 허용» OFF</strong> + vidIQ OFF</li>
+          <li>제목 ≤100자 · 설명 ≤4,998자 · 태그 ≤500자 선행 계산 + 제브 3겹 번역 검문</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="card-title">🔐 등록 채널 현황 (<code>업로드채널.json</code>)</div>
+        <ul>
+          <li><strong>뭣이</strong> (뇌전구 · 브랜드 채널 · 일 2편 기본)</li>
+          <li><strong>중헌디</strong> (뇌전구 · 기본 채널 · 일 1편 기본)</li>
+          <li><strong>찰나도파민</strong> (스포츠 · <code>cuket24</code> · 일 2편 기본)</li>
+          <li><code>1구글계정 = 1채널 = 1크롬프로필</code> 격리 · 공개(Public) 전환은 예약/직접 확인 안전 잠금</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cli">
+    <div class="sec-head"><span class="sec-num">06</span><h2>실제 이 맥북에 구축된 원스톱 CLI — <code>자동공장</code></h2></div>
+    <p class="lead">위치: <code>~/Desktop/video-project/tools/autofactory.py</code> → 심링크 <code>~/.local/bin/자동공장</code> (별칭 <code>autofactory</code>) · <code>harness2 code-check</code> 통과 완료</p>
+    <div class="code-card"><div class="code-bar"><span>1) 6단계 전체 인프라·대기열·다음 예약 슬롯 1초 진단</span><button type="button" class="copy-btn">📋 복사</button></div><pre><code>자동공장 status</code></pre></div>
+    <div class="code-card"><div class="code-bar"><span>2) 공장 대기열 상위 후보 조회 &amp; 1위 소재 제작 승인</span><button type="button" class="copy-btn">📋 복사</button></div><pre><code>자동공장 discover --mode queue --top 10
+자동공장 approve 1 --channel 찰나도파민</code></pre></div>
+    <div class="code-card"><div class="code-bar"><span>3) 렌더 전 앞단 물리 검문소 1회 실행 (SOURCES.md + pre-gate5 + GPU 게이트)</span><button type="button" class="copy-btn">📋 복사</button></div><pre><code>자동공장 precheck --job /경로/작업폴더 --script /경로/script.json --code /경로/build.py</code></pre></div>
+    <div class="code-card"><div class="code-bar"><span>4) 속도 조절 룰 기반 다음 최적 예약 시각 자동 산출 (중복 자동 회피)</span><button type="button" class="copy-btn">📋 복사</button></div><pre><code>자동공장 next-slot --channel 찰나도파민 --tier 2 --count 3</code></pre></div>
+    <div class="code-card"><div class="code-bar"><span>5) 완성본 단일 확인 → 세션실 검수함 등록 → 최적 슬롯 자동 예약 업로드</span><button type="button" class="copy-btn">📋 복사</button></div><pre><code># 안전 리허설 (--dry-run)
+자동공장 package --job /경로/작업폴더 --preset 스포츠 --channel 찰나도파민 --score 92 --review --upload schedule --dry-run
+
+# 실전 실행
+자동공장 package --job /경로/작업폴더 --preset 스포츠 --channel 찰나도파민 --score 92 --review --upload schedule</code></pre></div>
+  </section>
+
+  <section class="sec" id="rules">
+    <div class="sec-head"><span class="sec-num">07</span><h2>전수조사 핵심 합격선 &amp; 절대 금지 체크리스트</h2></div>
+    <div class="grid-2">
+      <div class="card green">
+        <div class="card-title">📊 성과 합격선 &amp; 운영 원칙</div>
+        <ul>
+          <li>쇼츠: 스와이프 생존율 <strong>75%+</strong> · 평균 지속률 <strong>90%+</strong> · 3초 90%+</li>
+          <li>롱폼: <strong>CTR 7%+</strong>(1~2%면 썸네일·제목 즉시 교체) · AVD 방어 떡밥 7/13/18분</li>
+          <li>씨앗 3~4채널 × 15편 완주 → 터진 결 5편 연속 꼬꼬무 → 효자 채널 80% 집중</li>
+          <li>정상 작동 폴더는 <code>채널명_기준판</code> 동결, 실험은 <code>_실험</code> 복사본에서만</li>
+          <li>배급사 허용: 아마존·유니버설·파라마운트·NBC·라이온스게이트·2010년↓ 구작 외화</li>
+        </ul>
+      </div>
+      <div class="card rose">
+        <div class="card-title">🚫 절대 금지 사항 (정지·낭비 직결)</div>
+        <ul>
+          <li><strong>렌더 후 사후 검수 및 미세 수치(px·0.05초·±1 LU) 재렌더 금지</strong></li>
+          <li><strong>해수창·시청시간 구매·블로그 애드센스 연결 금지</strong>(연좌제 90% 원인)</li>
+          <li><strong>재사용 항소 중 기존 영상 삭제·수정·새 업로드 절대 금지</strong>(자동 기각)</li>
+          <li><strong>API 자동 충전(Auto top-up)·연간 결제 금지</strong></li>
+          <li><strong>금지 배급사:</strong> 디즈니·소니·국내 지상파/종편/tvN/CJ·일본 애니·동시방영작</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    
+
+  <section class="sec" id="other-guides">
+    <div class="sec-head">
+      <span class="sec-num">LINK</span>
+      <h2>3종 공유 가이드 바로가기</h2>
+    </div>
+    <div class="link-hub">
+      <a class="hub-card" href="https://1pronano.github.io/orj-brief/auto-pipeline-guide/">
+        <div class="hub-kicker">공유링크 1 · 단독판</div>
+        <div class="hub-name">⚙️ 소재→업로드 완전자동화</div>
+        <div class="hub-desc">소재장전·황금키워드·앞단 5중 검문소·GPU 1회 렌더·3종 썸네일·무API 예약 업로드까지 6단계 완전 셋팅</div>
+      </a>
+      <a class="hub-card" href="https://1pronano.github.io/orj-brief/control-tower-guide/">
+        <div class="hub-kicker">공유링크 2 · 단독판</div>
+        <div class="hub-name">🗼 관제탑 · 매니저 · 모바일 원격</div>
+        <div class="hub-desc">세션실(꼼이) + AGY 6부서(오르제이) + 매니저 단일 대화(초보아자자) + 텔레그램·모바일 브릿지(:8792)</div>
+      </a>
+      <a class="hub-card" href="https://1pronano.github.io/orj-brief/master-automation-tower/">
+        <div class="hub-kicker">공유링크 3 · 통합 마스터</div>
+        <div class="hub-name">🔥 1번 × 2번 최효율 통합 시스템</div>
+        <div class="hub-desc">사장은 10% 의사결정만, 하루 24시간 무인 운영 타임라인 + 외출 시 핸드폰 한 줄 명령어 치트시트</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    스위칭쇼츠 2기 전체 35강 + 최신 특강(11/19~12/02) + 카톡 3방(09/08~12/11) + 실측 MacBook 환경 기반 · 갱신일 2026-12-12
+  </footer>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle');
+  function applyTheme(mode) {
+    document.body.classList.toggle('dark', mode === 'dark');
+    if (btn) btn.textContent = mode === 'dark' ? '☀️ 라이트' : '🌙 다크';
+  }
+  try {
+    var saved = localStorage.getItem('orj_tower_theme');
+    if (saved === 'dark' || saved === 'light') applyTheme(saved);
+  } catch (err) {
+    console.warn('theme read failed:', err);
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = document.body.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('orj_tower_theme', next);
+      } catch (err) {
+        console.warn('theme save failed:', err);
+      }
+    });
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = b.closest('.code-card').querySelector('pre');
+      if (!pre) return;
+      var txt = pre.innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          var prev = b.textContent;
+          b.textContent = '✅ 복사됨';
+          setTimeout(function () { b.textContent = prev; }, 1600);
+        }).catch(function (err) {
+          console.warn('clipboard copy failed:', err);
+          b.textContent = '직접 선택 복사';
+        });
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
