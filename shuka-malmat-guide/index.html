@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>쇼츠대폭발 슈카월드 말맛 대본 활용 &amp; 타 카테고리 적용 완전 가이드</title>
+<meta name="description" content="스위칭쇼츠 2기방 쇼츠대폭발님 최신 대화 원문 전문, 슈카월드 말맛대본 v7.0 15비트 구조, 타 카테고리 롱폼 적용 워크플로우, 원클릭 복붙 프롬프트와 실전 꿀팁 총정리." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="쇼츠대폭발 슈카월드 말맛 대본 활용 &amp; 타 카테고리 적용 완전 가이드" />
+<meta property="og:description" content="🎯 한 줄 공식 · 💬 쇼츠대폭발님 카톡 원문 전문 · 🧭 2가지 실전 워크플로우 · 📋 복붙 프롬프트 3종 · 📊 v7.0 15비트/수치표 · 💡 실전 노하우 꿀팁 6선" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e7effa;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --muted: #64748b;
+
+  --accent: #1d4ed8;
+  --accent-2: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+
+  --kakao: #3c1e1e;
+  --kakao-bg: #fef9c3;
+  --kakao-border: #fde047;
+  --kakao-bubble: #fffbeb;
+
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+
+  --green: #047857;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --rose-border: #fecdd3;
+
+  --code-bg: #0b1220;
+  --code-bar: #162033;
+  --code-text: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, .05);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, .08);
+  --fs-base: 16px;
+  --radius: 16px;
+}
+
+body.dark {
+  --bg: #090e1a;
+  --surface: #111827;
+  --surface-2: #192336;
+  --surface-3: #22314c;
+  --border: #25344d;
+  --border-strong: #374c6e;
+  --text: #dbe4f0;
+  --text-strong: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #60a5fa;
+  --accent-2: #93c5fd;
+  --accent-soft: rgba(59, 130, 246, .16);
+  --accent-border: rgba(96, 165, 250, .35);
+
+  --kakao: #fef08a;
+  --kakao-bg: rgba(234, 179, 8, .15);
+  --kakao-border: rgba(250, 204, 21, .35);
+  --kakao-bubble: rgba(250, 204, 21, .10);
+
+  --purple: #c4b5fd;
+  --purple-soft: rgba(139, 92, 246, .16);
+  --purple-border: rgba(167, 139, 250, .38);
+
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, .14);
+  --amber-border: rgba(251, 191, 36, .35);
+
+  --green: #34d399;
+  --green-soft: rgba(16, 185, 129, .14);
+  --green-border: rgba(52, 211, 153, .35);
+
+  --rose: #fb7185;
+  --rose-soft: rgba(244, 63, 94, .14);
+  --rose-border: rgba(251, 113, 133, .35);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, .38);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: var(--fs-base); }
+body {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 84px;
+}
+
+/* Top Progress Bar */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #f59e0b);
+  z-index: 200;
+  transition: width .08s linear;
+}
+
+/* Sticky Top Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #f59e0b);
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.nav-links a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+.ctrl-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 18px 0;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #312e81 100%);
+  color: #f8fafc;
+  border-radius: 22px;
+  padding: 36px 32px 32px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(251, 191, 36, .24) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.badge-glass {
+  background: rgba(255, 255, 255, .14);
+  color: #e0e7ff;
+  border: 1px solid rgba(255, 255, 255, .2);
+}
+.badge-gold {
+  background: rgba(251, 191, 36, .22);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, .42);
+}
+.hero h1 {
+  font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.hero-sub {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  max-width: 780px;
+  margin-bottom: 22px;
+}
+.formula-box {
+  background: rgba(15, 23, 42, .56);
+  border: 1px solid rgba(251, 191, 36, .52);
+  border-left: 5px solid #fbbf24;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.formula-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fbbf24;
+  margin-bottom: 6px;
+}
+.formula-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.62;
+}
+.formula-text mark {
+  background: rgba(251, 191, 36, .26);
+  color: #fef08a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Quick TOC Bar */
+.toc-card {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.toc-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  text-decoration: none;
+  color: var(--text-strong);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: all .15s;
+}
+.toc-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Section Headers */
+section {
+  margin-top: 40px;
+  scroll-margin-top: 72px;
+}
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.sec-head h2 {
+  font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+  font-size: clamp(1.22rem, 2.3vw, 1.55rem);
+  font-weight: 800;
+  color: var(--text-strong);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sec-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+/* Chat Thread Cards */
+.thread-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.thread-card.featured {
+  border: 2px solid var(--accent);
+  box-shadow: 0 8px 26px rgba(37, 99, 235, .10);
+}
+.thread-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
+.pill-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+.pill-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+
+.thread-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chat-msg {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.chat-msg.mentor {
+  background: var(--kakao-bubble);
+  border: 1.5px solid var(--kakao-border);
+  border-left: 5px solid #eab308;
+}
+.chat-msg.ta {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-left: 4px solid var(--purple);
+}
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.speaker {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.speaker-badge {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #eab308;
+  color: #1c1917;
+  font-weight: 800;
+}
+.speaker-badge.ta-badge {
+  background: var(--purple);
+  color: #ffffff;
+}
+.chat-time {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.chat-body {
+  font-size: 0.96rem;
+  color: var(--text);
+  line-height: 1.72;
+  white-space: pre-line;
+}
+.chat-body strong {
+  color: var(--text-strong);
+  font-weight: 800;
+}
+.hl {
+  background: linear-gradient(transparent 62%, rgba(250, 204, 21, .45) 62%);
+  padding: 0 2px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+body.dark .hl {
+  background: rgba(250, 204, 21, .22);
+  color: #fef08a;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* Info Callout */
+.callout {
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin: 14px 0;
+  font-size: 0.92rem;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.callout.warn {
+  border-color: var(--rose-border);
+  background: var(--rose-soft);
+}
+.callout.tip {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+/* Workflow Two Columns */
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+.route-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.route-card.route-a { border-top: 5px solid #2563eb; }
+.route-card.route-b { border-top: 5px solid #7c3aed; }
+.route-head h3 {
+  font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-top: 6px;
+}
+.route-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.route-b .step-num { background: #7c3aed; }
+.step-content strong {
+  display: block;
+  color: var(--text-strong);
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+}
+.step-content p {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.62;
+}
+
+/* Prompt Code Blocks */
+.prompt-card {
+  background: var(--code-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #1e293b;
+}
+.prompt-bar {
+  background: var(--code-bar);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid #26344d;
+}
+.prompt-title {
+  color: #f8fafc;
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  border: 1px solid rgba(96, 165, 250, .45);
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.copy-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+.copy-btn.copied { background: #059669; border-color: #34d399; }
+.prompt-body {
+  padding: 18px 20px;
+  color: var(--code-text);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-size: 0.89rem;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prompt-note {
+  padding: 10px 18px 14px;
+  font-size: 0.82rem;
+  color: #93c5fd;
+  background: rgba(37, 99, 235, .10);
+  border-top: 1px solid #1e293b;
+}
+
+/* Principle Cards & Tip Grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.mini-card h4 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mini-card p, .mini-card li {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+.mini-card ul { padding-left: 18px; margin-top: 6px; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-top: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 620px;
+}
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-weight: 800;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.beat-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.phase-row td {
+  background: var(--surface-3);
+  color: var(--text-strong);
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+/* Collapsible Details */
+details.accordion {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+details.accordion summary {
+  padding: 15px 18px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text-strong);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-2);
+}
+details.accordion summary::after {
+  content: "펼쳐보기 ▾";
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+details.accordion[open] summary::after {
+  content: "접기 ▴";
+}
+.accordion-body {
+  padding: 16px 18px;
+}
+
+/* Interactive Checklist */
+.checklist {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background .15s;
+}
+.check-item:hover { background: var(--surface-2); }
+.check-item input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: #2563eb;
+  margin-top: 3px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.check-item.checked span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 26px; left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+  opacity: 0;
+  pointer-events: none;
+  transition: all .22s ease;
+  z-index: 300;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+@media (max-width: 680px) {
+  .hero { padding: 26px 20px 24px; }
+  .thread-card, .route-card { padding: 17px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>슈카월드 말맛 대본 실전 가이드</a>
+    <nav class="nav-links" aria-label="섹션 바로가기">
+      <a href="#quotes">💬 발언 전문</a>
+      <a href="#workflow">🧭 활용 워크플로우</a>
+      <a href="#prompts">📋 복붙 프롬프트</a>
+      <a href="#v7spec">📊 v7.0 15비트·수치</a>
+      <a href="#tips">💡 노하우·꿀팁</a>
+    </nav>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="changeFont(-1)" title="글자 작게">A-</button>
+      <button class="ctrl-btn" onclick="changeFont(1)" title="글자 크게">A+</button>
+      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="다크/라이트 전환">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="top">
+  <!-- HERO -->
+  <section class="hero" style="margin-top:0;">
+    <div class="hero-badges">
+      <span class="badge badge-gold">🔥 쇼츠대폭발님 최신 발언 원문 수록</span>
+      <span class="badge badge-glass">스위칭쇼츠 2기 프리미엄방 · 사담방 · 공지방</span>
+      <span class="badge badge-glass">2026-12-01 게릴라 특강 연계</span>
+      <span class="badge badge-glass">2026-12-11 정리판</span>
+    </div>
+    <h1>슈카월드 말맛 대본 활용 &amp;<br/>타 카테고리 적용 완전 가이드</h1>
+    <p class="hero-sub">
+      카톡 스위칭쇼츠 2기방에서 쇼츠대폭발님이 직접 알려주신 <strong>슈카월드 말맛 대본을 다른 카테고리 롱폼에 적용하는 공식</strong>의 발언 전문(원문 그대로)과 바로 복붙해 쓰는 프롬프트, 15비트 구조, 실전 꿀팁을 한 페이지에 정리했습니다.
+    </p>
+    <div class="formula-box">
+      <div class="formula-label">🎯 한 줄 핵심 공식 (2026-12-03 쇼츠대폭발님 직접 답변)</div>
+      <div class="formula-text">
+        별도 범용 지침서 대신, 공지방의 <mark>슈카월드 말맛대본 지침서(v7.0)를 기본 틀</mark>로 넣고, 따라 할 <mark>내 카테고리 롱폼 영상 링크 1~3개 + 시청자 댓글 반응</mark>을 <code>agy</code>에 함께 넣어 <mark>「말대본·말맛」</mark> 키워드로 내 카테고리용 지침서로 고쳐 달라고 시킨다.
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK TOC -->
+  <div class="toc-card">
+    <div class="toc-title">📑 빠른 목차 — 필요한 파트로 바로 이동하세요</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#quotes"><span class="toc-num">1</span>쇼츠대폭발님 발언 전문</a>
+      <a class="toc-item" href="#workflow"><span class="toc-num">2</span>2가지 실전 워크플로우</a>
+      <a class="toc-item" href="#prompts"><span class="toc-num">3</span>복붙 프롬프트 3종</a>
+      <a class="toc-item" href="#v7spec"><span class="toc-num">4</span>v7.0 15비트 · 수치표</a>
+      <a class="toc-item" href="#tips"><span class="toc-num">5</span>노하우 · 꿀팁 6선</a>
+      <a class="toc-item" href="#checklist"><span class="toc-num">6</span>대본 자가 검수표</a>
+    </div>
+  </div>
+
+  <!-- SECTION 1: FULL QUOTES -->
+  <section id="quotes">
+    <div class="sec-head">
+      <h2>💬 1. 쇼츠대폭발님 언급 내용 전문 (원문 그대로)</h2>
+      <span class="sec-tag">스위칭쇼츠 2기 프리미엄방 · 사담방 · 공지방 · 12/01 특강</span>
+    </div>
+
+    <!-- Thread 1: 2026-12-03 Premium (THE CORE THREAD) -->
+    <article class="thread-card featured">
+      <div class="thread-meta">
+        <span class="pill pill-blue">★ 핵심 스레드 ①</span>
+        <span class="pill pill-amber">2026-12-03 (수) 오후 13:31 ~ 13:55</span>
+        <span class="pill pill-purple">프리미엄방</span>
+        <span class="thread-title">슈카월드 지침서를 다른 카테고리 롱폼에 적용하는 공식</span>
+      </div>
+      <div class="chat-list">
+        <div class="chat-msg">
+          <div class="chat-header">
+            <span class="speaker">김@나(통순) · 질문</span>
+            <span class="chat-time">2026-12-03 13:31</span>
+          </div>
+          <div class="chat-body">저번에 쇼폭쌤께서 배포해주신 슈카월드식 말맛대본 지침서 외에 다른 롱폼에도 적용가능한 말맛대본 지침서를 디벨롭해주신다고 하셨던거 맞을까요?</div>
+        </div>
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">강사 원문</span></span>
+            <span class="chat-time">2026-12-03 13:51</span>
+          </div>
+          <div class="chat-body">별도 범용 지침서 대신 지난 게릴라 특강대로 쓰시면 됩니다! <span class="hl">공지의 슈카월드 지침서를 기본 틀로 넣고 따라 할 롱폼 영상 링크 1~3개랑 댓글 반응을 agy에 같이 넣어 내 카테고리용 지침서로 고쳐 달라고 해보세요^^</span></div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-header">
+            <span class="speaker">김@나(통순) · 답글</span>
+            <span class="chat-time">2026-12-03 13:55</span>
+          </div>
+          <div class="chat-body">감사합니다~ 지금 그렇게 해보고 있어요!!</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Thread 2: 2026-12-03 Sadam (Exact Copy-Paste Prompt) -->
+    <article class="thread-card featured">
+      <div class="thread-meta">
+        <span class="pill pill-blue">★ 핵심 스레드 ②</span>
+        <span class="pill pill-amber">2026-12-03 (수) 오후 12:00 ~ 14:10</span>
+        <span class="pill pill-green">사담방</span>
+        <span class="thread-title">원하는 타 스타일 롱폼의 말맛 지침서 만드는 복붙 명령어</span>
+      </div>
+      <div class="chat-list">
+        <div class="chat-msg">
+          <div class="chat-header">
+            <span class="speaker">이@정(자스미정) · 질문</span>
+            <span class="chat-time">2026-12-03 12:00</span>
+          </div>
+          <div class="chat-body">질문요. 제가원하는 스타일의 영상대본을 칼카피하고싶은데.롱폼이요. 혹시 지침서 주신게 있을까요?? 지난번꺼 찾아봤는데 슈카월드대본 지침서는 봤는데 그걸 만드는 지침서는 못본거 같아서요.</div>
+        </div>
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">강사 원문</span></span>
+            <span class="chat-time">2026-12-03 14:10</span>
+          </div>
+          <div class="chat-body">따라 하고 싶은 롱폼 영상 링크를 agy에 넣고 아래 그대로 복붙해서 시키시면 됩니다!
+
+<span class="hl">이 영상의 말대본을 카피해서 다른 소재에 적용할 수 있는 지침서를 만들고 싶어! 단순히 읽기 위한 글이 아니라 말 그대로 사람이 말로 할 수 있는 말맛이 사는 대본으로 칼카피해 줘! 기승전결 구조, 말투, 스타일, 어미 등등 모든 것이 클로닝된 버전으로!!</span>
+
+대본 카피할 때는 <span class="hl">꼭 말대본이랑 말맛 키워드를 넣어 주셔야 뻔한 AI 글이 아니라 사람이 말하는 대본 지침서로 뽑힙니다^^</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Thread 3: 2026-12-03 Category Pivot Examples -->
+    <article class="thread-card">
+      <div class="thread-meta">
+        <span class="pill pill-amber">2026-12-03 (수) 오후 14:53 · 19:05</span>
+        <span class="pill pill-purple">프리미엄방 &amp; 사담방</span>
+        <span class="thread-title">이슈 인물 · 돈/생활정보 · 정치 채널에 슈카 말맛 얹어 전환하기</span>
+      </div>
+      <div class="chat-list">
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">프리미엄방 원문</span></span>
+            <span class="chat-time">2026-12-03 19:05</span>
+          </div>
+          <div class="chat-body">영드짜 1000벽이랑 음원 차단을 연달아 겪으셨으면 숏폼만 파시기보다 롱폼 쪽으로 시선을 넓혀 보시는 게 훨씬 수월합니다! <span class="hl">오늘 2기 공지방에 올려드린 이슈 인물이나 돈 생활정보 키워드에 슈카월드 말맛 지침서를 얹어 롱폼으로 가보시는 걸 추천드려요</span> 쇼츠를 이어가실 거라면 2기 카페 2321번 프리셋 200종에서 관심 분야 1~2개 고르신 뒤 리믹스파인더로 한국 빈집 소재 찾아서 제작해 보세요^^</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-header">
+            <span class="speaker">최@환(쇼츠가대세) · 사담방 질문</span>
+            <span class="chat-time">2026-12-03 14:11</span>
+          </div>
+          <div class="chat-body">(정치) 구독자 7500명 인 정치 채널 강의 시작때부터 운영해옴 4,000시간 넘기기 어려울?것 같은 상황. 쇼츠로 계속 구독자는 늘지만 시청시간 충족 불가능할 것 같은 고만고만한 조회수와 시청시간ㅠ 세달 지속되니 결단 필요 잘되는 카테로 전환한다 vs 고수님들의 따끔한 처방 받는다 ㅠㅠ SOS</div>
+        </div>
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">사담방 원문</span></span>
+            <span class="chat-time">2026-12-03 14:53</span>
+          </div>
+          <div class="chat-body">구독자 7,500명이면 이미 1,000명 한참 넘긴 활성 채널이라 아깝게 버리지 마시고 이 채널 그대로 바로 롱폼으로 엎으세요! 정치에서 다른 카테로 바꿔도 기다릴 필요 없이 바로 하셔도 됩니다! <span class="hl">정치 시청자 살려서 슈카 말맛 롱폼으로 돌려 보시거나</span> 아예 잘되는 카테 롱폼으로 전환하시고 시청시간부터 빨리 채우실 거면 곡마다 움직이는 이미지랑 가사, 다국어 자막 넣은 플레이리스트로 4,000시간 채워서 수창부터 뚫어 보세요^^</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Thread 4: 2026-12-02 Guerrilla Q&A + Dec 1 Lecture -->
+    <article class="thread-card">
+      <div class="thread-meta">
+        <span class="pill pill-amber">2026-12-01 게릴라 특강 · 12-02 공지방 Q&amp;A 배포</span>
+        <span class="pill pill-blue">공지방 공식 Q&amp;A</span>
+        <span class="thread-title">외국 채널 확장 · 댓글 분석 · 부동산/과학/사투리 카테고리 적용 예시</span>
+      </div>
+      <div class="chat-list">
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 · 공지방 게릴라 Q&amp;A 정리본 원문 <span class="speaker-badge">공지방 배포</span></span>
+            <span class="chat-time">2026-12-02 00:35</span>
+          </div>
+          <div class="chat-body"><strong>Q. 앞부분을 못 봤는데, TTS 대본을 아까처럼 자연스럽게 쓰려면 뭐라고 명령해야 하나요?</strong>
+→ 공지에 슈카월드 말맛 지침서가 있습니다. 이걸 채팅창에 넣고, 내가 하고 싶은 주제로 대본을 써 달라고 요청하세요.
+
+<strong>Q. 외국 채널은 말맛 채널을 하나 정해서 지침서를 고쳐 달라고 한 뒤 대본을 만들면 되나요?</strong>
+→ 슈카월드를 따라 해 보고 agy가 대본을 쓰는 것에 확신이 더 생겼습니다. 외국에도 크리에이터·나레이터가 말로 끌고 가는 채널이 있죠. 먼저 <span class="hl">분석</span>을 하세요. 특히 <span class="hl">댓글 분석</span>입니다. <span class="hl">영상 링크 1~3개를 agy에 넣고 분석해 달라고 하세요. 이 사람이 말맛을 어떻게 살리는지, 말하는 스타일과 자주 쓰는 단어가 현지인에게 몰입감이 있는지 보면 됩니다.</span></div>
+        </div>
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 · 12/01 게릴라 특강 육성 보충 <span class="speaker-badge">특강 원문</span></span>
+            <span class="chat-time">2026-12-01 00:43 · 01:38 · 03:45 · 03:47</span>
+          </div>
+          <div class="chat-body">• <strong>[카테고리별 말맛 레퍼런스]</strong> "어떤 장르든 슈카월드 대본을 넣나요? 가 아니라 여러분이 정말 해보고 싶은 게 슈카월드도 있고, 부동산 하시는 분들은 <strong>부읽남(부동산 읽어주는 남자)</strong>, 아니면 <strong>세상 요정 밑돌세</strong>(사투리·보이스 클로닝)... 과학·우주·생물·연예·시사 이슈라면 <strong>허팝, 과학 유튜버 궤도, 이과형</strong> 그런 사람들 말투를 제가 지금 슈카월드 했던 것처럼 한번 카피해 보세요. 그래서 그런 분야로 말맛을 살려서 들어가는 게 낫습니다."
+
+• <strong>[왜 슈카 말맛 지침서를 기본 틀로 쓰나]</strong> "다른 거 따오는 지침서요? 말맛 그 지침서 쓰시는 게 나을 것 같아요. <span class="hl">그걸 보고서 이런 식으로 카피를 해달라고 하세요, 다른 채널을.</span> 왜냐하면 예전에 잠깐 보여드렸던 일반 롱폼 대본 지침서는 읽기 위한 지침서예요. 말을 하기 위한 지침서가 아닙니다."
+
+• <strong>[해외 채널 목소리까지 확장]</strong> "이 캐릭터가 일본·독일 사람들이 들었을 때 좋아하는 목소리일까? 우리는 모르잖아요. 그래서 아까 일레븐랩스 카피할 때 <span class="hl">주파수 대역</span> 말씀드렸죠? <strong>현지에서 먹히는, 잘 되는 주파수 대역의 음성을 샘플링해서 가져오라</strong>고 물어보세요."</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Thread 5: 2026-11-29 Release & Q&A -->
+    <article class="thread-card">
+      <div class="thread-meta">
+        <span class="pill pill-amber">2026-11-29 (일) 11:43 ~ 12:15</span>
+        <span class="pill pill-purple">공지방 · 프리미엄방 · 사담방</span>
+        <span class="thread-title">슈카월드 지침서(v7.0) 최초 배포 &amp; 사용법 Q&amp;A</span>
+      </div>
+      <div class="chat-list">
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">공지방 원문</span></span>
+            <span class="chat-time">2026-11-29 11:48</span>
+          </div>
+          <div class="chat-body">@all 대본 지침서 공유드립니다! 아래 지침서를 붙여넣기 하시고 새로운 소재 (유튜브에서 최근 잘 나오는 영상의 대본이나 링크를 붙여넣기 후) 대본을 작성해 달라고 하시면 됩니다!
+[대본 &gt; 나레이션(클로닝) &gt; 소재수급 &gt; 영상제작 프로세스로 세팅해 놓으시면 편리합니다!]</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-header">
+            <span class="speaker">김@태(진후아빠) · 프리미엄방 질문</span>
+            <span class="chat-time">2026-11-29 11:51</span>
+          </div>
+          <div class="chat-body">쌤 주신 지침서 위에 슈카월드부분은 벤치할 채널 넣으면 되는걸까요?</div>
+        </div>
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">프리미엄방 원문</span></span>
+            <span class="chat-time">2026-11-29 11:52</span>
+          </div>
+          <div class="chat-body">아니오! 이미 저 지침서 자체가 슈카월드 말투로 써주는 지침서라서 <span class="hl">새로운 소재 (여러분들이 대본을 슈카월드 처럼 쓰고 싶은 소재나 링크)로 써달라고 하시면 됩니다!</span></div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-header">
+            <span class="speaker">박@준(리페어남자) · 프리미엄방 질문</span>
+            <span class="chat-time">2026-11-29 12:12</span>
+          </div>
+          <div class="chat-body">쇼폭님 슈카 말고 다른채널의 말대본을 지침으로 만들려면 어떻게 하나요?</div>
+        </div>
+        <div class="chat-msg ta">
+          <div class="chat-header">
+            <span class="speaker">조교 하루백 <span class="speaker-badge ta-badge">조교 보충</span></span>
+            <span class="chat-time">2026-11-29 12:14~12:15</span>
+          </div>
+          <div class="chat-body">[영상링크] 이 영상의 말 대본을 카피해서 다른 소재에 적용할 수 있는 지침서를 만들고 싶어! 단순히 글이 아니라 읽기 위한 대본이 아니라, 말 그대로 사람이 말로 할 수 있는 말맛이 사는 대본 칼카피해줘!
+어제 게릴라 보시면 이렇게 샘이 명령하셨어욥! 클로드, agy 똑같이 넣으셨는데 agy가 좀더 좋은거 같아요!</div>
+        </div>
+        <div class="chat-msg mentor">
+          <div class="chat-header">
+            <span class="speaker">쇼츠대폭발 <span class="speaker-badge">사담방 원문</span></span>
+            <span class="chat-time">2026-11-29 12:02</span>
+          </div>
+          <div class="chat-body">대본 작성인데 이걸 토대로 프로세스만 정리하시면 되요! 대본생성 &gt; 나레이션 생성 &gt; 재료수급(실사이미지, 실사영상, 모션그래픽, 무료영상) &gt; 제작(조립)</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="callout">
+      <strong>🔎 아카이브 교차 확인 결과:</strong> 2026-12-04 ~ 12-11 프리미엄방·사담방의 쇼츠대폭발님 발언 전체(351건)를 전수 확인한 결과, 슈카월드 말맛 대본의 타 카테고리 적용에 대한 가장 최신 직접 안내가 위 <strong>12/03 스레드</strong>입니다. 이후(12/05~12/11)에는 <strong>볼케이노맵(트래픽 지도·기발한 비틀기)</strong>으로 소재를 잡고, 말맛 대본·음성 차별화와 재료 수급에 집중하는 방향으로 이어졌습니다.
+    </div>
+  </section>
+
+  <!-- SECTION 2: 2 WORKFLOWS -->
+  <section id="workflow">
+    <div class="sec-head">
+      <h2>🧭 2. 실전 활용 워크플로우 (내 상황에 맞는 2가지 루트)</h2>
+      <span class="sec-tag">대본 → 나레이션 → 재료 수급 → 조립</span>
+    </div>
+
+    <div class="route-grid">
+      <!-- Route A -->
+      <div class="route-card route-a">
+        <div class="route-head">
+          <span class="pill pill-blue">루트 A · 바로 써먹기</span>
+          <h3>슈카월드 말투 그대로 다른 주제에 적용</h3>
+          <p class="route-desc">시사·경제·재벌·이슈 인물·돈/생활정보·정치 전환 롱폼에 바로 추천</p>
+        </div>
+        <ol class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <strong>시의성 소재 &amp; 1차 출처 수집</strong>
+              <p>볼케이노맵(트래픽 지도·빈집·기발한 비틀기) 또는 <code>jev-search + 볼케이노킷</code>으로 요즘 검색량이 터지는 주제와 1차 공식 기사·참고 영상 리스트를 확보합니다.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <strong>v7.0 지침서로 3~4비트씩 분할 집필</strong>
+              <p>공지방 슈카월드 v7.0 지침서를 <code>agy</code>(최상위 High 모델)에 붙여넣고 새 주제로 15비트 1:1 치환 대본을 뽑습니다. (한 번에 5,000자 통집필 금지!)</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <strong>말맛 살리는 나레이션 생성</strong>
+              <p><code>ElevenLabs v4 Turbo</code>(슈카 F0 <code>197.94Hz</code> 대역 매칭 또는 보이스 클로닝)나 로컬 <code>트리소나</code>로 호흡·추임새가 살아 있는 음성을 뽑습니다.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <strong>「정보의 신」 식 가벼운 편집 + 풍부한 재료</strong>
+              <p>화려한 모션보다 <strong>실사 이미지·유튜브 클립·기사 캡처 + 가벼운 모션(밑줄·화살표·동그라미·박스)</strong>에 집중하고, 같은 컷 돌려쓰기를 막습니다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Route B -->
+      <div class="route-card route-b">
+        <div class="route-head">
+          <span class="pill pill-purple">루트 B · 타 카테고리 확장</span>
+          <h3>내 카테고리 전용 말맛 지침서로 개조</h3>
+          <p class="route-desc">부동산·과학·역사·연예·트로트·해외 채널 등 모든 롱폼 카테고리 적용</p>
+        </div>
+        <ol class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <strong>내 분야 「말로 끌고 가는」 대표 영상 1~3개 선정</strong>
+              <p>예: 부동산 <strong>부읽남</strong>, 과학 <strong>궤도·허팝·이과형</strong>, 사투리 <strong>세상요정 밑돌세</strong>, 또는 해외 현지 인기 나레이터 채널의 고조회수 영상 1~3개를 고릅니다.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <strong>슈카 v7.0 틀 + 링크 1~3개 + 댓글 반응 동시 투입</strong>
+              <p>슈카 v7.0의 <em>설계 뼈대(비트 구조·문장 길이·금지 어미·자가 검수표)</em>를 유지한 채, 레퍼런스 링크와 시청자 댓글(어디서 웃고 몰입하는지)을 <code>agy</code>에 함께 넣습니다.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <strong>「말대본·말맛」 키워드로 전용 지침서 생성</strong>
+              <p>기승전결 구조, 말투, 어미, 자주 쓰는 추임새·쿠세, 현지 몰입 표현까지 클로닝된 <strong>내 카테고리 전용 지침서 파일(.md)</strong>로 저장해 고정합니다.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <strong>현지/장르 맞춤 성우 주파수 매칭</strong>
+              <p>해외·타 장르 채널은 감으로 목소리를 고르지 말고, 레퍼런스 채널 화자의 <strong>주파수 대역과 억양 변동폭</strong>을 기준으로 성우 후보 10개를 샘플링해 고릅니다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Category Mapping Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>목표 카테고리</th>
+            <th>추천 말맛 벤치마크 (강의·카톡 언급 기준)</th>
+            <th>적용 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>시사 · 경제 · 재벌 · 돈/생활정보</strong></td>
+            <td>슈카월드 (v7.0 원형 그대로)</td>
+            <td>15비트 1:1 치환 + 1차 공식 출처(정부·IMF·주요 언론) + 한국 생활 비유</td>
+          </tr>
+          <tr>
+            <td><strong>이슈 인물 · 정치 채널 전환</strong></td>
+            <td>슈카월드 말맛 + 「정보의 신」 편집 방식</td>
+            <td>기존 정치/쇼츠 활성 채널을 버리지 않고 롱폼으로 즉시 전환, 기사 캡처·실사 클립 중심</td>
+          </tr>
+          <tr>
+            <td><strong>부동산 · 재테크</strong></td>
+            <td>부읽남 (부동산 읽어주는 남자)</td>
+            <td>슈카 v7.0 틀에 부읽남 영상 1~3개 + 댓글 반응 결합해 부동산 전용 말맛 지침서로 개조</td>
+          </tr>
+          <tr>
+            <td><strong>과학 · 우주 · 생물 · 지식</strong></td>
+            <td>궤도 · 허팝 · 이과형</td>
+            <td>어려운 개념을 호기심·감탄·생활 비유로 푸는 말투·어미·추임새 클로닝</td>
+          </tr>
+          <tr>
+            <td><strong>썰 · 사투리 · 캐릭터형</strong></td>
+            <td>세상 요정 밑돌세 등 사투리·개성 화자</td>
+            <td>지역 사투리·쿠세·억양까지 말대본에 심고 보이스 클로닝으로 차별화 극대화</td>
+          </tr>
+          <tr>
+            <td><strong>해외(영어·일본어·독일어 등) 롱폼</strong></td>
+            <td>현지에서 말로 끌고 가는 인기 채널 1~3개</td>
+            <td>현지 <strong>댓글 분석</strong>으로 몰입 표현 검증 + 현지 인기 화자 <strong>주파수 대역</strong> 성우 샘플링</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COPY-PASTE PROMPTS -->
+  <section id="prompts">
+    <div class="sec-head">
+      <h2>📋 3. 바로 복붙해서 쓰는 실전 프롬프트 3종</h2>
+      <span class="sec-tag">오른쪽 상단 [복사] 버튼 클릭</span>
+    </div>
+
+    <!-- Prompt 1 -->
+    <div class="prompt-card">
+      <div class="prompt-bar">
+        <div class="prompt-title">🚀 프롬프트 ① — 슈카 v7.0 틀로 「내 카테고리 전용 말맛 지침서」 개조하기 (12/03 공식 결합판)</div>
+        <button class="copy-btn" onclick="copyPrompt('p1', this)">📋 복사</button>
+      </div>
+      <div class="prompt-body" id="p1">아래에 첨부한 [슈카월드 말맛대본 15비트 지침서(v7.0)]의 구조적 뼈대(실패 방지 원칙, 문장 길이·구어체 비율 수치 기준, 금지 어미, 15비트 슬롯표, 자가 검수 체크리스트)를 기본 틀로 삼아,
+
+내가 따라 하고 싶은 아래 롱폼 영상 링크 1~3개와 시청자 댓글 반응을 정밀 분석해서 **내 카테고리([예: 부동산 / 과학 / 해외 다큐 등]) 전용 말맛대본 지침서**로 고쳐 줘!
+
+[따라 할 레퍼런스 영상 링크 1~3개]
+1. [영상 링크 1]
+2. [영상 링크 2]
+3. [영상 링크 3]
+
+[필수 요구사항]
+1. 단순히 읽기 위한 글이 아니라, 말 그대로 사람이 말로 할 수 있는 **말대본 · 말맛**이 사는 대본으로 칼카피해 줘.
+2. 기승전결 구조, 말투, 스타일, 어미, 자주 쓰는 추임새·쿠세, 리듬감, 비유 방식까지 모든 것이 클로닝된 버전으로 정리해 줘.
+3. 시청자 댓글 반응을 반드시 함께 분석해서, 시청자(또는 현지인)가 어떤 표현·포인트에서 몰입하고 반응하는지 지침서에 반영해 줘.
+4. 새 주제를 넣을 때 바로 쓸 수 있는 복붙 마스터 프롬프트와 자가 검수 체크리스트까지 포함해서 하나의 완성된 지침서로 만들어 줘.
+
+---
+[여기에 공지방 슈카월드 말맛대본 지침서(v7.0) 원문 붙여넣기]</div>
+      <div class="prompt-note">💡 사용 팁: <code>agy</code> 최상위 모델(High 추론)에 넣고 실행하세요. 영상 링크가 1~3개일수록 한 편에 치우치지 않고 채널 고유의 말맛 패턴이 정확히 잡힙니다.</div>
+    </div>
+
+    <!-- Prompt 2 -->
+    <div class="prompt-card">
+      <div class="prompt-bar">
+        <div class="prompt-title">⚡ 프롬프트 ② — 원하는 롱폼 영상 링크로 말맛 지침서 바로 뽑기 (12/03 사담방 쇼츠대폭발님 원문)</div>
+        <button class="copy-btn" onclick="copyPrompt('p2', this)">📋 복사</button>
+      </div>
+      <div class="prompt-body" id="p2">[따라 하고 싶은 롱폼 영상 링크]
+
+이 영상의 말대본을 카피해서 다른 소재에 적용할 수 있는 지침서를 만들고 싶어!
+단순히 읽기 위한 글이 아니라 말 그대로 사람이 말로 할 수 있는 말맛이 사는 대본으로 칼카피해 줘!
+기승전결 구조, 말투, 스타일, 어미 등등 모든 것이 클로닝된 버전으로!!</div>
+      <div class="prompt-note">💡 핵심 포인트: <strong>「말대본」</strong>과 <strong>「말맛」</strong> 두 단어를 절대 빼지 마세요. 빠져 있으면 AI가 뉴스/설명문 톤으로 작성합니다.</div>
+    </div>
+
+    <!-- Prompt 3 -->
+    <div class="prompt-card">
+      <div class="prompt-bar">
+        <div class="prompt-title">🎯 프롬프트 ③ — 슈카월드 v7.0 마스터 프롬프트 (공지방 배포 원문 · 새 주제 바로 집필용)</div>
+        <button class="copy-btn" onclick="copyPrompt('p3', this)">📋 복사</button>
+      </div>
+      <div class="prompt-body" id="p3">당신은 슈카월드 유튜브 채널의 방송 대본을 100% 역설계 복제하는 전담 작가입니다.
+싸고 가벼운 실행 모델로 넘기지 말고, 최상위 모델(High 추론)로 직접 [여기에 주제/제목 입력] 주제의 15분 분량(공백 제외 5,200~6,200자) 말대본을 작성하세요.
+
+[필수 집필 프로토콜]
+1. 자료 수집: `jev_research` + `jev_fetch`로 IMF·정부·신용평가사·주요 1차 외신만 확보하고, AI 요약 2차 기사나 미검증 수치는 절대 쓰지 마세요.
+2. 4줄 요약 목차 금지 — 원본 15비트 슬롯(B1 오프닝/별명 → B2 숫자·반전·도치 → B3 옛날 썰 연기+"자 하여튼" → B4 자문자답 본론 → B5 성적표 폭격 → B6 한국 비유/지표 구분 → B7 원인①+단어 2회 반복+반론 → B8 "이게 레전드"+1인칭 빙의+콜백 드립 → B9 하이라이트+B3 콜백 → B10 "그런데 중간에 잠깐 궁금한 게 생기죠" → B11 충격 팩트 3연타 → B12 리스크①+상식 되묻기 → B13 보고서 낭독+한국 생활 비유 → B14 정치/상대방 1인칭 빙의+1줄 직역 → B15 한국 연결+열린 마무리)을 1:1로 전부 채우세요.
+3. 절대 5,000자를 평탄하게 통집필하지 말고, 3~4비트마다 문장 평균 길이(18~26자)와 반말 감탄·추임새·1인칭 빙의·반복 펀치가 살아 있는지 대조하며 쓰세요. 군더더기 숫자를 덜어내고 2~3줄마다 찰진 한 줄 은유·드립·짧은 도치 리액션(21위, 5시간, 두 배)을 꽂으세요.
+4. 절대 금지: ~답니다 / ~아세요? / ~더라고요, 첫째·둘째·따라서·또한·반면에, [속도 올림] 같은 AI 태그, 조사 뒤 마침표 토막, 낯선 외국 일반인 실명.
+5. 맨 아래 `## 확인한 1차 공식 출처`에 날짜·기관·URL을 남기세요.</div>
+      <div class="prompt-note">💡 신규/일반 채널 변형 팁: 첫 줄에 <em>"도입의 '오늘은 ~에 대해 알아보겠습니다' 같은 여유 멘트는 빼고, 첫 문장부터 충격 숫자·반전 훅으로 바로 시작해 줘"</em>를 한 줄 추가하면 초반 이탈이 확 줄어듭니다.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: V7.0 SPEC -->
+  <section id="v7spec">
+    <div class="sec-head">
+      <h2>📊 4. 슈카월드 v7.0 핵심 설계 (실패 방지 4원칙 · 수치표 · 15비트)</h2>
+      <span class="sec-tag">타 카테고리 개조 시에도 반드시 유지할 뼈대</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>① 최상위 모델(High) 직접 집필</h4>
+        <p>대본 문장은 반드시 최상위 모델(High 추론)이 직접 작성합니다. 저가·경량 모델에 위임하면 <strong>20줄만 지나도 아나운서 설명문으로 회귀</strong>합니다.</p>
+      </div>
+      <div class="mini-card">
+        <h4>② 4줄 목차 금지 → 15비트 1:1 치환</h4>
+        <p>"도입-1부-2부-마무리"만 주면 기사 요약문을 씁니다. <strong>15개 비트 슬롯</strong>으로 쪼개 반복 강조·딴길 썰·1인칭 빙의·콜백 드립을 그대로 갈아 끼웁니다.</p>
+      </div>
+      <div class="mini-card">
+        <h4>③ 5,000자 통집필 금지 → 3~4비트 분할</h4>
+        <p>한 번에 5,000자를 쓰면 후반부 말맛이 밋밋해집니다. 반드시 <strong>3~4비트(약 1,000자)씩 끊어서</strong> 리듬·감탄 밀도를 유지하며 집필합니다.</p>
+      </div>
+      <div class="mini-card">
+        <h4>④ 억지 토막 &amp; 뉴스톤 드리프트 차단</h4>
+        <p>조사 뒤 억지 마침표 토막 금지! 동시에 평균 문장 길이가 <strong>27자를 넘거나</strong> 구어체·반말이 <strong>8% 미만</strong>으로 떨어지면 즉시 입말로 재집필합니다.</p>
+      </div>
+    </div>
+
+    <!-- Metrics Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>측정 항목</th>
+            <th>슈카 원본 실측</th>
+            <th>새 대본 목표 기준</th>
+            <th>주의 / 금지 사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>발화 속도 · 분량</strong></td>
+            <td>363.0 CPM / 121.7 WPM</td>
+            <td>15분 기준 공백 제외 <strong>5,200~6,200자</strong></td>
+            <td>8~10분 타깃은 약 3,000~3,600자</td>
+          </tr>
+          <tr>
+            <td><strong>평균 문장 길이</strong></td>
+            <td>19.5자 (15자 이하 48.2%)</td>
+            <td><strong>18~26자</strong> 유지</td>
+            <td>27자 초과 = 뉴스톤 드리프트 위험</td>
+          </tr>
+          <tr>
+            <td><strong>설명체 비율</strong></td>
+            <td>35.0% (`~습니다` + `~어요`)</td>
+            <td><strong>55% 이하</strong>로 억제</td>
+            <td>60% 초과 시 아나운서 낭독 톤</td>
+          </tr>
+          <tr>
+            <td><strong>반말·도치 강조</strong></td>
+            <td>37.8% (반말 15.4% + 명사·기타 22.4%)</td>
+            <td><strong>10~25%</strong> 확보</td>
+            <td>감탄·되묻기·단어 2회 반복 펀치 활용</td>
+          </tr>
+          <tr>
+            <td><strong>구어체 표지</strong></td>
+            <td>뭐 · 지금 · 근데 · 그래서 · 그러니까 · 아니 · 자</td>
+            <td>구어체 접속 표지만 사용</td>
+            <td><strong>논설어 금지:</strong> 첫째/둘째, 따라서, 또한, 한편, 반면에, 결론적으로</td>
+          </tr>
+          <tr>
+            <td><strong>절대 금지 3종 어미</strong></td>
+            <td>원본 0회 출현</td>
+            <td><strong>0건 완전 금지</strong></td>
+            <td><strong>`~답니다`, `~아세요?`, `~더라고요`</strong> (`~대요` 2회↓) · `[속도 올림]` AI 태그 금지</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 15 Beats Collapsible -->
+    <details class="accordion" open>
+      <summary>🧩 원본 15비트(B1~B15) 1:1 치환 슬롯표 &amp; 7대 말투 장치</summary>
+      <div class="accordion-body" style="padding:0;">
+        <div class="table-wrap" style="border:none; box-shadow:none; margin-top:0; border-radius:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>비트</th>
+                <th>슈카 원본 화법 장치</th>
+                <th>새 주제 1:1 치환 미션</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="phase-row"><td colspan="3">도입부 (B1~B3 · 약 15%) — 훅 + 반전 숫자 + 딴길 생활 썰로 이탈 방어</td></tr>
+              <tr><td><span class="beat-tag">B1</span></td><td>가벼운 오프닝 + 뻔뻔한 1줄 별명</td><td>오늘 주제 훅 + 1줄 별명(예: "이혼계 월드컵 결승") + 핵심 사건 띄우기</td></tr>
+              <tr><td><span class="beat-tag">B2</span></td><td>공식 숫자 읽기 → 반말 감탄 → 도치·단어 반복</td><td>제목 핵심 숫자 1차 확인 + 의외의 반전 팩트 + 짧은 감탄·반복("9,440억을!")</td></tr>
+              <tr><td><span class="beat-tag">B3</span></td><td>딴길 새는 옛날 썰 30초 + 1인칭 연기 → <strong>"자 하여튼"</strong> 복귀</td><td>누구나 공감할 생활 썰(짝꿍 책상·동네 중국집 등) + 짧은 연기 → "자 하여튼" 복귀</td></tr>
+
+              <tr class="phase-row"><td colspan="3">1부 본론 (B4~B9 · 약 45%) — 자문자답 + 수치 폭격 + 한국 비유 + 1인칭 빙의</td></tr>
+              <tr><td><span class="beat-tag">B4</span></td><td>상식 반박 자문자답 → <strong>"이게 오늘의 주제예요. 왜 그러느냐?"</strong></td><td>시청자 첫 의문을 자문자답으로 꺼내며 1부 본론 열기</td></tr>
+              <tr><td><span class="beat-tag">B5</span></td><td>핵심 성적표/사건 발단을 짧은 호흡으로 연속 폭격</td><td>1차 공식 통계·팩트 3~4개를 한 문장 한 생각으로 쪼개 제시</td></tr>
+              <tr><td><span class="beat-tag">B6</span></td><td>한국 기준 비유 + 오해하기 쉬운 지표 정리</td><td>명목 vs PPP 같은 핵심 비교 + 한국 사례로 체감 번역</td></tr>
+              <tr><td><span class="beat-tag">B7</span></td><td>"그런데 놀랍게도..." + <strong>핵심 단어 2회 반복 펀치</strong> + 즉시 반론</td><td>핵심 원인 ① + 단어 2회 반복("두 배예요, 두 배!") → 즉시 반론 던지기</td></tr>
+              <tr><td><span class="beat-tag">B8</span></td><td><strong>"이게 레전드인데"</strong> + 1인칭 빙의 3~4줄 + 콜백 드립</td><td>핵심 원인 ②·③ + 이해관계자 1인칭 빙의 2회 + 앞 소재 콜백 드립</td></tr>
+              <tr><td><span class="beat-tag">B9</span></td><td>상징적 하이라이트 + 앞 썰 다시 꺼내는 콜백 감탄</td><td>대표 기업·인물·사건 하이라이트 + B3 옛날 썰 콜백</td></tr>
+
+              <tr class="phase-row"><td colspan="3">2부 반전·리스크 (B10~B14 · 약 35%) — 분위기 반전 + 공식 보고서 1줄 직역</td></tr>
+              <tr><td><span class="beat-tag">B10</span></td><td><strong>"그런데 중간에 잠깐 궁금한 게 생기죠"</strong> (2부 공식 전환)</td><td>1부 흐름을 한 줄로 묶고 정반대 이면/리스크 질문 던지기</td></tr>
+              <tr><td><span class="beat-tag">B11</span></td><td>"와, 이거 보고 좀 깜짝 놀랐네" + 충격 팩트 3연타</td><td>2부 핵심 사건(경고·충돌·반전) 3연타로 긴장감 끌어올리기</td></tr>
+              <tr><td><span class="beat-tag">B12</span></td><td>"이건 뭐 다 아시니까" + 배경 숫자 + 상식 되묻기</td><td>리스크 원인 ① + 상식 되묻기("~가 공짜예요?")</td></tr>
+              <tr><td><span class="beat-tag">B13</span></td><td>"제가 직접 봤어요" + 공식 보고서 낭독 → 한국 생활 비유</td><td>리스크 원인 ② + 1차 보고서 인용 → 생활 비유 통역("월급 300에 이자 24만 원")</td></tr>
+              <tr><td><span class="beat-tag">B14</span></td><td>"그럼 ~하면 되잖아? 근데 안 돼" + 상대방 1인칭 빙의 + 1줄 직역</td><td>리스크 원인 ③ + 1인칭 빙의 2~3줄 + "한마디로 브레이크 고장!" 직역</td></tr>
+
+              <tr class="phase-row"><td colspan="3">마무리 (B15 · 약 5%) — 설교 없는 열린 여운</td></tr>
+              <tr><td><span class="beat-tag">B15</span></td><td>한국·세계 시각으로 판 살짝 키우기 + <strong>"~지 않을까 생각해 봅니다"</strong></td><td>B3·B8 콜백 요약 + 한국 연결 1~2줄 + 훈계 없는 담백한 열린 엔딩</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <div class="callout tip" style="margin-top:16px;">
+      <strong>🎭 슈카 진짜 말투 7대 장치 요약:</strong> ① 핵심 단어·숫자 <strong>2회 반복 펀치</strong> ② 이해관계자 <strong>1인칭 빙의 최소 3회</strong> ③ 앞 썰·드립 <strong>콜백 최소 2회</strong> ④ 공식 보고서 낭독 → <strong>"한마디로 ~잖아" 1줄 직역</strong> ⑤ 낯선 외국 일반인 실명 제거 ⑥ 가르치지 않는 <strong>열린 마무리</strong> ⑦ <strong>숫자 다이어트</strong> + 2~3줄마다 찰진 한 줄 은유·드립 삽입.
+    </div>
+  </section>
+
+  <!-- SECTION 5: PRACTICAL TIPS -->
+  <section id="tips">
+    <div class="sec-head">
+      <h2>💡 5. 핵심 노하우 &amp; 실전 꿀팁 6선</h2>
+      <span class="sec-tag">쇼츠대폭발님 + 2기 수강생 실전 검증 팁</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>1️⃣ 「말대본 · 말맛」 단어는 절대 필수</h4>
+        <p>그냥 "대본 카피해 줘"라고 하면 AI가 눈으로 읽는 딱딱한 글대본을 만듭니다. 프롬프트에 <strong>말대본</strong>과 <strong>말맛</strong>을 반드시 넣어야 구어체 리듬·추임새가 살아납니다.</p>
+      </div>
+      <div class="mini-card">
+        <h4>2️⃣ 첫 줄 인사 빼고 훅으로 직격 변형</h4>
+        <p>인지도가 약한 신규 채널은 슈카식 여유 오프닝(<em>"오늘은 어떤 주제에 대해..."</em>)에서 이탈이 납니다. <strong>첫 줄을 지우고 충격 숫자·반전 훅으로 바로 시작</strong>하는 변형이 효과적입니다. <small style="color:var(--muted);">(12/05 수강생 팁)</small></p>
+      </div>
+      <div class="mini-card">
+        <h4>3️⃣ 화면과 나레이션 분리 조합 가능</h4>
+        <p>영상 편집 스타일은 타 레퍼런스 채널(예: 정보의 신, 다큐 채널 등)을 따라 하면서, <strong>나레이션 대본 말투만 슈카/내 카테고리 말맛 지침서로 얹는 분리 칼카피</strong>가 가능합니다. <small style="color:var(--muted);">(12/11 스레드)</small></p>
+      </div>
+      <div class="mini-card">
+        <h4>4️⃣ 양산할수록 말맛 증발 → 대본 앞단 검수</h4>
+        <p>1편은 말맛이 잘 사는데 2~3편 양산할수록 AI가 설명체로 풀어지는 현상이 잦습니다. <strong>편마다 지침서를 다시 읽히고, 렌더 전 대본 단계에서 1편과 어미·리듬을 대조</strong>하세요. <small style="color:var(--muted);">(12/07 후기)</small></p>
+      </div>
+      <div class="mini-card">
+        <h4>5️⃣ 저작권 방어 + 편집 공수 대폭 절감</h4>
+        <p>소재·아이디어만 가져와도 <strong>말맛(말투)을 바꾸면 똑같을 수가 없습니다.</strong> 현란한 모션 잡도리에 지치지 말고, <strong>음성 차별화 + 시의성 소재(볼케이노맵) + 1:1 재료 수급(같은 컷 반복 금지)</strong>에 집중하세요.</p>
+      </div>
+      <div class="mini-card">
+        <h4>6️⃣ 짝꿍 공식: 대본=말대본 / 썸네일=감정</h4>
+        <p>12/01 게릴라 특강 최종 결론 2가지입니다. <strong>① 대본 카피는 「말대본」</strong>으로, <strong>② 제목·썸네일 카피는 「인간의 감정」(분노·측은함·놀람·고진감래·권선징악)</strong> 기준으로 분석해야 클릭과 시청지속률을 동시에 잡습니다.</p>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:16px;">
+      <strong>⚠️ 활성 채널 버리지 마세요 (12/03 쇼츠대폭발님 강조):</strong> 쇼츠 1,000뷰 벽이나 음원 차단으로 막힌 채널, 구독자만 쌓이고 시청시간이 안 차는 채널을 버리지 마세요. <strong>이미 활성화된 채널 그대로 이슈 인물 · 돈/생활정보 · 기존 시청자 결에 맞는 말맛 롱폼으로 엎는 것</strong>이 깡통 새 채널보다 초반 노출에 훨씬 유리합니다.
+    </div>
+  </section>
+
+  <!-- SECTION 6: INTERACTIVE CHECKLIST -->
+  <section id="checklist">
+    <div class="sec-head">
+      <h2>✅ 6. 대본 확정 전 자가 검수 체크리스트 (앞단 완결용)</h2>
+      <span class="sec-tag">클릭해서 체크해 보세요</span>
+    </div>
+
+    <div class="checklist">
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>모델 확인:</strong> 저가·경량 모델에 위임하지 않고 최상위 모델(High 추론)이 직접 3~4비트씩 끊어 집필했는가?</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>말맛 리듬:</strong> 평균 문장 길이가 18~26자 안팎이며, 30자 넘는 뉴스 낭독체로 풀어지지 않았는가?</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>초반 훅 &amp; 전환:</strong> 첫 문장 후킹이 강하고, 도입 생활 썰 뒤 <code>"자 하여튼"</code>과 2부 전환 멘트가 자연스럽게 살아 있는가?</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>화법 장치:</strong> 이해관계자 1인칭 빙의(3회↑), 앞 썰·드립 콜백(2회↑), 핵심 단어 2회 반복 펀치가 고르게 들어갔는가?</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>금지어 0건:</strong> <code>~답니다</code>, <code>~아세요?</code>, <code>~더라고요</code>, <code>첫째/둘째</code>, <code>따라서/또한/반면에</code>, <code>[속도 올림]</code> 태그가 0건인가?</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>출처 &amp; 팩트:</strong> AI 요약 2차 기사를 배제하고 1차 공식 출처(정부·통계·주요 언론) 기준으로 검증했는가?</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span><strong>타 카테고리 적용 시:</strong> 레퍼런스 영상 1~3개와 <strong>시청자 댓글 반응</strong>이 내 카테고리 전용 지침서에 반영되었는가?</span></label>
+    </div>
+  </section>
+
+  <footer>
+    <p>스위칭쇼츠 2기방(프리미엄방 · 사담방 · 공지방) 및 2026-12-01 게릴라 특강 실전 기록 기반 정리 · 2026-12-11</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast">클립보드에 복사되었습니다!</div>
+
+<script>
+// Scroll Progress Bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+
+// Font Size Control
+let fontSize = 16;
+function changeFont(delta) {
+  fontSize = Math.min(20, Math.max(13, fontSize + delta));
+  document.documentElement.style.setProperty('--fs-base', fontSize + 'px');
+}
+
+// Theme Toggle
+function toggleTheme() {
+  const isDark = document.body.classList.toggle('dark');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+  try { localStorage.setItem('shuka_guide_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+}
+(function initTheme() {
+  try {
+    if (localStorage.getItem('shuka_guide_theme') === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeBtn').textContent = '☀️';
+    }
+  } catch (e) {}
+})();
+
+// Copy Prompt
+function copyPrompt(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = '✅ 복사 완료!';
+    btn.classList.add('copied');
+    showToast('프롬프트가 클립보드에 복사되었습니다!');
+    setTimeout(() => {
+      btn.textContent = prev;
+      btn.classList.remove('copied');
+    }, 1800);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('프롬프트가 복사되었습니다!');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// Interactive Checklist
+function toggleCheck(cb) {
+  cb.closest('.check-item').classList.toggle('checked', cb.checked);
+}
+</script>
+</body>
+</html>
