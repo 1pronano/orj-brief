@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>스위칭쇼츠2기 프리미엄방 개인별 노하우 · 꿀팁 총정리 (12/11~12/12)</title>
+<meta name="description" content="2026-12-11 ~ 12-12 스위칭쇼츠2기 프리미엄방 5,996건 전수 판독 — 빠꼼이·어른아이·주요 멤버별 노하우, CID 돌파, 해외 롱폼, AI·TTS 세팅, 원페이지 치트시트">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+  --line: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-line: #bfdbfe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --red-line: #fecaca;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-line: #fde68a;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 12px rgba(15, 23, 42, .05);
+  --radius: 16px;
+}
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --ink: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+  --line: #1f2937;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --accent-line: #1e40af;
+  --green: #34d399;
+  --green-soft: #064e3b;
+  --red: #f87171;
+  --red-soft: #3b1318;
+  --red-line: #7f1d1d;
+  --amber: #fbbf24;
+  --amber-soft: #422006;
+  --amber-line: #78350f;
+  --purple: #a78bfa;
+  --purple-soft: #2e1065;
+  --shadow: 0 4px 20px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+a { color: var(--accent); text-decoration: none; word-break: break-all; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1080px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between;
+}
+.brand {
+  font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px;
+  color: var(--ink); white-space: nowrap;
+}
+.brand-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block;
+}
+.nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-tabs a {
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  color: var(--ink-2); background: var(--surface-2); transition: .15s; white-space: nowrap;
+}
+.nav-tabs a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.top-actions { display: flex; align-items: center; gap: 7px; }
+.btn-icon {
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: .15s; white-space: nowrap;
+}
+.btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Layout */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 22px 16px 96px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+  color: #fff; border-radius: 22px; padding: 30px 26px; margin-bottom: 20px;
+  box-shadow: 0 12px 32px rgba(30, 58, 138, .22);
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.15); padding: 4px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .01em; margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 10px; font-size: clamp(22px, 3.6vw, 33px); line-height: 1.28;
+  font-weight: 800; letter-spacing: -.02em;
+}
+.hero-sub {
+  margin: 0 0 20px; color: rgba(255,255,255,.88); font-size: 14.8px; max-width: 820px;
+}
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+}
+.stat-card {
+  background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.17);
+  border-radius: 14px; padding: 12px 14px;
+}
+.stat-val { font-size: 20px; font-weight: 800; line-height: 1.25; }
+.stat-lbl { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 2px; }
+
+/* Search Bar */
+.search-bar {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 16px; margin-bottom: 22px; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.search-bar input {
+  flex: 1 1 240px; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--ink); border-radius: 10px; padding: 9px 14px; font-size: 14.5px;
+  outline: none; font-family: inherit;
+}
+.search-bar input:focus { border-color: var(--accent); background: var(--surface); }
+.quick-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.qtag {
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.qtag:hover, .qtag.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+.search-status { width: 100%; font-size: 13px; color: var(--ink-3); display: none; }
+.search-status.show { display: block; }
+
+/* Section Header */
+.sec { margin-bottom: 30px; scroll-margin-top: 76px; }
+.sec-head {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line);
+}
+.sec-badge {
+  background: var(--accent); color: #fff; font-weight: 800; font-size: 12.5px;
+  padding: 3px 10px; border-radius: 999px;
+}
+.sec-badge.star { background: #dc2626; }
+.sec-badge.purple { background: var(--purple); }
+.sec-badge.green { background: var(--green); }
+.sec-title { margin: 0; font-size: clamp(18.5px, 2.5vw, 22.5px); font-weight: 800; letter-spacing: -.015em; }
+.sec-meta { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+
+/* Cards */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card h3 {
+  margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--ink);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.card h4 {
+  margin: 14px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.card ul, .card ol {
+  margin: 6px 0 10px; padding-left: 20px;
+}
+.card li { margin-bottom: 7px; color: var(--ink-2); }
+.card li strong { color: var(--ink); }
+.card p { margin: 6px 0 10px; color: var(--ink-2); }
+
+/* Summary Grid */
+.summary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px;
+  margin-top: 12px;
+}
+.sum-box {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+  padding: 15px 16px;
+}
+.sum-num {
+  display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent);
+  background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 7px;
+}
+.sum-box h4 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.sum-box p { margin: 0; font-size: 13.8px; color: var(--ink-2); line-height: 1.62; }
+
+/* Deleted / Highlight Callout */
+.callout-del {
+  background: var(--red-soft); border: 1px solid var(--red-line); border-left: 4px solid var(--red);
+  border-radius: 12px; padding: 13px 16px; margin: 10px 0 12px;
+}
+.callout-del .del-tag {
+  display: inline-block; font-size: 12px; font-weight: 800; color: var(--red);
+  margin-bottom: 5px;
+}
+.callout-del blockquote {
+  margin: 4px 0 0; padding: 0; font-size: 15px; font-weight: 600; color: var(--ink);
+}
+.callout-tip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line); border-left: 4px solid var(--accent);
+  border-radius: 12px; padding: 13px 16px; margin: 10px 0 12px; color: var(--ink-2);
+}
+.callout-warn {
+  background: var(--amber-soft); border: 1px solid var(--amber-line); border-left: 4px solid var(--amber);
+  border-radius: 12px; padding: 13px 16px; margin: 10px 0 12px; color: var(--ink-2);
+}
+
+/* Pipeline strip */
+.pipe-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 12px;
+}
+.pipe-node {
+  background: var(--purple-soft); color: var(--purple); border: 1px solid color-mix(in srgb, var(--purple) 30%, transparent);
+  border-radius: 10px; padding: 7px 12px; font-size: 13.5px; font-weight: 700;
+}
+.pipe-arrow { color: var(--ink-3); font-weight: 800; }
+
+/* Member tag */
+.member-pill {
+  font-size: 12.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+  padding: 3px 10px; border-radius: 999px;
+}
+.member-sub {
+  font-size: 13.5px; font-weight: 600; color: var(--ink-3);
+}
+
+/* Table */
+.table-wrap {
+  overflow-x: auto; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+table {
+  width: 100%; border-collapse: collapse; min-width: 680px; font-size: 14.2px;
+}
+th, td {
+  padding: 13px 15px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--surface-2); color: var(--ink); font-weight: 800; font-size: 13.5px;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 800; color: var(--ink); white-space: nowrap; }
+td:last-child { color: var(--ink-3); font-size: 13px; font-weight: 600; min-width: 120px; }
+
+/* Schedule */
+.sched-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+}
+.sched-item {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px;
+}
+.sched-date {
+  font-size: 13px; font-weight: 800; color: var(--green); margin-bottom: 4px;
+}
+.sched-desc { font-size: 14px; color: var(--ink); font-weight: 600; }
+
+/* Search hide & highlight */
+.filter-hidden { display: none !important; }
+mark.hl {
+  background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3px;
+}
+
+/* Floating Back to Top */
+.fab-top {
+  position: fixed; right: 18px; bottom: 20px; z-index: 50;
+  background: var(--ink); color: var(--surface); border: 0; border-radius: 999px;
+  padding: 10px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,.22); opacity: 0; pointer-events: none; transition: .2s;
+}
+.fab-top.show { opacity: 1; pointer-events: auto; }
+
+.footer {
+  margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--ink-3); text-align: center;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 22px 18px; }
+  .card { padding: 16px 16px; }
+  .topbar-inner { padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>스위칭쇼츠2기 프리미엄방 총정리 (12/11~12/12)</div>
+    <nav class="nav-tabs" aria-label="섹션 바로가기">
+      <a href="#sec-summary">핵심 요약</a>
+      <a href="#sec-bbakkom">빠꼼이님</a>
+      <a href="#sec-adultchild">어른아이님</a>
+      <a href="#sec-members">멤버별 노하우</a>
+      <a href="#sec-cheatsheet">치트시트</a>
+      <a href="#sec-schedule">주요 일정</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn-icon" id="copyUrlBtn" type="button">링크 복사</button>
+      <button class="btn-icon" id="themeBtn" type="button">다크 모드</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">프리미엄반 (1~2기 통합방) · 2026-12-11 ~ 12-12 전수 판독</div>
+    <h1>스위칭쇼츠2기 프리미엄방<br>개인별 노하우 · 꿀팁 · 소재 · 작업법 총정리</h1>
+    <p class="hero-sub">2026-12-11 00:00:57 ~ 12-12 21:59:33(KST) 이틀간 올라온 대화 전수(키워드 추출·임의 생략 0건)와 삭제 원문, 핵심 첨부 캡처 내용까지 빠짐없이 정리한 공유 브리핑입니다.</p>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val">5,996건</div>
+        <div class="stat-lbl">12/11 2,808건 + 12/12 3,188건</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">139명</div>
+        <div class="stat-lbl">전체 참여 화자 전수 열독</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">502건 · 220건</div>
+        <div class="stat-lbl">빠꼼이님 · 어른아이님 발언</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">100% 반영</div>
+        <div class="stat-lbl">삭제 원문 · 첨부 캡처 포함</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search / Filter -->
+  <div class="search-bar">
+    <input id="searchInput" type="search" placeholder="키워드 즉시 검색 (예: CID, 삼위일체, 일본, 트리소나, AGY, 드라마, 수창)..." autocomplete="off">
+    <div class="quick-tags">
+      <button class="qtag" type="button" data-q="CID">CID 돌파</button>
+      <button class="qtag" type="button" data-q="일본">일본 롱폼</button>
+      <button class="qtag" type="button" data-q="미국">미국 RPM</button>
+      <button class="qtag" type="button" data-q="AGY">AGY 세팅</button>
+      <button class="qtag" type="button" data-q="트리소나">트리소나 TTS</button>
+      <button class="qtag" type="button" data-q="수창">수창·계정</button>
+      <button class="qtag" type="button" data-q="">전체 보기</button>
+    </div>
+    <div class="search-status" id="searchStatus"></div>
+  </div>
+
+  <!-- Section 0 -->
+  <section class="sec" id="sec-summary">
+    <div class="sec-head">
+      <span class="sec-badge">00</span>
+      <h2 class="sec-title">결론 및 이틀간 핵심 흐름 4줄 요약</h2>
+      <span class="sec-meta">2026-12-11 00:00:57 ~ 12-12 21:59:33 KST</span>
+    </div>
+    <div class="card searchable">
+      <p><strong>팩트체크 범위:</strong> 이틀간 올라온 총 <strong>5,996건</strong>(12/11 2,808건 + 12/12 3,188건, 참여자 139명)을 임의 생략 없이 전수 열독했으며, 12/12 오후~밤 구간과 삭제된 메시지(<code>[🗑️삭제됨]</code>), 첨부 캡처 이미지까지 100% 확보해 반영했습니다.</p>
+      <div class="summary-grid">
+        <div class="sum-box">
+          <span class="sum-num">핵심 흐름 01</span>
+          <h4>롱폼 대세화 + 교차 기획</h4>
+          <p>2월 쇼츠 정책 강화(신규 유효 2,000만 / 90일 유효 1,000만 유지) 대비 롱폼 비중 급증. <strong>빠꼼이님</strong>의 <em>「삼위일체 터진 소재 × 타 카테고리(게임) 템플릿 칼카피」</em>와 <strong>티핑월억님</strong>의 <em>「이슈 교차 배포(스카프 아저씨 300만+) + 한 드라마 집중 롱폼」</em>이 폭발 성과 검증.</p>
+        </div>
+        <div class="sum-box">
+          <span class="sum-num">핵심 흐름 02</span>
+          <h4>영화/드라마 CID 돌파 해법 정립</h4>
+          <p>화면(200~500% 확대·반전·색보정·약한 필름그레인·걸린 구간만 AI 실사 대체)뿐 아니라 <strong>음성(원음 5초↓ · 배경음/대사 분리 후 EQ · 1.02~1.1배속 · 톤매핑)</strong> 이중 처리가 결정타(<strong>어른아이님 · 킹콩샤워님 · 눕방사업가님</strong>).</p>
+        </div>
+        <div class="sum-box">
+          <span class="sum-num">핵심 흐름 03</span>
+          <h4>해외(일본·미국) 롱폼 본격 확장</h4>
+          <p>미국 RPM 약 3배(<strong>시지지님 · 빠꼼이님</strong>), 일본은 시청지속시간이 길어 1~2편 만에 4,000시간 달성(<strong>불루님 · 지호아빠님</strong>). 일본 총기 소개 채널이 제작 난이도 최저 + 수익성 1위(<strong>앗너구리닷님</strong>).</p>
+        </div>
+        <div class="sum-box">
+          <span class="sum-num">핵심 흐름 04</span>
+          <h4>AI·TTS·클로드/AGY 세팅 고도화</h4>
+          <p><strong>어른아이님</strong>의 역할별 모델 분리(<code>Fable 기획 → Opus 코딩 → Neon 검수</code>), <strong>앗너구리닷님</strong>의 AGY 오케스트레이터(<code>planner=neon / executor=hydrogen</code>) 및 정밀 클로닝 마스터 프롬프트 3종, <strong>브리 노마드님</strong>의 <strong>Google AI Studio → 트리소나 무잡음·무료 감정별 역 보이스 클로닝</strong>이 핵심 무기.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Bbakkom -->
+  <section class="sec" id="sec-bbakkom">
+    <div class="sec-head">
+      <span class="sec-badge star">01 ★</span>
+      <h2 class="sec-title">박@우(빠꼼이)님 노하우 · 꿀팁 전수 정리</h2>
+      <span class="sec-meta">총 502건 · 삭제 원문 4건 · 핵심 캡처 10장</span>
+    </div>
+
+    <div class="card searchable">
+      <h3>① 롱폼 폭발 공식: 「삼위일체 소재 검증 × 타 카테고리 템플릿 칼카피」</h3>
+      <div class="callout-del">
+        <div class="del-tag">🗑️ 삭제 원문 1 — 12/12 02:17 (작성 직후 "이건 지울 거야!" 하며 삭제)</div>
+        <blockquote>"쇼츠 터진 거 = 미드 터진 거 = 롱폼 터진 거 <strong>삼일일체(삼위일체) 터진 거</strong> 클로드랑 제미나이한테 시켜서 가져와서 해봐요"</blockquote>
+      </div>
+      <div class="callout-del">
+        <div class="del-tag">🗑️ 삭제 원문 2 — 12/12 02:45</div>
+        <blockquote>"롱폼 터진 소재(이건 기획) → 쇼츠 터진 거 같이 검증하고 쓰면 돼요!"</blockquote>
+      </div>
+      <div class="callout-del">
+        <div class="del-tag">🗑️ 삭제 원문 3 — 12/12 02:47 · 02:52 5초컷 본인 채널 공개</div>
+        <blockquote>공개 영상: <strong>[직구형] 원소속팀 피눈물 흘리게 한 보상선수 5명</strong> — <a href="https://www.youtube.com/watch?v=a8E3H_7ELwM&t=1s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=a8E3H_7ELwM&t=1s</a></blockquote>
+      </div>
+      <h4>제작 구조</h4>
+      <ol>
+        <li>이미 쇼츠·미드·롱폼에서 터진 검증 소재(보상선수 TOP5 등)를 짬뽕.</li>
+        <li><strong>템플릿(화면구성·나레이션 구조)은 아예 다른 카테고리(게임 채널)에서 싹 다 카피</strong>해 소재만 갈아 끼움(<em>"랭킹형 살짝 업그레이드한 느낌"</em>, 해외·한국 모두 탐색 가능, <em>"그 이상한 스톡 배경"</em> 활용).</li>
+        <li><strong>숏투롱 작업법 (12/11 08:58~08:59):</strong> <em>"풍선처럼 그냥 부풀리면 끝, 어차피 클로드가 대본 써줌"</em> — 쇼츠 여러 개를 모으거나, 쇼츠 1개 소재를 길게 풀거나 둘 다 가능.</li>
+      </ol>
+      <h4>실측 성과</h4>
+      <ul>
+        <li>해당 채널 <strong>2주 만에 시청시간 4,000시간(수창 조건) 달성</strong>.</li>
+        <li>12/11 21:00 업로드 영상이 <strong>약 5시간 만에(12/12 02:19 기준) 조회수 1.8만 · 시청시간 557.5시간 · 60분 조회수 1,973(탐색 기능 1.8천)</strong> 기록(캡처 인증).</li>
+        <li>별도 채널도 전날 올린 영상이 <strong>18만 뷰</strong> 찍으며 즉시 수창 조건 충족(12/11 22:03).</li>
+      </ul>
+      <div class="callout-tip">
+        <strong>핵심 마인드셋 (12/12 02:54):</strong> <em>"영상미 진짜 필요 없는 듯. 나레이션 숫자도 개판으로 읽었는데도 터짐."</em> — 과한 예술병보다 검증된 기획·구조가 압도적.
+      </div>
+    </div>
+
+    <div class="card searchable">
+      <h3>② 소재 · 카테고리 · 벤치마킹 발굴 (공유 링크 포함)</h3>
+      <ul>
+        <li><strong>일본 생활·제도(건보료/연금) 해설 롱폼 타겟 (12/12 01:12, 01:19~01:20):</strong>
+          공유: <code>[定年前後のお金の新常識【社労士みなみ】]</code> (<a href="https://www.youtube.com/watch?v=oYoZCXTdydU&t=51s" target="_blank" rel="noopener noreferrer">영상 보기</a>). 한국에 있던 건보료·제도 정보 채널들이 사라진 틈새에 주목, 일본인이 운영하는 찐 일본 채널을 신규 타겟으로 발굴.</li>
+        <li><strong>볼케이노킷 발굴 해외 남초('여미새') 랭킹 채널 (12/12 02:21~02:23):</strong>
+          공유: <a href="https://www.youtube.com/@4ever4go/videos" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@4ever4go/videos</a> (<em>"볼케이노킷으로 찾으면 이런 채널 찾게 됨"</em>). 타겟 철학: 유튜브는 남성 비중이 절대적이며 <strong>"외국 형들이 더 여미새"</strong> → 해외 타겟 송출 시 파괴력 극대화.</li>
+        <li><strong>해외 롱폼 RPM (12/11 08:52~08:53):</strong> 해외 롱폼 데이터 추출 중(클로드 분석 기준 미국 RPM 약 3배).</li>
+        <li><strong>자영업 + 저가커피 소재 (12/12 02:43~02:44):</strong> 앞서 공유해 준 소재로 올린 채널들 확인해 보니 대부분 조회수 5,000 이상 기록(본인은 남에게 알려준 소재는 직접 안 함).</li>
+        <li><strong>웹툰/만화 쇼츠 평가 (12/12 02:35~02:38):</strong> <strong>구글 플로우(Flow)</strong>로 사진 4장을 영상으로 만들어 공짜 쇼츠 제작 가능 (레퍼런스: <a href="https://www.youtube.com/@%EB%A7%8C%ED%99%94%EC%84%A0%EB%B0%B0/shorts" target="_blank" rel="noopener noreferrer">@만화선배</a>). 단, 웹툰 소비층이 인스타에 몰려 있어 유튜브 수요층은 작음 → 인스타 <strong>카드뉴스</strong>가 더 적합.</li>
+        <li><strong>계정 남으면 쓰는 '개날먹' 포맷 (12/12 03:01):</strong> <code>[쇼츠타임] 이재명 매드무비 총모음집</code> (<a href="https://www.youtube.com/watch?v=aD8gSr9SrMA" target="_blank" rel="noopener noreferrer">영상 보기</a>).</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>③ 작업 방식 · AI 지시법 · TTS · CID 회피</h3>
+      <ul>
+        <li><strong>하루 작업량 (12/11 08:57 캡처):</strong> 작업표 제목 <strong>"12/11 오늘 12개"</strong> — 하루 12편 단위 대량 병렬 진행.</li>
+        <li><strong>AI 작업 지시 팁 — '악덕사장 마감제' (12/12 03:06~03:07 캡처):</strong> 캡처 원문 <code>"더 찾아봐 ㅋㅋ.... 4시까지"</code> (새벽 2시에 지시하며 마감 시각 명시). 시간 제한을 박아 굴려야 AI가 토큰을 멋대로 낭비하거나 대충 끝내지 않음.</li>
+        <li><strong>CID · 저작권 회피 실전 팁 (12/12 02:56~03:00):</strong>
+          <ul>
+            <li><strong>노래(음원)는 1분 이상 사용 시 차단.</strong></li>
+            <li><strong>유튜브 CID 타임스탬프 구간만 AI 실사로 교체:</strong> 캡처(<code>1:00-1:26 | 2:48-4:00 | 4:47-5:48 ...</code>)처럼 걸린 구간만 골라 실사 이미지/영상으로 만들어 교체 투입.</li>
+            <li>본인 경험: <strong>캡컷 500%까지 확대</strong> 사용, 고등학생 이전 구작 영화 활용, 애니화 우회 제안.</li>
+          </ul>
+        </li>
+        <li><strong>성우/TTS (12/12 02:14, 02:34):</strong> <strong>일레븐랩스(ElevenLabs)</strong> 유료 결제해 실전 사용. 한국어 클로닝 목소리로 타국어 발화 시 부자연스러움(<em>"놉"</em>).</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>④ 채널 운영 · 수익창출 · AGY 세팅 실무 팁</h3>
+      <div class="callout-warn">
+        <strong>★ 수창 승인 직후 필수 체크 (12/11 22:03~22:07 캡처 3장):</strong> 수창 통과 후 반드시 <code>유튜브 스튜디오 → 콘텐츠 → 동영상</code>에서 기존 롱폼들이 <strong><code>광고 사용 중지됨</code></strong> 상태인지 확인해 직접 ON 시켜야 함(본인도 수창 후 1주일 뒤에야 꺼져 있던 걸 발견).
+      </div>
+      <ul>
+        <li><strong>롱폼 '태그된 제품 허용되지 않음 / 수익창출 제한' 알림 (12/12 01:27):</strong> 쇼핑 태그만 못 다는 것이며 조회수·광고 수익에는 영향 없음.</li>
+        <li><strong>수창 전 비공개 주의 &amp; 중복 항소 실패 계정 수익 수령 (12/11 08:53, 09:14):</strong> 비공개 시 구독자는 안 빠지나 시청시간은 빠짐. 중복 항소 실패 계정이라도 적립 수익은 애드센스 PIN 우편 입력으로 수령 가능.</li>
+        <li><strong>고급인증(얼굴인증) &amp; 정책 전망 (12/11 09:01~09:10, 12/12 01:38):</strong> 본인 얼굴인증 2.5일 소요 → 허점 공략용 <strong>별도 웹캠</strong> 구매해 인증. 2월 쇼츠 정책 정리로 대거 탈락 시 오히려 살아남은 채널엔 쇼츠의 장이 올 수도 있으나, 소재 스트레스·단가 대비 <strong>롱폼 채널력이 훨씬 안정적</strong>(<em>"롱폼 채널력 올라온 건 올리면 바로 감"</em>).</li>
+        <li><strong>AGY 계정 · 사용량 확인 (12/11 18:05~18:06, 22:34 / 12/12 01:04~01:08):</strong> 본인 세팅은 <strong>20만 원 단독 1개 + 피클(공유) 1개</strong>(피클은 헤비유저와 겹쳐 2일 만에 소진). 터미널 하단 상태바는 세션에 말을 걸어야 갱신되는 경우가 있어 부정확 → <strong>AGY CLI에서 <code>/usage</code> 직접 입력</strong>해 <code>Weekly Limit Remaining</code> 확인이 가장 정확(캡처 인증). 개인 관제탑에도 클로드에게 시켜 연동 권장.</li>
+        <li><strong>볼케이노킷 2.0.81 실사용 확인 (12/11 09:52 캡처):</strong> 썸네일 하단 업로드 날짜·조회수·좋아요·댓글 배지 정상 작동 인증.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 2: AdultChild -->
+  <section class="sec" id="sec-adultchild">
+    <div class="sec-head">
+      <span class="sec-badge purple">02 ★</span>
+      <h2 class="sec-title">유@선(어른아이)님 노하우 · 꿀팁 전수 정리</h2>
+      <span class="sec-meta">총 220건</span>
+    </div>
+
+    <div class="card searchable">
+      <h3>① 알고리즘 · 수창 · 카테고리 팩트 진단</h3>
+      <ul>
+        <li><strong>알고리즘 관점 (12/12 02:33, 03:24~03:28, 19:50):</strong>
+          <ul>
+            <li><em>"억까는 없어요. 다 이유 있는 거임, 우리가 모를 뿐."</em></li>
+            <li><strong>롱폼 = 로우 리스크 · 로우 리턴(고점 낮음) / 쇼츠 = 하이 리스크 · 하이 리턴.</strong></li>
+            <li><strong>현시점 최적 루트:</strong> <strong>이슈에 올라타서 일단 수창 확보 → 그다음이 2라운드</strong> (수창 10~20개 내도 이후 조회수가 안 나오면 무의미).</li>
+            <li><strong>판단 기준:</strong> 어떤 채널이든 <strong>최소 10개는 올려놓고 판단</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>카테고리별 냉철한 평가:</strong>
+          <ul>
+            <li><strong>영드짜(영화·드라마·짤)·예능 (12/12 03:27~03:28):</strong> 고점 보고 가는 카테고리. 초기 덩치 키우기가 어렵지 커지면 <strong>화리(화이트리스트) 쪽에서 먼저 연락</strong>이 옴.</li>
+            <li><strong>책 리뷰 / 책식주의 (12/12 03:13, 03:56~03:57):</strong> 시장이 작고 성우·본인 목소리 오디오북급이 아니면 인기 없음. <strong>"책식리뷰 프리셋 그대로는 안 터질 것"</strong>(구독자 대비 조회수 저조). <em>본인 변형 전략:</em> <strong>책 리뷰 양식만 가져오고 내용은 전부 다른 소재</strong>로 기획, 취침 중 하루 5권씩 자동 수집시켜 20권 모은 뒤 업로드 준비 중.</li>
+            <li><strong>웹툰/만화 쇼츠 (12/12 02:38):</strong> 시장이 작고, <strong>오정보를 넣으면 팬덤이 댓글로 득달같이 달려듦</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>② ★ CID(저작권 자동감지) 회피 원리 &amp; 정밀 테크닉 (12/12 03:44, 03:51~03:56)</h3>
+      <p><strong>원리:</strong> CID는 기본적으로 <strong>① 이미지</strong>와 <strong>② 소리</strong> 두 축을 잡음.</p>
+      <ul>
+        <li><strong>이미지 우회:</strong>
+          <ol>
+            <li>확대·축소, 좌우반전.</li>
+            <li><strong>색보정:</strong> 이미지 인식 알고리즘에 혼동을 주는 목적(저화질 소스라 색이 다소 깨져도 CID 통과 목적이므로 무관).</li>
+            <li><strong>텍스처 오버레이:</strong> <strong>필름 그레인 등 텍스처를 아주 약하게 깔고 투명도 조절</strong>해 통과시키는 기법 다수 활용.</li>
+          </ol>
+        </li>
+        <li><strong>음성 우회 (핵심 디테일):</strong>
+          <ol>
+            <li><strong>배속:</strong> 처음부터 1.1배속을 주지 말고 <strong>1.02배속부터 단계적으로 시도</strong> (<em>"1배속과 1.1배속은 말 느낌이 크게 다름"</em>).</li>
+            <li><strong>EQ 조절</strong> 및 <strong>톤매핑</strong> 조합.</li>
+          </ol>
+        </li>
+        <li><strong>자동화 적용:</strong> 자동화 파이프라인을 쓴다면 <strong>CID에 걸린 실패 케이스를 검사도구에 계속 누적 추가</strong>해 고도화해야 함.</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>③ ★ AI 코딩 · 자동화 모델 파이프라인 &amp; 트러블슈팅 (12/12 03:41~04:20)</h3>
+      <p><strong>전역설정(헌법) 기반 자동화의 핵심:</strong> 분석 → 전역규칙화 → 주제·채널만 갈아끼우는 방식의 성패는 <strong>"검사도구를 얼마나 잘 만드냐"</strong>에 달림.</p>
+      <div class="pipe-row">
+        <span class="pipe-node">1. 기획: 페이블(Fable)</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-node">2. 코딩: 오퍼스(Opus)</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-node">3. 검수·리뷰: 네온(Neon)</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-node">통과 시에만 다음 단계</span>
+      </div>
+      <h4>AI가 꼬이거나 거짓말·가드레일에 막힐 때 대처 4단계</h4>
+      <ol>
+        <li><strong>구모델 전환:</strong> 페이블·오퍼스 등급을 낮추는 게 아니라 <strong>구모델</strong>로 내려서 시도(그래도 안 되면 별도 절제 모델 연결).</li>
+        <li><strong>거짓말 차단 체크포인트:</strong> AI가 거짓말하는 지점을 명시적으로 <strong>체크·확인 후에만 다음 단계로 넘기게</strong> 지시.</li>
+        <li><strong>컴팩트(Compact) + 새 폴더 재시작:</strong> 대화가 길어져 꼬이면 한 폴더에서 3일 씨름하지 말고 <strong>지금까지 내용을 컴팩트한 뒤 다른 폴더에서 새로 시작</strong>하면 풀리는 경우가 훨씬 많음.</li>
+        <li><strong>역할별 3단 모델 분리 파이프라인:</strong> 기획 <code>Fable</code>(<em>"기획이 가장 중요, 여기서 난이도가 거의 결정남"</em>) → 코딩 <code>Opus</code> → 검수 <code>Neon</code>.</li>
+      </ol>
+      <ul>
+        <li><strong>클로드 멀티모달 한계 대응 (12/12 04:06~04:09):</strong> 클로드가 비전/영상 인식이 약한 부분만 <strong>AGY 호출</strong>하거나 <strong>API로 직접 연결</strong>. 단, 정밀 비전 인식은 비용이 크게 들므로 과감히 빼는 게 답일 수도 있음.</li>
+        <li><strong>자동화 매몰 경계 조언 (12/12 04:19~04:20):</strong> <em>"저도 후회 중인데 너무 시스템에 매몰되지 마세요. 바뀌는 게 너무 빠르고 수창 내기가 점점 힘들어져서 선후가 바뀐 느낌."</em></li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>④ AGY 계정 · 사용량 모니터링 · 녹음 · 시장 인사이트</h3>
+      <ul>
+        <li><strong>AGY 사용량 모니터링 세팅 (12/12 01:03~01:09):</strong> 잔여량 말고 <code>used</code>(사용량) 기준으로 판독. 눈 아프게 터미널에 붙이지 말고 <strong>① 별도 웹페이지/앱 제작, ② 세션실 탭 추가, ③ 윈도우 가상 데스크톱(바탕화면 추가)</strong>에 띄워두고 확인.</li>
+        <li><strong>AGY 피클(공유) vs 단독 &amp; 구독 연장 (12/12 01:22, 19:01~19:06):</strong> 피클은 <strong>공용 주간 한도를 선착순으로 나눠 씀</strong> → 파이 뺏기 스트레스 없이 <strong>월 11만 원대 단독 결제</strong>가 속 편함. <strong>터키 우회 연장</strong>으로 AGY 1개월 연장 성공 언급.</li>
+        <li><strong>정보 소비 원칙 (12/12 01:05):</strong> 밀린 카톡 "벽타기" 금지(<em>"눈만 아프고 지난 정보는 이미 무의미한 경우가 많음"</em>).</li>
+        <li><strong>마이크 잡음 제거 (12/12 19:10~19:12):</strong> 무료 팁은 <strong>이불 뒤집어쓰고 녹음</strong>, 깔끔한 보정은 유료 플러그인 필요.</li>
+        <li><strong>상업 촬영·영상 시장 변화 &amp; 외주 선 긋기 (12/11 17:15~17:35):</strong> 카메라 성능 상향 + AI 대체로 상업 촬영·증명사진·스튜디오 시장 급락(<em>"근 10년 치 변화가 2년 만에 진행 중"</em>). 지인 무료 작업 선 긋기: <em>"1번은 선의로 가능, 2번부터는 놉"</em>(재요청 시 세팅비·출장비 포함 100만 원 제시로 정리). 일레븐랩스 블프/사이버먼데이 할인은 12월 초 종료.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 3: Other Members -->
+  <section class="sec" id="sec-members">
+    <div class="sec-head">
+      <span class="sec-badge">03</span>
+      <h2 class="sec-title">주요 멤버별 노하우 · 꿀팁 · 소재 · 작업법 총정리</h2>
+      <span class="sec-meta">8개 핵심 그룹</span>
+    </div>
+
+    <div class="card searchable">
+      <h3>① 조@석(앗너구리닷) <span class="member-sub">— 클로닝 마스터 프롬프트 · 해외 밀리터리/일본 시장 · 수노 마스터링 · AGY 모델 최적화</span></h3>
+      <ul>
+        <li><strong>정밀 클로닝 마스터 프롬프트 3종 + <code>volcano_subtitle_guide.html</code> (12/11 14:51, 15:26):</strong>
+          <ul>
+            <li>① 일반 롱폼(최신 9편 분석) ② 영화·인물 롱폼(최신 9편 + 얼굴 중앙 <strong>180~250% 확대 + 좌우반전 + Unsharpen + Real-ESRGAN 0.5</strong>) ③ 쇼츠(최신 6편 + 얼굴 중앙 <strong>250~300% 확대 + 좌우반전 + 하단 <code>영상 출처: 작품명+배급사</code> 고정</strong>).</li>
+            <li>공통 핵심: 최상위 마스터 <code>.md</code> + 하위 모듈 분리, 인기 댓글 흥미·감동 포인트 대본 반영, <code>volcano_subtitle</code> 무료 상업폰트 19종, <strong>Scene Cut Detection + 모든 컷 앞뒤 3~5프레임 정리</strong>, <strong>Hyperframes 중복 방지 모션 변주</strong>, 외부 소스 재탕 금지 + 원본 음악 음소거.</li>
+          </ul>
+        </li>
+        <li><strong>AGY 오케스트레이터 토큰 최적화 (12/12 14:28~14:37):</strong> <code>/model</code> → <code>Tab</code> 키 → <strong><code>planner = neon</code> · <code>executor = hydrogen</code></strong> 조합. <strong>최초 클로닝 시 둘 다 High / 프리셋 완성 후 양산 시 둘 다 Medium</strong>.</li>
+        <li><strong>수노(Suno) WAV 무차감 확장 &amp; 마스터링 (12/11 11:01~11:23):</strong> 공유: <code>수노곡받기확장_v5.64.7.zip</code>(WAV 차감 없이 다운로드 패치) + <code>JAYLIBRE_MASTER_STUDIO_0.1.1-test_notices_fix_win64.zip</code>. 음원 유통 및 청명한 음질을 위해 반드시 <strong>MP3가 아닌 WAV 원본 마스터링</strong> 필수.</li>
+        <li><strong>벤치마킹 채널 · 해외 시장 HTML 리서치 3종 (12/11 13:16, 16:29~17:01 / 12/12 14:08~16:39):</strong>
+          <ul>
+            <li><strong>국내/글로벌 추천 롱폼:</strong> <code>책트폭행</code>(유명 배우), <code>무드킹</code>(영화), <code>ColdFusion</code>(글로벌 경제·인물), <code>스토리담</code>(AI 이미지+나레이션 <a href="https://youtu.be/_k89lwCB4UQ" target="_blank" rel="noopener noreferrer">youtu.be/_k89lwCB4UQ</a>), 랩배틀 채널(<a href="https://youtu.be/eCGTLnS-cEo" target="_blank" rel="noopener noreferrer">youtu.be/eCGTLnS-cEo</a>), 수익 조회는 <strong>블링(vling)</strong>.</li>
+            <li><strong>일본 밀리터리 (<code>일본_전쟁사채널.html</code>):</strong> <a href="https://www.youtube.com/channel/UCRSZXtYfDX2BSLVhgagngTg" target="_blank" rel="noopener noreferrer">권총·소총 소개 채널</a>(<strong>제작 난이도 최저 + 수익성 1위</strong>), <code>@senshiyowa</code>(조회수 양호), <code>@teikoku_R</code>(3D 전함·무기, 난이도 극상이나 수익성은 총기 채널보다 낮음).</li>
+            <li><strong>영미권 밀리터리 (클로닝 2편 시연):</strong> <code>@vexrmedia</code>(395만, 짜깁기형으로 클로닝 쉬움), <code>@FoundAndExplained</code>.</li>
+            <li><strong>일본 경제·재테크 얼굴 없는 캐릭터 (<code>일본_경제재테크채널.html</code>):</strong> <code>@suasi_shacho</code>, <code>Wj83PZM3SDI</code>, <code>2_TiHvsZ0Q0</code>, <code>HdolXMA4tDM</code>.</li>
+            <li><strong>일본 사회이슈 / 한류:</strong> <code>@heraizz</code>(사회이슈), <code>@enpokochannel777</code>(일본 내 한국 드라마·영화 소개, <code>일본_한국드라마영화소개채널.html</code>).</li>
+          </ul>
+        </li>
+        <li><strong>기타 도구 &amp; 정책:</strong> 메타 공식 AI 비서 <strong><code>Muse</code></strong>(모바일로 스레드·인스타 캐러셀 자동 게시), <strong><code>muse.ai</code></strong>(쇼츠 생성 우수, PC 우측상단 추천코드 무료 토큰), AI 음악은 유튜브 뮤직·프리미엄 0원이나 <strong>일반 조회수 광고 수익 유지</strong>, <strong>1회선·1PC 과도한 다채널 제재 주의</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>② 김@민(티핑월억) <span class="member-sub">— 순수 클로드 롱폼 12→20채널 다작 · 스카프 아저씨 300만+ · 한 드라마 집중 롱폼</span></h3>
+      <ul>
+        <li><strong>운영 세팅 (12/12 03:11~04:14):</strong> 99% 롱폼, <strong>12채널 운영 → 20채널 확장 중(롱폼 수창 4개)</strong>. <strong>순수 클로드 Max 200x(월 30만 원) 단독</strong>(AGY·텔레그램 미사용).</li>
+        <li><strong>교차 배포 폭발 사례:</strong> <strong>"스카프 아저씨"</strong>를 카테고리 가리지 않고 <strong>10개 채널에 업로드 → 7개 채널에서 10~100만(롱폼+쇼츠 합산 300만+)</strong>. 역주행 음악도 50만+.
+          <ul><li>공식: <strong>쇼츠 = 무조건 이슈성 수창·구독자 모음용 / 롱폼 = 본 수익 &amp; 다작 확장</strong>(드라마·연예힐링·경제·심리학·이슈).</li></ul>
+        </li>
+        <li><strong>최신 한국 드라마 리뷰 롱폼 수창 공식:</strong>
+          <ul>
+            <li>국내 경제는 공급 과다로 수창 후에도 정체 vs <strong>뜨는 한국 드라마 리뷰(예: <code>닥터</code>)</strong>는 시청지속시간·트래픽 최상.</li>
+            <li><strong>벤치마크:</strong> <strong><code>명작맛집</code></strong> (정지 장면 캡처+카메라 무빙+대본, 본인은 <strong>타입캐스트 여자 TTS</strong>).</li>
+            <li><strong>규격:</strong> 길이 <strong>8~17분(주력 13~17분)</strong>, <strong>원음 5초 이내 엄수</strong>.</li>
+            <li><strong>소스·대본:</strong> <strong>키고무비(Kigo Movie)</strong>로 넷플릭스 확보 또는 방송 직후 리뷰 텍스트 복사 투입. 단순 요약 금지 → <strong>"뇌피셜(내 생각)" + "지난 회 리뷰 + 다음 회 떡밥 3개"</strong> 구성, <strong>"한 드라마에 집중"</strong>할 것.</li>
+          </ul>
+        </li>
+        <li><strong>순수 클로드 3단계 다작 시스템:</strong> 벤치마크 5~10개 분석 → <strong>"모방에서 창조해"</strong> → <strong>하이퍼프레임 등 35개 도구 전역 헌법화 + 이중장치 검사도구</strong> → <strong>롱폼 7개 동시 작업</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>③ 쇼츠대폭발(스위칭쇼츠 2기) <span class="member-sub">— 볼케이노킷 2.0.81 · 누운 영상 · 저작권 안전 규격 · AI 음원 정책 · 광고 단가</span></h3>
+      <ul>
+        <li><strong>볼케이노킷 <code>v2.0.81</code> (실제 <code>2.0.82</code>까지 배포, 12/11 09:39~09:53):</strong> 유튜브·인스타·틱톡 썸네일에 <strong>업로드 날짜·요일·시간·조회수·좋아요 + '누운 영상' 뱃지 + 좌측 볼케이노 보관함(핀 저장)</strong> 자동 표시. 옛 플로우킷 사용 시 삭제 후 볼케이노킷으로 통합 설치.</li>
+        <li><strong>누운 영상 재제작:</strong> 뱃지 뜬 영상을 <strong>틱허브(TikHub)</strong>에서 원본 확보 → 미사용 컷 재편집 또는 랭킹식 묶음 재요리.</li>
+        <li><strong>저작권 경고(Strike) vs 소유권 주장(CID) &amp; 드라마 안전 규격 (12/11 10:58):</strong>
+          <ul>
+            <li>CID는 채널 정지·시청시간 무해. <strong>빨간 경고 3회 누적 시 같은 구글 계정·애드센스 연관 채널까지 동반 정지</strong> → 위험 드라마 채널은 <strong>가족·지인 명의 계정+애드센스 완전 분리</strong>.</li>
+            <li><strong>드라마 롱폼 안전 규격:</strong> 원본 컷 <strong>3초 이내</strong> + <strong>150% 이상 확대</strong> + <strong>해설 나레이션 비중 확대</strong> (위험작 예: '참교육' 중단 권고).</li>
+          </ul>
+        </li>
+        <li><strong>AI 음원(Suno) 플리 수익화 (12/12 00:22~00:29):</strong> 유튜브 프리미엄·뮤직 수익 풀 제외로 총수익 감소는 확실하나, <strong>조회수(광고) 수익·수창 자체 불가 오피셜 발표는 없음</strong>.</li>
+        <li><strong>유료 광고 협업 단가·프로세스 (12/11 10:30):</strong> 단순 업로드 30만 / 공유 소재 제작 55만 / 2차 활용(무제한) 100만 / 일반 제작 50만(VAT 별도). <strong>세금계산서 발행 → 선입금 후 제작 착수</strong> 원칙.</li>
+        <li><strong>1:1 30분 줌 피드백 예약 오픈:</strong> 오프특강 미신청자 대상 (12/12~31 17~23시 · 1/12~26 10~16시).</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>④ 원@문(시지지) <span class="member-sub">— 미국·일본 해외 롱폼 · 깡계 100개+ 운용 · 2월 쇼츠 정책 대응</span></h3>
+      <ul>
+        <li><strong>미국 롱폼 실전 (12/11 08:52~08:59):</strong> 일본뿐 아니라 미국 롱폼도 조회수 반응 확인(<strong>미국 RPM 약 3배</strong>). 숏투롱(이어붙이기·소재 부풀리기 모두) 포함 국가별 대량 테스트.</li>
+        <li><strong>깡계 100개+ &amp; 고급인증(와꾸인증) 효율화 (12/11 08:59~09:09):</strong> 깡계 100개+ 보유 시 전부 인증하지 않고 <strong>노출 터진 채널만 골라 그 시점에 와꾸인증</strong>(숏폼은 폰 기기 분리).</li>
+        <li><strong>수창 전후 비공개 &amp; 2월 쇼츠 정책 (12/11 08:49~09:09):</strong> 수창 전·직후 비공개 시 시청시간 차감(구독자 유지), 수창 후 한참 지나 비공개하면 유지. 2월 이후 쇼츠 수창 기준 유효 2,000만(기존 1,000만) / 유지 90일 유효 1,000만(3개월 300~400만 원 구간이면 유지; 정 안 되면 인도 트래픽 우회 후 복귀 아이디어). 결론: <strong>"롱폼이 미래다."</strong></li>
+        <li><strong>저작권 고소 현실 (12/11 10:30, 10:46):</strong> 실무상 대부분 쓰리스트라이크 선이며 법적 고소는 영드짜 롱폼 외 매우 드묾.</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>⑤ 김@영(킹콩샤워) &amp; 조@원(눕방사업가) <span class="member-sub">— 영화 롱폼 CID 66전 67기 돌파 · AI 분업</span></h3>
+      <ul>
+        <li><strong>영화 롱폼(20분, <code>스피드</code> 1994) CID 돌파 2가지 실증 (12/12 03:14~03:53):</strong>
+          <ul>
+            <li>180%+ 확대·반전·색조·필름 그레인만으로는 66회 연속 차단 → 원인은 <strong>음성 지문</strong>.</li>
+            <li><strong>해법 ① (킹콩샤워 · AGY):</strong> 음성 추출 → <strong>배경음과 대사 분리 후 EQ 적용 재출력</strong> → 즉시 통과!</li>
+            <li><strong>해법 ② (눕방사업가 v67):</strong> 동일 영상에 <strong>음성 1.1배속 + 확대 + 미러링 + 색보정</strong> → 단번에 통과!</li>
+          </ul>
+        </li>
+        <li><strong>기타 팁:</strong> OTT 추출 도구 <strong><code>파주</code></strong>, 썸네일 벤치마크 <strong><code>그라운드씨</code></strong>, AI 분업 <strong><em>"클로드와 수다(기획/툴 제작), AGY에게 본 작업 실행"</em></strong>(킹콩샤워), AGY 잡도리 시 이전 규칙 덮어쓰기 재발 버그 주의(42회차 경험). 검수 없이 올린 다큐도 댓글 반응으로 조회수 상승 → 일단 업로드 권장(눕방사업가).</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>⑥ 윤@수(브리 노마드) <span class="member-sub">— 트리소나 "무잡음·무료·감정별" 역 보이스 클로닝 &amp; VOX 개선</span></h3>
+      <div class="callout-tip">
+        <strong>★ 트리소나 역 보이스 클로닝 비법 (12/12 19:08~19:18):</strong> 마이크 녹음은 이불 써도 트리소나에서 잡음 부각 → <strong>Google AI Studio(제미나이 TTS, 무료·잡음 0)</strong> 또는 API TTS로 <strong>화남·흥분·차분 등 감정별 연기 샘플</strong> 생성 → <strong>트리소나에 역 클로닝해 프리셋 패키지 등록</strong>(<em>"이 목소리 트리소나 패키지 해줘"</em>, AGY 처리 우수). 결과: 성우 <code>필재</code> 스타일 4~5종 감정 버전을 <strong>잡음 0 · API 비용 0원</strong>으로 무제한 생성(VOX 롱폼·쇼츠 모두 검증, 해외어 응용 가능).
+      </div>
+      <ul>
+        <li><strong>VOX 롱폼 품질 개선 (12/12 19:37):</strong> 단조로운 이미지 씬에 <strong>"객체 분리해 달라"</strong> 지시로 퀄리티 상승.</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>⑦ 설@희(불루) &amp; 김@호(지호아빠) <span class="member-sub">— 일본 롱폼 집중 공략 실전</span></h3>
+      <ul>
+        <li><strong>설@희(불루) (12/11 08:51~08:53, 22:39 / 12/12 11:42~12:16):</strong> 일본 롱폼 2편 만에 20만 뷰·4,000시간 달성(주 시청자 65세+ 여성), 신생 채널 1편 만에 익일 폭발. <strong>일본은 시청지속시간이 길어 한국보다 수익성 우수</strong> → 일본 10채널 확장 후 미국 진출 계획(현재 3번째 채널 3단계 통과, 4~5번째 대기). 애드센스 2단계 1일·3단계 3~5일 소요.</li>
+        <li><strong>김@호(지호아빠) (12/12 15:06~15:31):</strong> 미국 10회 노출 0 → 일본 전향 성공. <strong>유사 세팅 최소 3채널 동시 개설</strong> 후 며칠 관찰하며 <strong>썸네일·제목 교체 반복</strong>. 일본 썸네일은 한국 기준 과밀·화려한 <strong>"버블기 네온사인" 감성</strong>이 유효.</li>
+      </ul>
+    </div>
+
+    <div class="card searchable">
+      <h3>⑧ 정@정(하루하나) · 방@수(깨끗한싼타페) · 조교진 · 기타 멤버 핵심 꿀팁</h3>
+      <ul>
+        <li><strong>정@정(하루하나):</strong>
+          <ul>
+            <li>영화 CID 회피: 절반 이상 <strong>실사풍 인물화 AI 이미지 혼합</strong>(12/11 17:38~18:48).</li>
+            <li>60대+ 시니어 타겟은 구독 전환 최상(2.5만 달성, 댓글 활발) vs 아이돌은 구독 전환 낮음(12/11 09:18).</li>
+            <li>100벽 걸린 수창 쇼츠는 400만 원 회수 후 방치, 신규 수창 확대 집중; 수창 채널 100벽 vs 신규 비수창 채널 수십만 격차 체감.</li>
+            <li>롱폼 8분+ 전화인증: <a href="https://hero-sms.com/ko" target="_blank" rel="noopener noreferrer">https://hero-sms.com/ko</a> 다수 통과(12/12 03:24).</li>
+          </ul>
+        </li>
+        <li><strong>방@수(깨끗한싼타페):</strong>
+          <ul>
+            <li>AGY 30만 원 1계정 대신 <strong>피클 1 + 제미나이 11~12만 원 2(총 3계정)</strong> 분산, 개인 관제탑에 AGY 사용량 연동, <strong>AGY 터미널 메인에서 클로드에 대본 위임</strong>.</li>
+            <li>완전 자동화 쇼츠 급락 시 <strong>주제만 사람이 직접 선정</strong>하자 조회수 회복(12/11 20:28).</li>
+            <li>지인·동아리 모임 깡계 수급, 취침 전 예약 업로드+다음 날 주제 선정 루틴, 맥미니+테일스케일 세팅.</li>
+          </ul>
+        </li>
+        <li><strong>조교진 공지·공식:</strong>
+          <ul>
+            <li><strong>조교 쇼츠열공 (12/11 21:05~21:07):</strong> 카테고리 변경 시 <strong>비공개는 전체 동시, 삭제는 나눠서 천천히</strong>. 수창 채널은 <strong>수창 기여도 큰 영상을 최후순위</strong>로 두고 새 영상이 자리 잡은 뒤 처리.</li>
+            <li><strong>조교 골든조이 (12/11 18:54):</strong> 12/11 MCP 길잡이 아티팩트 공유 (<a href="https://claude.ai/code/artifact/54d24273-710f-4245-b0ec-147a31c41d5e" target="_blank" rel="noopener noreferrer">아티팩트 링크</a> — 볼케이노맵 인물 빈집, 목마른 소재 5가지, 구성 전략 1~10, 항소 화면녹화·영어자막 등).</li>
+            <li><strong>조교 망뎅이 (12/11 20:27):</strong> 타입캐스트가 가장 비쌈(일 롱폼 2편 약 $50) → <strong>드랍조교님 무료 배포 TTS</strong> 추천.</li>
+            <li><strong>조교 가라사대 · 쇼츠열공 (12/11 00:03~00:16, 14:51):</strong> 정치 채널 쿠팡 태그는 화자 저서 위주 쿠파스 부착 가능. 클로드 주간 $500 크레딧은 <strong>웹 work 전용</strong>(VS Code 아님).</li>
+            <li><strong>조교 산이1 · 왕손여사 (12/11 00:58~01:15):</strong> <strong>애드센스 이메일과 유튜브 채널 이메일 반드시 분리</strong>(연관 정지 방지).</li>
+            <li><strong>조교 유라짱 · 칼릴지브란 (12/11 23:14~23:24):</strong> <strong>제브(Jev)는 사진 판독에 몰아 쓰면 $5가 하루 만에 전액 소진</strong>되므로 주의.</li>
+          </ul>
+        </li>
+        <li><strong>기타 실전 원포인트 팁:</strong>
+          <ul>
+            <li><strong>이@락(잘풀리는하루) · 신@원(방구석타짜) (12/11 15:42~15:51):</strong> <code>사진효과_스튜디오.html</code> + <strong><code>PE-07</code> 2.5D 패럴랙스 프롬프트</strong>(전경 1.18x / 배경 1.05x 속도 차 줌, 나노바나나3 레이어 분리).</li>
+            <li><strong>홍@표(방학의조건) (12/11 19:42):</strong> 한 채널 내 롱폼·숏폼 카테고리를 달리해도 <strong>핵심 시청자층(타깃)만 일치</strong>하면 성과 가능(예: 군림보 — 롱폼 게임 + 숏폼 짤형). 반대로 타깃/포맷 혼용 시 피드 쏠림으로 한쪽 사망 사례 주의(신@원).</li>
+            <li><strong>조@대(부업그레이드) · 엄@임(먹순이) · 김@리(내퍼) (12/11 17:44, 21:51):</strong> 영화 AI 이미지 혼합으로 CID 자동 회피는 되나 <strong>수동 저작권 신고는 피할 수 없음</strong>(「결혼지옥」 사례). <strong>Speechmatics</strong> 가입 100크레딧(=$100) 소진 시 새 이메일(깡계)로 순환 사용.</li>
+            <li><strong>이@지(혜선) (12/12 02:36~03:00):</strong> <strong>롱폼 인물에서 고인(사망자) 소재 제작 후 알고리즘 이상</strong> 발생 주의. 영화 CID는 200~500%+ 확대 필요(일반 필터·흑백 무효), 2010년 이전도 덜 유명한 구작 선정.</li>
+            <li><strong>김@미(파란눈영) (12/12 12:58, 19:50):</strong> <strong>vmake 프로</strong>는 API 대신 <strong>웹 직접 사용 시 하루 50개(자정 리셋)</strong>. 영화 롱폼 썸네일은 후킹 장면들을 모아 <strong>AI로 실제 영화 스틸처럼 단일 강렬 이미지 재생성</strong>.</li>
+            <li><strong>황@우(여우곰) · 배@기(클라운마루) (12/12 03:18~03:28, 15:31):</strong> 0뷰 정체 시 <strong>고정 업로드 시각(18:30) → 18~20시 랜덤 변동</strong> 전환 후 1,000피드 복귀(황@우). 이슈 소재 <strong>"김창숙"</strong>·카페 공유 <code>자팍님 목소리</code> 테스트(배@기).</li>
+            <li><strong>박@철(찰찰) · 김@욱(tu) · 신@원(방구석타짜) · 최@규(동스토리):</strong> AGY 항소 영상은 <em>"사람이 편집하는 것처럼"</em> 지시해 3시간 통과(찰찰), 김@욱도 AGY 항소 통과. 단, <strong>재사용 항소는 통과되나 "일반적/중복 콘텐츠" 항소는 거의 1일 거절</strong>되며 애드센스 연좌 리스크 주의.</li>
+            <li><strong>박@성(카네탱글) (12/12 08:19):</strong> AGY를 <strong>관리자 → 반장 → 워커 3단 잡도리</strong>로 구성 시 오류 인지력 대폭 상승.</li>
+            <li><strong>소@수(커스텀) · 유@원(제주유린이) (12/12 17:30~18:06):</strong> 아이돌 롱폼 음악 저작권 회피 불가 → 원본음 완전 제거 + 100% 나레이션(원음 유지 시 구독자 모음용). 수창 탭 <strong>구독자 실시간 / 유효 시청시간 약 5일 지연 반영</strong>.</li>
+            <li><strong>김@리(내퍼) · 김@희(김달이) (12/11 02:07~03:09):</strong> 쇼츠 보너스 랜덤 초대(16개 업로드 최소 40만 원 사례) — <code>수익창출 &gt; 지급준비중</code> 또는 <code>분석 &gt; 수익 &gt; 맨 하단 '수입 창출 방법'</code> 확인.</li>
+            <li><strong>송@호(월천대디) (12/11 17:02~17:58):</strong> 볼케이노킷 <code>2.0.82</code> 알림창 조회수 표시에는 <strong><code>vidIQ</code> 병행</strong> 필요, 타 PC 보관함 동기화·단축키 <code>s</code> 저장 지원.</li>
+            <li><strong>임@혁(엽기넘) · 이@민(초보아자자) · 한@우(20억):</strong> 아스트라 6.3부터 멀티모달 지원. AGY는 퀄리티 높고 느림 vs 클로드는 빠름 → AGY + Claude Ultra Max 듀얼 + <strong>하네스2</strong> 운용.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 4: Cheat Sheet -->
+  <section class="sec" id="sec-cheatsheet">
+    <div class="sec-head">
+      <span class="sec-badge green">04</span>
+      <h2 class="sec-title">주제별 원페이지 치트시트</h2>
+      <span class="sec-meta">한눈에 보는 실전 핵심표</span>
+    </div>
+    <div class="table-wrap searchable">
+      <table>
+        <thead>
+          <tr>
+            <th>영역</th>
+            <th>핵심 실전 전략 · 수치 · 도구</th>
+            <th>출처(화자)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>소재 · 기획</td>
+            <td><strong>삼위일체(쇼츠+미드+롱폼 모두 터진 소재)</strong> × <strong>타 카테고리(게임) 템플릿 칼카피</strong> → 2주 4,000h</td>
+            <td>빠꼼이</td>
+          </tr>
+          <tr>
+            <td>소재 · 확장</td>
+            <td>검증 이슈(<strong>스카프 아저씨</strong>) 10채널 교차 배포 → 7채널 10~100만(300만+) · <strong>한 드라마 집중</strong>(<code>닥터</code>, <code>명작맛집</code> 벤치마크, 지난 회+떡밥 3개+뇌피셜)</td>
+            <td>티핑월억</td>
+          </tr>
+          <tr>
+            <td>해외 공략</td>
+            <td><strong>미국 RPM 약 3배</strong>(시지지·빠꼼이) · <strong>일본 롱폼</strong> 1~2편 4,000h(불루) · 일본 <strong>총기 소개</strong> 난이도 최저+수익 1위(앗너구리닷) · 일본 3채널 동시+버블기 네온 썸네일(지호아빠)</td>
+            <td>시지지 · 불루 · 앗너구리닷 · 지호아빠</td>
+          </tr>
+          <tr>
+            <td>피해야 할 것</td>
+            <td>책식주의 프리셋 원형 그대로(시장 협소), 웹툰 유튜브 쇼츠(인스타 카드뉴스 권장), 국내 경제(과밀), 인물 롱폼 고인 소재(알고리즘 이상), 영화 롱폼(CID 소모 극심)</td>
+            <td>어른아이 · 빠꼼이 · 티핑월억 · 혜선</td>
+          </tr>
+          <tr>
+            <td>CID 돌파</td>
+            <td><strong>화면:</strong> 200~500%+ 확대 · 반전 · 색보정 · 약한 필름그레인 · 걸린 구간만 AI 실사 대체 (드라마 안전선: 3초↓·150%↑)<br><strong>음성(핵심):</strong> 원음 5초↓ · <strong>배경음/대사 분리 후 EQ</strong> · <strong>1.02배속(권장)~1.1배속</strong> · 톤매핑 · 노래 1분↑ 차단</td>
+            <td>어른아이 · 킹콩샤워 · 눕방사업가 · 빠꼼이 · 쇼츠대폭발 · 티핑월억</td>
+          </tr>
+          <tr>
+            <td>AI · 모델</td>
+            <td><strong>역할 분리:</strong> <code>Fable(기획)→Opus(코딩)→Neon(검수)</code> · 꼬이면 컴팩트+새 폴더 / 구모델 전환(어른아이)<br><strong>AGY 오케스트레이터:</strong> <code>planner=neon / executor=hydrogen</code> (최초 High · 양산 Medium)(앗너구리닷)<br><strong>지시법:</strong> 마감 시각 지정(<code>4시까지</code>, 빠꼼이) · 관리자→반장→워커 3단(카네탱글)</td>
+            <td>어른아이 · 앗너구리닷 · 빠꼼이 · 카네탱글</td>
+          </tr>
+          <tr>
+            <td>성우 · 음원</td>
+            <td><strong>무료·무잡음 감정별 성우:</strong> Google AI Studio(제미나이 TTS) → 트리소나 역 클로닝 패키지(브리 노마드)<br><strong>비용 절감:</strong> 타입캐스트 가장 비쌈 → 드랍조교 무료 TTS(망뎅이) · Speechmatics 깡계 $100 순환(먹순이)<br><strong>Suno 플리:</strong> WAV 무차감 확장 + WAV 마스터링 필수(앗너구리닷), 광고 수익 유지·뮤직/프리미엄 풀 제외(쇼츠대폭발)</td>
+            <td>브리 노마드 · 망뎅이 · 먹순이 · 앗너구리닷 · 쇼츠대폭발</td>
+          </tr>
+          <tr>
+            <td>계정 · 수창</td>
+            <td><strong>애드센스 이메일·위험 채널 완전 분리</strong>(산이1·쇼츠대폭발) · <strong>수창 직후 기존 롱폼 광고 ON 필수</strong>(빠꼼이) · 카테 변경 시 <strong>비공 동시 / 삭제 천천히 / 수창 기여 영상 최후</strong>(쇼츠열공) · 8분+ 인증 <code>hero-sms.com</code>(하루하나) · 유효 시청시간 5일 지연(소@수) · 피클 AGY 공용한도 → 단독 11만 원대 추천(어른아이)</td>
+            <td>빠꼼이 · 어른아이 · 쇼츠열공 · 쇼츠대폭발 · 산이1 · 하루하나</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: Schedule -->
+  <section class="sec" id="sec-schedule">
+    <div class="sec-head">
+      <span class="sec-badge">05</span>
+      <h2 class="sec-title">주요 공지 일정</h2>
+      <span class="sec-meta">프리미엄반 공식 스케줄</span>
+    </div>
+    <div class="card searchable">
+      <div class="sched-grid">
+        <div class="sched-item">
+          <div class="sched-date">12/16(수)</div>
+          <div class="sched-desc">Pre-3기 무료강의</div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-date">12/12~12/31 · 1/12~1/26</div>
+          <div class="sched-desc">1:1 30분 줌 피드백 (오프특강 미신청자 대상)</div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-date">12/29(화) 13:00~18:00</div>
+          <div class="sched-desc">서울 강서구 스카이아트홀 <strong>'프로젝트 888'</strong> 오프라인 대형 특강 (888명 한정, 오프 전용)</div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-date">12/20 발송 예정</div>
+          <div class="sched-desc">수창 인증 이벤트 (200세트 한정 · pub ID 가림 필수)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    기준 범위: 2026-12-11 00:00:57 ~ 2026-12-12 21:59:33 (KST) · 총 5,996건 전수 정리 · 실명 마스킹 적용
+  </footer>
+</main>
+
+<button class="fab-top" id="fabTop" type="button" aria-label="맨 위로">↑ 맨 위로</button>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const copyUrlBtn = document.getElementById('copyUrlBtn');
+  const searchInput = document.getElementById('searchInput');
+  const searchStatus = document.getElementById('searchStatus');
+  const fabTop = document.getElementById('fabTop');
+  const qtags = Array.from(document.querySelectorAll('.qtag'));
+  const cards = Array.from(document.querySelectorAll('.searchable'));
+
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '라이트 모드';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = '다크 모드';
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem('premium_1211_theme');
+    if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme('dark');
+    }
+  } catch (err) {
+    console.warn('Theme storage read skipped:', err);
+  }
+
+  themeBtn.addEventListener('click', function() {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('premium_1211_theme', next);
+    } catch (err) {
+      console.warn('Theme storage write skipped:', err);
+    }
+  });
+
+  copyUrlBtn.addEventListener('click', function() {
+    const url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function() {
+        copyUrlBtn.textContent = '복사됨 ✓';
+        setTimeout(function() { copyUrlBtn.textContent = '링크 복사'; }, 1800);
+      }).catch(function(err) {
+        console.warn('Clipboard copy failed:', err);
+      });
+    }
+  });
+
+  function runFilter(raw) {
+    const q = (raw || '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(function(el) {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('filter-hidden', !match);
+      if (match) shown += 1;
+    });
+    qtags.forEach(function(btn) {
+      btn.classList.toggle('active', q !== '' && (btn.dataset.q || '').toLowerCase() === q);
+    });
+    if (q) {
+      searchStatus.textContent = '"' + raw.trim() + '" 검색 결과: ' + shown + '개 섹션 표시 중';
+      searchStatus.classList.add('show');
+    } else {
+      searchStatus.classList.remove('show');
+    }
+  }
+
+  searchInput.addEventListener('input', function(e) {
+    runFilter(e.target.value);
+  });
+
+  qtags.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const q = btn.dataset.q || '';
+      searchInput.value = q;
+      runFilter(q);
+    });
+  });
+
+  window.addEventListener('scroll', function() {
+    fabTop.classList.toggle('show', window.scrollY > 360);
+  }, { passive: true });
+
+  fabTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
