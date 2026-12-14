@@ -1,0 +1,636 @@
+<title>Gracie 밈 라이브러리</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a field guide — filter bar on top, each meme is a specimen card with its panel skeleton drawn in CSS (no copyrighted images) */
+:root{
+  --paper:#f7f6f1; --ink:#1c1b18; --muted:#5f5c53; --rule:#dad6ca; --card:#ffffff; --panel:#eeebe2;
+  --marker:#ffd400; --markerInk:#1c1b18;
+  --ok:#1f7a3f; --okBg:#e3f3e8; --warn:#985f00; --warnBg:#fff0cc; --no:#b3261e; --noBg:#fbe3df;
+  --display:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15140f; --ink:#f0ede3; --muted:#a9a494; --rule:#36332a; --card:#1e1c16; --panel:#2a2820;
+  --marker:#ffd400; --markerInk:#15140f;
+  --ok:#72d49d; --okBg:#163220; --warn:#ffc45c; --warnBg:#392b0d; --no:#ff8c82; --noBg:#3c1815; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15140f; --ink:#f0ede3; --muted:#a9a494; --rule:#36332a; --card:#1e1c16; --panel:#2a2820;
+  --marker:#ffd400; --markerInk:#15140f;
+  --ok:#72d49d; --okBg:#163220; --warn:#ffc45c; --warnBg:#392b0d; --no:#ff8c82; --noBg:#3c1815; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px)} h1 mark{background:var(--marker);color:var(--markerInk);padding:0 .15em}
+h2{font-size:clamp(24px,3.2vw,32px)}
+h3{font-size:17px;margin:0;line-height:1.3}
+p{margin:0;max-width:70ch}
+.lead{color:var(--muted);font-size:16px}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okBg)} .warn{color:var(--warn);background:var(--warnBg)} .no{color:var(--no);background:var(--noBg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lab{font-size:12px;color:var(--muted);min-width:44px}
+button.f{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:4px 12px;border-radius:99px;cursor:pointer}
+button.rel{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+button.f[aria-pressed="true"]{font-weight:700;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.f:focus-visible,input:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+input#q{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);width:min(320px,100%)}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.origin{font-size:12px;color:var(--muted)}
+.sk{display:grid;gap:4px;height:96px;background:var(--paper);border-radius:6px;padding:6px}
+.sk i{background:var(--panel);border-radius:3px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:var(--muted);text-align:center;padding:2px;min-width:0;overflow:hidden}
+.k{display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:13.5px}
+.k dt{color:var(--muted);font-size:12px;padding-top:1px} .k dd{margin:0;min-width:0}
+.k dd.en{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.sit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sit>div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px;min-width:0}
+.sit b{font-family:var(--display);font-weight:400;font-size:19px;display:block;margin-bottom:6px}
+.sit button{font:inherit;font-size:13px;display:block;text-align:left;background:none;border:0;padding:3px 0;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.card a{color:var(--ink);font-size:12.5px;text-underline-offset:3px}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td a{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cols>div{min-width:0;border-top:4px solid var(--ink);padding-top:10px}
+ul{margin:0;padding-left:20px}
+.empty{color:var(--muted);padding:20px 0}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:12px">
+  <span class="meta">Field guide · 수익화 유튜브 제작팀용 · 2026-10 기준</span>
+  <h1>Gracie <mark>밈 라이브러리</mark></h1>
+  <p class="lead">유명 밈을 영상에 넣을 때 무엇을 그대로 써도 되고, 무엇은 구도만 빌려 다시 그려야 하는지 한눈에 보는 도감입니다. 원본 이미지는 싣지 않습니다. 대신 칸 구조만 그려 두었습니다. 원본은 각 카드의 «이미지로 바로 보기»(구글 이미지 검색)나 «영상 예시»(유튜브 검색)로 확인하세요. 보는 건 괜찮지만 그 이미지를 받아서 영상에 넣지는 않습니다.</p>
+  <div class="legend">
+    <span><span class="chip ok">저작권 · 그대로 써도 OK</span> 문구·형식이라 그대로 써도 됨</span>
+    <span><span class="chip warn">저작권 · 라이선스 확인</span> 구매·라이선스 확인 후 가능</span>
+    <span><span class="chip no">저작권 · 직접 다시 그리기</span> 구도만 빌려 직접 그려야 함</span>
+  </div>
+</header>
+
+<section>
+  <h2>이걸 만든 이유</h2>
+  <div class="cols">
+    <div><h3>밈은 넣고 싶은데 겁이 났다</h3><p>영어권 시청자를 웃기려면 밈만 한 게 없습니다. 그런데 막상 넣으려니 "이 짤 써도 되나?", "저작권 경고 오면 어쩌지?"에서 매번 멈췄습니다. 검색하면 답이 제각각이라 결국 안 넣거나, 불안한 채로 넣게 됩니다.</p></div>
+    <div><h3>한 곳에 정리된 자료가 없었다</h3><p>밈 뜻은 Know Your Meme에, 라이선스는 스톡 사이트 약관에, 편집 요령은 편집자들 머릿속에 흩어져 있었습니다. 대본을 쓰다가 "여기 무슨 밈?"을 바로 찾을 수 있는 도감이 필요해서 직접 만들었습니다.</p></div>
+    <div><h3>같이 쓰면 더 좋아진다</h3><p>혼자 쓰려고 만들었지만, 같은 고민을 하는 제작자가 많을 것 같아 공개합니다. 틀린 점이나 추가할 밈이 있으면 알려 주세요. 계속 고쳐 나가겠습니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>쓰기 전에 꼭 볼 팁과 주의점</h2>
+  <div class="cols">
+    <div><h3>✅ 팁</h3><ul>
+      <li><b>밈은 대사를 줄이는 도구</b>입니다. 10초짜리 설명을 2초짜리 밈 하나로 바꿀 수 있는지부터 보세요.</li>
+      <li><b>구도만 빌려 직접 그리면</b> 가장 안전하고, 내 영상만의 개성도 생깁니다. 대충 그린 그림이 오히려 더 웃길 때가 많습니다.</li>
+      <li><b>소리 밈이 제일 쉽습니다.</b> 띵·버저·귀뚜라미 같은 관용 효과음은 CC0 소리로 바로 쓸 수 있고 효과가 큽니다.</li>
+      <li><b>콜백을 노리세요.</b> 같은 밈을 앞에서 작게 한 번 깔아 두고 끝에서 크게 다시 쓰면 제일 크게 웃깁니다.</li>
+      <li><b>모르는 사람도 웃겨야</b> 합니다. 밈을 몰라도 장면 자체로 웃기면 성공, 밈을 알아야만 웃기면 실패입니다.</li>
+    </ul></div>
+    <div><h3>⚠️ 주의점</h3><ul>
+      <li><b>Giphy·Tenor·밈 생성기의 이미지는 영상에 넣지 마세요.</b> 무료로 보여도 영상에 쓸 권리는 없습니다.</li>
+      <li><b>"fair use니까 괜찮다"고 믿지 마세요.</b> 판단은 나중에 법원이 하고, 그 전에 수익 정지가 먼저 옵니다.</li>
+      <li><b>밈만 이어 붙이면</b> 재사용 콘텐츠로 판정돼 수익이 막힐 수 있습니다. 내 이야기와 해설이 중심이어야 합니다.</li>
+      <li><b>실존 인물 사진은 피하세요.</b> 초상권 문제가 따로 있고, 조롱처럼 보이면 신고 대상이 됩니다.</li>
+      <li><b>핫한 밈은 금방 식습니다.</b> 영상이 올라갈 때쯤엔 한물갔을 수 있으니, 오래 남을 영상엔 스테디 밈을 쓰세요.</li>
+      <li>이 도감은 <b>법률 자문이 아닙니다.</b> 큰 돈이 걸린 작업은 원본 라이선스를 직접 확인하세요.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>먼저 알아둘 세 가지</h2>
+  <div class="cols">
+    <div><h3>짜임새는 따라 해도 된다</h3><p>예를 들어 Drake 밈의 "위 칸은 싫은 것, 아래 칸은 좋은 것" 같은 짜임새는 누구나 써도 됩니다. Drake 사진 대신 우리 캐릭터를 그려 넣으면 시청자는 같은 밈으로 알아보고, 저작권 문제도 없습니다.</p></div>
+    <div><h3>원본 그림은 가져오면 안 된다</h3><p>밈에 쓰인 사진, 만화 캐릭터, 영화 장면은 만든 사람이나 회사의 것입니다. 실제로 소송까지 간 경우도 많으니 그대로 가져다 쓰지 않습니다.</p></div>
+    <div><h3>짧은 유행어는 써도 된다</h3><p>"Caught in 4K", "Nobody:"처럼 짧은 말은 누구의 것도 아니라서 자막이나 도장으로 그대로 써도 됩니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>이 상황엔 이 밈</h2>
+  <p class="lead">대본 쓰다가 상황에 맞는 밈을 찾을 때 여기서 시작하세요. 이름을 누르면 도감에서 그 밈만 보여 줍니다.</p>
+  <div class="sit" id="sit"></div>
+</section>
+
+<section id="dex">
+  <h2>밈 도감</h2>
+  <p id="tally" class="lead"></p>
+  <div class="cols">
+    <div><h3>필터 쓰는 법</h3><ul>
+      <li><b>종류</b> 줄에서 하나를 누르면 그 종류만 보입니다. 버튼 옆 숫자가 그 종류의 개수입니다.</li>
+      <li><b>저작권</b> 줄은 원본을 가져와도 되는지로 거릅니다. 종류와 함께 걸립니다 (예: 소리 + 그대로 OK = 바로 쓸 수 있는 소리만).</li>
+      <li>처음 상태로 돌아가려면 두 줄 모두 <b>전체</b>를 누르세요.</li>
+    </ul></div>
+    <div><h3>검색 쓰는 법</h3><ul>
+      <li>밈 이름(영어)이나 상황(한국어)으로 찾습니다. 예: <b>비교</b>, <b>변명</b>, <b>실패</b>, <b>헬스</b>, <b>Drake</b>.</li>
+      <li>검색은 필터와 함께 걸립니다. 결과가 0개면 필터를 <b>전체</b>로 바꿔 보세요.</li>
+      <li>각 카드의 <b>이미지로 바로 보기</b>는 구글 이미지, <b>영상 예시</b>는 유튜브에서 원본을 보여 줍니다(참고용, 영상에 넣지 않음).</li>
+    </ul></div>
+  </div>
+  <div class="bar" role="group" aria-label="필터">
+    <div class="row"><span class="lab">종류</span>
+      <button class="f" data-k="type" data-v="all" aria-pressed="true">전체</button>
+      <button class="f" data-k="type" data-v="image" aria-pressed="false">이미지 구도</button>
+      <button class="f" data-k="type" data-v="text" aria-pressed="false">텍스트 형식</button>
+      <button class="f" data-k="type" data-v="sound" aria-pressed="false">소리</button>
+      <button class="f" data-k="type" data-v="reaction" aria-pressed="false">리액션 컷</button>
+    </div>
+    <div class="row"><span class="lab">저작권</span>
+      <button class="f" data-k="risk" data-v="all" aria-pressed="true">전체</button>
+      <button class="f" data-k="risk" data-v="ok" aria-pressed="false">그대로 OK</button>
+      <button class="f" data-k="risk" data-v="warn" aria-pressed="false">라이선스 확인</button>
+      <button class="f" data-k="risk" data-v="no" aria-pressed="false">직접 다시 그리기</button>
+    </div>
+    <div class="row"><span class="lab">수명</span>
+      <button class="f" data-k="life" data-v="all" aria-pressed="true">전체</button>
+      <button class="f" data-k="life" data-v="h" aria-pressed="false">🔥 핫함</button>
+      <button class="f" data-k="life" data-v="s" aria-pressed="false">⭐ 스테디</button>
+      <button class="f" data-k="life" data-v="r" aria-pressed="false">📼 레트로</button>
+      <span class="lab" style="margin-left:8px">내 표시</span>
+      <button class="f" data-k="fav" data-v="all" aria-pressed="true">전체</button>
+      <button class="f" data-k="fav" data-v="on" aria-pressed="false">★ 써 본 것만</button>
+      <button class="f" id="rand" type="button">🎲 랜덤 밈 뽑기</button>
+    </div>
+    <div class="row"><input id="q" type="search" placeholder="밈 이름이나 상황으로 찾기 (예: 비교, 변명)" aria-label="검색"><span class="count" id="count"></span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>조건에 맞는 밈이 없습니다. 필터를 바꿔 보세요.</p>
+</section>
+
+<section>
+  <h2>편집 레시피 10</h2>
+  <p class="lead">밈 하나에 카메라 효과와 효과음을 묶은 조합입니다. 순서대로 따라 하면 됩니다.</p>
+  <div class="sit" id="rcp"></div>
+</section>
+
+<section>
+  <h2>카드 새 칸 읽는 법</h2>
+  <div class="cols">
+    <div><h3>수명</h3><p>🔥 지금 핫함은 2026년에 다시 뜨거나 새로 뜬 밈, ⭐ 스테디는 언제 써도 통하는 밈, 📼 한물감은 그냥 쓰면 낡아 보여서 «일부러 옛날 밈» 개그로만 씁니다. 유행은 몇 주 만에 바뀌니 핫함 표시는 쓰기 전에 한 번 더 확인하세요.</p></div>
+    <div><h3>인지도 US · UK · IN</h3><p>●●● 거의 다 앎, ●●○ 젊은 층은 앎, ●○○ 일부만 앎. 미국 정치·스포츠 밈은 영국·인도에서 약합니다. 편집팀 판단이며 통계가 아닙니다.</p></div>
+    <div><h3>광고 칩 (저작권과 별개)</h3><p>저작권 칩은 «원본을 가져와도 되나», 광고 칩은 «영상에 넣으면 노란 딱지(수익 제한)가 붙을 위험이 있나»입니다. 예: 저작권 · 직접 다시 그리기 + 광고 · 문제없음 = 다시 그려 쓰면 안전. 광고 · 조심은 정치인·범죄 인물·욕설 연상이 있어 노란 딱지가 붙을 수 있는 밈, 광고 · 피하기는 혐오 상징으로 쓰인 적이 있어 피하는 게 나은 밈입니다.</p></div>
+    <div><h3>과다 사용</h3><p>같은 밈을 연달아 쓰거나, 한 영상에 밈이 10개를 넘으면 짜깁기처럼 보입니다. «대신» 칸의 비슷한 밈으로 돌려 쓰세요. 소리 밈끼리 1초 안에 겹치지 않게 합니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>상업적으로 쓸 수 있는 재료는 어디서</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>출처</th><th>판정</th><th>무엇</th><th>조건</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://pixabay.com/gifs/" target="_blank" rel="noopener">Pixabay</a></td><td><span class="chip ok">자유</span></td><td>GIF·짧은 영상·효과음·음악</td><td>표기 의무 없음. 실제 인물을 모욕적으로 쓰기, 상표 노출 주의.</td></tr>
+      <tr><td><a href="https://www.pexels.com/videos/" target="_blank" rel="noopener">Pexels</a></td><td><span class="chip ok">자유</span></td><td>실사 영상·사진</td><td>표기 의무 없음. 인물이 제품을 보증하는 것처럼 쓰기 금지.</td></tr>
+      <tr><td><a href="https://mixkit.co/" target="_blank" rel="noopener">Mixkit</a></td><td><span class="chip ok">자유</span></td><td>영상·효과음·음악</td><td>항목별 라이선스 종류를 확인.</td></tr>
+      <tr><td><a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube 오디오 보관함</a></td><td><span class="chip ok">자유</span></td><td>음악·효과음</td><td>유튜브 안에서 무료. 일부는 표기 필요.</td></tr>
+      <tr><td><a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a></td><td><span class="chip warn">조건부</span></td><td>효과음·관객 웃음</td><td>파일마다 CC0 / CC-BY / CC-BY-NC. NC는 수익화 금지.</td></tr>
+      <tr><td><a href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>, <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></td><td><span class="chip warn">조건부</span></td><td>퍼블릭 도메인·CC 자료, 옛날 필름</td><td>파일별 라이선스 확인.</td></tr>
+      <tr><td>iStock · Shutterstock 등</td><td><span class="chip warn">조건부</span></td><td>스톡 사진에서 나온 밈 원본</td><td>정식 구매하면 사용 가능(유료).</td></tr>
+      <tr><td>Giphy · Tenor</td><td><span class="chip no">금지</span></td><td>영화·방송 장면 GIF</td><td>영상에 쓸 권리를 주지 않음.</td></tr>
+      <tr><td>Imgflip 등 밈 생성기</td><td><span class="chip no">금지</span></td><td>밈 템플릿 사진</td><td>원본 저작권은 원작자에게 있음.</td></tr>
+      <tr><td><a href="https://knowyourmeme.com" target="_blank" rel="noopener">Know Your Meme</a></td><td><span class="chip warn">참고만</span></td><td>밈의 유래·뜻</td><td>이미지를 가져오지 말고 조사용으로만.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>영상에서 언제 넣나</h2>
+  <div class="cols">
+    <div><h3>펀치라인 직후</h3><p>0.5–1초 리액션 컷. 대사 위에 겹치지 않게 말이 끝난 다음 프레임에.</p></div>
+    <div><h3>설명이 길어질 때</h3><p>9초 설명을 두 칸 비교 밈 하나로 줄입니다. 밈은 대사를 줄이는 도구입니다.</p></div>
+    <div><h3>같은 밈 세 번</h3><p>처음은 작게, 두 번째는 변형, 세 번째에 크게. 반복이 쌓여야 마지막이 터집니다.</p></div>
+    <div><h3>쉬는 자리</h3><p>진지하거나 감동적인 장면에는 넣지 않습니다. 대비가 있어야 웃긴 장면이 삽니다.</p></div>
+  </div>
+  <ul>
+    <li>롱폼 기준: 실사 리액션 컷 20–40초에 1개, 자막 도장·효과음 5–8초에 1개.</li>
+    <li>실사 컷이 너무 많으면 짜깁기처럼 보여 재사용 콘텐츠 판정 위험이 커집니다.</li>
+    <li>넣은 외부 파일은 전부 rights-log에 출처 링크·라이선스를 기록합니다.</li>
+  </ul>
+</section>
+
+<p class="foot">수명·인지도·광고 안전도는 2026-10 기준 편집팀 판단입니다(참고: <a href="https://napoleoncat.com/blog/trending-memes/" target="_blank" rel="noopener">NapoleonCat 월간 트렌드</a>). 소리 미리듣기는 브라우저에서 직접 합성한 비슷한 소리이며 원본 소리가 아닙니다. «써 봄» 표시는 각자 브라우저에만 저장됩니다. 소송·분쟁 사례는 공개 보도를 요약한 것이며 법률 자문이 아닙니다. 라이선스 조건은 바뀔 수 있으니 파일을 받을 때마다 원 페이지를 확인하세요.</p>
+</div>
+
+<script>
+const KYM='https://knowyourmeme.com/memes/';
+// layout: grid template for the skeleton, cells: labels per panel
+const M=[
+ {n:'Drake Hotline Bling',o:'2015 · 뮤직비디오 장면',t:'image',r:'no',g:'1fr 1fr/1fr 2fr',c:['😖','싫은 것','😏','좋은 것'],m:'위는 거절, 아래는 선택. 취향·선택 비교.',u:'인물이 뻔한 정답을 거부하고 엉뚱한 걸 고를 때.',s:'우리 캐릭터가 두 칸에서 거절·찬성 포즈.',l:'drakeposting'},
+ {n:'Distracted Boyfriend',o:'2017 · 스톡 사진 (Antonio Guillem)',t:'image',r:'warn',g:'1fr/1fr 1fr 1fr',c:['새 유혹','주인공','기존 것'],m:'지금 가진 것을 두고 새것에 한눈팖.',u:'의무(공부·식단)를 두고 유혹(피자)에 끌릴 때.',s:'스톡 원본은 유료 구매 시 가능. 보통은 우리 캐릭터로 다시 그림.',l:'distracted-boyfriend'},
+ {n:'Expanding Brain',o:'2017 · 합성 이미지',t:'image',r:'no',g:'repeat(4,1fr)/1fr 1fr',c:['단계 1','🧠','단계 2','🧠✨','단계 3','🧠💥','단계 4','🌌'],m:'단계가 오를수록 "더 똑똑하다"고 비꼼.',u:'변명이 점점 황당해질 때.',s:'뇌 대신 우리 캐릭터 머리가 점점 빛나게.',l:'galaxy-brain'},
+ {n:'This Is Fine',o:'2013 · KC Green 만화',t:'image',r:'no',g:'1fr/2fr 1fr',c:['불타는 방','태연한 표정'],m:'재난 속에서 괜찮은 척.',u:'상황이 망했는데 인물이 부정할 때.',s:'원작 강아지·모자 없이 우리 캐릭터가 불난 부엌에서 커피.',l:'this-is-fine'},
+ {n:'Woman Yelling at Cat',o:'2019 · 리얼리티쇼 장면 + 고양이 사진',t:'image',r:'no',g:'1fr/1fr 1fr',c:['소리치는 쪽','태연한 고양이'],m:'한쪽은 격분, 다른 쪽은 무심.',u:'잔소리와 무시가 맞붙을 때.',s:'캐릭터 A가 소리치고 캐릭터 B는 무심한 얼굴로 식탁에.',l:'woman-yelling-at-a-cat'},
+ {n:'Two Buttons',o:'2014 · 웹 만화',t:'image',r:'no',g:'2fr 1fr/1fr',c:['🔴 A    🔴 B','땀 흘리는 사람'],m:'둘 다 고를 수 없는 딜레마.',u:'인물이 두 가지 사이에서 고민할 때.',s:'버튼 두 개 + 땀 흘리는 우리 캐릭터.',l:'daily-struggle'},
+ {n:'Gru\'s Plan',o:'2010 영화 장면',t:'image',r:'no',g:'1fr 1fr/repeat(4,1fr)',c:['계획1','계획2','계획3!?','다시 보기','','','',''],m:'완벽한 계획의 마지막 단계에서 문제가 드러남.',u:'인물의 계획이 마지막에 무너질 때.',s:'화이트보드 4칸을 우리 캐릭터가 설명.',l:'grus-plan'},
+ {n:'Surprised Pikachu',o:'2018 · 애니메이션 장면',t:'image',r:'no',g:'1fr/1fr',c:['😮'],m:'뻔한 결과에 놀라는 척.',u:'예상된 결과가 나왔는데 인물이 놀랄 때.',s:'우리 캐릭터의 입 벌린 놀란 얼굴 클로즈업.',l:'surprised-pikachu'},
+ {n:'Hide the Pain Harold',o:'2011경 · 스톡 사진 모델',t:'image',r:'warn',g:'1fr/1fr',c:['🙂 (속은 울음)'],m:'웃고 있지만 속은 괴로움.',u:'참고 웃어야 하는 상황.',s:'스톡 원본은 구매 시 가능. 보통은 억지 미소 캐릭터로.',l:'hide-the-pain-harold'},
+ {n:'Success Kid',o:'2007 · 가족 사진',t:'image',r:'no',g:'1fr/1fr',c:['✊'],m:'작은 승리의 기쁨.',u:'인물이 사소한 걸 이겼을 때.',s:'주먹 불끈 포즈만 우리 캐릭터로. 가족이 정치 광고 사용에 법적 대응한 사례 있음(2019).',l:'success-kid-i-hate-sandcastles'},
+ {n:'Grumpy Cat',o:'2012 · 고양이 사진',t:'image',r:'no',g:'1fr/1fr',c:['😾'],m:'무엇이든 못마땅함.',u:'—',s:'쓰지 않음. 소유 회사가 상표·저작권 소송에서 이긴 사례(2018).',l:'grumpy-cat'},
+ {n:'Doge',o:'2013 · 강아지 사진',t:'image',r:'no',g:'1fr/1fr',c:['wow · such · very'],m:'서툰 영어 감탄사.',u:'"such X, very Y" 문구만 자막으로.',s:'사진·강아지 대신 문구 스타일만.',l:'doge'},
+ {n:'Nyan Cat · Keyboard Cat',o:'2011 / 2007 · 창작자 작품',t:'image',r:'no',g:'1fr/1fr',c:['🐱🌈'],m:'고전 인터넷 고양이.',u:'—',s:'쓰지 않음. 창작자들이 게임 회사와 소송 후 합의(2013).',l:'nyan-cat'},
+ {n:'Pepe the Frog',o:'2005 · Matt Furie 만화',t:'image',r:'no',g:'1fr/1fr',c:['🐸'],m:'다양한 감정 표현.',u:'—',s:'쓰지 않음. 작가가 여러 차례 소송.',l:'pepe-the-frog'},
+ {n:'Is This a Pigeon?',o:'1990s 애니메이션 장면',t:'image',r:'no',g:'1fr/2fr 1fr',c:['착각하는 사람','나비 → "이건 ~인가?"'],m:'명백히 틀린 이름 붙이기.',u:'인물이 무언가를 완전히 잘못 이해할 때.',s:'캐릭터 B가 배를 가리키며 "Is this… gains?"',l:'is-this-a-pigeon'},
+ {n:'Roll Safe',o:'2017 · 드라마 장면',t:'image',r:'no',g:'1fr/1fr',c:['👉🧠'],m:'엉터리 논리를 똑똑한 척.',u:'"돈 안 쓰려면 지갑을 안 가져가면 됨" 같은 억지 논리.',s:'관자놀이 짚는 포즈를 우리 캐릭터로.',l:'roll-safe'},
+ {n:'Mocking SpongeBob',o:'2017 · 애니메이션 장면',t:'image',r:'no',g:'1fr/1fr',c:['bUt iT\'s A bUlK'],m:'상대 말을 비꼬아 따라 하기.',u:'변명을 흉내 낼 때.',s:'대소문자 섞은 자막(문구 형식) + 우리 캐릭터 얼굴.',l:'mocking-spongebob'},
+ {n:'Side-Eyeing Chloe',o:'2013 · 가족 영상',t:'image',r:'no',g:'1fr/1fr',c:['👀'],m:'못 믿겠다는 옆눈질.',u:'다른 인물이 수상한 말을 할 때.',s:'우리 캐릭터의 옆눈질 컷.',l:'side-eyeing-chloe'},
+ {n:'Coffin Dance',o:'2020 · 가나 장례 영상',t:'reaction',r:'no',g:'1fr/1fr',c:['⚰️🕺'],m:'"망했다" 실패의 상징.',u:'—',s:'영상·음악 모두 원본 쓰지 않음. 무료 음악 + 우리 그림으로 장례 행렬.',l:'coffin-dance'},
+ {n:'Nobody: / Me:',o:'2018 · 트위터 형식',t:'text',r:'ok',g:'1fr 1fr/1fr',c:['Nobody:','Me: …'],m:'아무도 안 시켰는데 하는 이상한 행동.',u:'인물의 엉뚱한 습관 소개.',s:'자막 그대로 사용 가능.',l:'nobody'},
+ {n:'POV:',o:'2019경 · 틱톡 형식',t:'text',r:'ok',g:'1fr/1fr',c:['POV: …'],m:'시청자를 상황 속 인물로.',u:'장면 시작에 상황 설명을 짧게.',s:'자막 그대로.',l:'pov'},
+ {n:'Caught in 4K',o:'2019경 · 유행어',t:'text',r:'ok',g:'1fr/1fr',c:['📹 CAUGHT IN 4K'],m:'딱 걸림, 증거 확보.',u:'인물의 비밀이 들킬 때.',s:'자막·도장 그대로.',l:'caught-in-4k'},
+ {n:'Expectation vs Reality',o:'형식',t:'text',r:'ok',g:'1fr/1fr 1fr',c:['기대','현실'],m:'기대와 실제의 격차.',u:'계획과 결과를 나란히.',s:'우리 그림 두 장을 나란히.',l:'expectation-vs-reality'},
+ {n:'How It Started / How It\'s Going',o:'2020 · 트위터 형식',t:'text',r:'ok',g:'1fr/1fr 1fr',c:['How it started','How it\'s going'],m:'처음과 지금 비교.',u:'시간이 지나 상황이 변했을 때.',s:'우리 그림 두 장 + 자막.',l:'how-it-started-how-its-going'},
+ {n:'Starter Pack',o:'2014경 · 형식',t:'text',r:'ok',g:'1fr 1fr/1fr 1fr 1fr',c:['물건','물건','물건','물건','물건','물건'],m:'특정 유형 사람의 필수품 모음.',u:'캐릭터 소개 장면.',s:'우리가 그린 소품들로 콜라주.',l:'starter-packs'},
+ {n:'Tier List · Alignment Chart',o:'형식',t:'text',r:'ok',g:'repeat(3,1fr)/repeat(3,1fr)',c:['S','A','B','','','','','',''],m:'순위·성향 분류표.',u:'여러 대상을 한 번에 평가할 때.',s:'우리 디자인 표로 그대로.',l:'tier-lists'},
+ {n:'Tell me ___ without telling me',o:'2021 · 틱톡 형식',t:'text',r:'ok',g:'1fr/1fr',c:['Tell me you… without telling me'],m:'행동으로 정체가 드러남.',u:'캐릭터 특징을 보여 주는 짧은 컷.',s:'자막 그대로.',l:'tell-me-without-telling-me'},
+ {n:'Record Scratch / Freeze Frame',o:'영화·방송 관용 연출',t:'sound',r:'ok',g:'1fr/1fr',c:['⏸ "Yep, that\'s me."'],m:'정지 화면 + 판 긁는 소리 → 회상 시작.',u:'황당한 순간에서 "어쩌다 여기까지" 회상.',s:'효과음은 CC0 모음에서, 연출은 자유.',l:'record-scratch-freeze-frame'},
+ {n:'Sad Trombone (wah wah)',o:'관용 효과음',t:'sound',r:'ok',g:'1fr/1fr',c:['🎺 wah-wah-waaah'],m:'실패·허탈.',u:'계획이 실패한 직후.',s:'CC0 또는 직접 만든 소리만.',l:'sad-trombone'},
+ {n:'Crickets',o:'관용 효과음',t:'sound',r:'ok',g:'1fr/1fr',c:['🦗 …'],m:'썰렁한 침묵.',u:'농담이 안 먹힌 순간, 대답 없는 질문.',s:'자연 효과음 CC0.',l:'crickets'},
+ {n:'Laugh Track',o:'시트콤 관용',t:'sound',r:'ok',g:'1fr/1fr',c:['😂 audience'],m:'관객 웃음.',u:'옛 시트콤 패러디. 큰 펀치라인 3–4곳만.',s:'CC0 관객 웃음 파일. 대사보다 12dB 아래.',l:'laugh-track'},
+ {n:'Airhorn · Vine Boom류',o:'인터넷 관용 효과음',t:'sound',r:'warn',g:'1fr/1fr',c:['📯 BOOM'],m:'과장된 강조.',u:'아주 가끔. 남발하면 유치함.',s:'원본 파일 대신 CC0 비슷한 소리로.',l:'mlg'},
+ {n:'Explosion Reaction',o:'무료 스톡',t:'reaction',r:'ok',g:'1fr/1fr',c:['💥 실사'],m:'충격·멘붕.',u:'펀치라인 직후 0.5초.',s:'Pixabay 폭발 GIF.',l:'explosion'},
+ {n:'Animal Reaction',o:'무료 스톡',t:'reaction',r:'ok',g:'1fr/1fr',c:['🐈 놀란 동물'],m:'국적 불문 리액션.',u:'대사 후 1초 컷어웨이.',s:'Pixabay·Pexels 동물 영상.',l:'reaction-images'},
+ {n:'Slow Clap',o:'무료 스톡',t:'reaction',r:'ok',g:'1fr/1fr',c:['👏 비꼬는 박수'],m:'반어적 칭찬.',u:'허세 대사 직후.',s:'Pixabay "sarcastic clap" GIF.',l:'slow-clap'},
+ {n:'Retro PSA / 1950s Ad',o:'퍼블릭 도메인 필름',t:'reaction',r:'warn',g:'1fr/1fr',c:['📺 흑백 광고'],m:'옛 광고 패러디.',u:'"건강한 아침" 같은 주장을 비꼴 때.',s:'Wikimedia·Internet Archive의 퍼블릭 도메인 필름만, 파일별 확인.',l:'reaction-images'}
+];
+const RL={ok:['저작권 · 그대로 써도 OK','ok'],warn:['저작권 · 라이선스 확인','warn'],no:['저작권 · 직접 다시 그리기','no']};
+const TL={image:'이미지 구도',text:'텍스트 형식',sound:'소리',reaction:'리액션 컷'};
+const st={type:'all',risk:'all',life:'all',fav:'all',q:''};
+M.push(
+ {n:'Buff Doge vs Cheems',o:'2020 · 강아지 사진 합성',t:'image',r:'no',g:'1fr/1fr 1fr',c:['💪 그때','🥺 지금'],m:'강했던 과거 vs 약한 현재.',u:'"옛날 사람은 강했는데 요즘은…" 비교. 헬스 소재에 딱.',s:'강한 캐릭터 vs 약한 캐릭터로 다시 그림.',l:'swole-doge-vs-cheems'},
+ {n:'Gigachad',o:'2017 · 사진작가 작품 사진',t:'image',r:'no',g:'1fr/1fr',c:['🗿 흑백 옆모습'],m:'완벽한 남자, 절대적 자신감.',u:'캐릭터가 갑자기 멋있어지는 순간.',s:'캐릭터 A 흑백 옆모습을 과장된 턱선으로 직접 그림.',l:'gigachad'},
+ {n:'Change My Mind',o:'2018 · 방송인 사진',t:'image',r:'no',g:'1fr/1fr',c:['☕ 테이블 + 팻말'],m:'논란이 될 주장을 당당히 걸어 둠.',u:'인물이 황당한 신념을 선언할 때.',s:'캐릭터 B가 "Pizza is a vegetable" 팻말 앞에.',l:'steven-crowders-change-my-mind-campus-sign'},
+ {n:'Panik Kalm Panik',o:'2019 · 만화 캐릭터',t:'image',r:'no',g:'repeat(3,1fr)/1fr 1fr',c:['상황1','😱','상황2','😌','상황3','😱'],m:'걱정 → 안심 → 더 큰 걱정.',u:'반전이 두 번 있는 상황.',s:'우리 캐릭터 표정 3칸.',l:'panik-kalm-panik'},
+ {n:'Disaster Girl',o:'2004 · 가족 사진',t:'image',r:'no',g:'1fr/1fr',c:['🔥 뒤에서 불, 앞에서 미소'],m:'사고 친 범인의 의미심장한 미소.',u:'인물이 일부러 사고를 쳤을 때.',s:'캐릭터 C가 불난 차고 앞에서 미소.',l:'disaster-girl'},
+ {n:'Leonardo DiCaprio Cheers',o:'2013 · 영화 장면',t:'image',r:'no',g:'1fr/1fr',c:['🥂'],m:'"알아보는군" 건배.',u:'아는 사람만 아는 농담에 맞장구.',s:'캐릭터 A가 소품을 들어 건배.',l:'leonardo-dicaprio-cheers'},
+ {n:'Kombucha Girl',o:'2019 · 틱톡 영상',t:'image',r:'no',g:'1fr/1fr 1fr',c:['🤢','🤔'],m:'싫은데… 생각보다 괜찮나?',u:'처음 먹어 보는 음식 반응.',s:'캐릭터 B가 김치 처음 먹는 표정 2칸.',l:'kombucha-girl'},
+ {n:'Monkey Puppet Side-Eye',o:'2019 · 일본 어린이 방송 장면',t:'image',r:'no',g:'1fr/1fr 1fr',c:['👀','🙈'],m:'어색해서 눈 피하기.',u:'들키기 직전, 민망한 순간.',s:'캐릭터 B가 눈을 피하는 2칸.',l:'monkey-puppet'},
+ {n:'Confused Math Lady',o:'브라질 드라마 장면',t:'image',r:'no',g:'1fr/1fr',c:['🤯 + 수식'],m:'이해 불가, 계산 중.',u:'말도 안 되는 논리를 들었을 때.',s:'캐릭터 A 주변에 "🍕→💪?" 수식이 떠다님.',l:'math-lady-confused-lady'},
+ {n:'Sweating Guy (Two Buttons 변형)',o:'코미디 쇼 장면',t:'image',r:'no',g:'1fr/1fr',c:['😅💦'],m:'긴장해서 식은땀.',u:'거짓말이 들킬 위기.',s:'우리 캐릭터 얼굴에 땀방울 애니메이션.',l:'sweating-jordan-peele'},
+ {n:'Left Exit 12 Off Ramp',o:'2017 · 편집된 표지판 사진',t:'image',r:'no',g:'1fr/1fr 1fr',c:['↑ 원래 길','↗ 급선회'],m:'갑자기 엉뚱한 길로.',u:'인물이 정답을 두고 이상한 선택.',s:'우리 그림 도로 표지판.',l:'left-exit-12-off-ramp'},
+ {n:'UNO Draw 25',o:'2019 · 웹 만화',t:'image',r:'no',g:'1fr/1fr 1fr',c:['🃏 ~하기 or','카드 25장'],m:'쉬운 걸 하느니 벌칙을 받겠다.',u:'고집 센 캐릭터의 선택.',s:'캐릭터 B가 샐러드 대신 카드 더미를 집음.',l:'uno-draw-25-cards'},
+ {n:'Trade Offer',o:'2021 · 틱톡 영상',t:'image',r:'no',g:'1fr 1fr/1fr',c:['i receive: …','you receive: …'],m:'일방적으로 불공평한 거래 제안.',u:'캐릭터끼리 협상할 때.',s:'캐릭터 A가 "I receive: your pizza / You receive: soup".',l:'trade-offer'},
+ {n:'Anakin & Padmé 4칸',o:'2002 영화 장면',t:'image',r:'no',g:'1fr 1fr/1fr 1fr',c:['말1','😊','…','😐'],m:'"그거 ~라는 뜻이지?" 대답이 없음.',u:'상대가 바라는 대답을 안 할 때.',s:'두 캐릭터 4칸으로.',l:'for-the-better-right'},
+ {n:'Ight Imma Head Out',o:'애니메이션 장면',t:'image',r:'no',g:'1fr/1fr',c:['🚶 자리 뜨기'],m:'귀찮아서 그냥 떠남.',u:'말싸움에서 슬쩍 빠질 때.',s:'"Ight imma head out" 문구 + 우리 캐릭터.',l:'ight-imma-head-out'},
+ {n:'Curb Your Enthusiasm 엔딩',o:'방송 엔딩 음악',t:'sound',r:'no',g:'1fr/1fr',c:['⏸ + 재즈 + "Directed by…"'],m:'민망한 순간에서 정지, 엔딩 크레딧.',u:'—',s:'원곡은 저작권 있음. 정지 화면 + 무료 재즈곡으로 같은 느낌만.',l:'curb-your-enthusiasm-theme-song'},
+ {n:'To Be Continued',o:'록 음악 인트로 + 화살표',t:'sound',r:'no',g:'1fr/1fr',c:['⏸ TO BE CONTINUED ⇦'],m:'결정적 순간 직전에 끊기.',u:'—',s:'원곡은 저작권 있음. 화살표 연출 + 무료 기타 리프로.',l:'to-be-continued'},
+ {n:'Dun Dun Duuun',o:'관용 효과음',t:'sound',r:'ok',g:'1fr/1fr',c:['🎹 dun dun DUN'],m:'충격적 반전.',u:'비밀이 밝혀지는 순간.',s:'CC0 효과음.',l:'dramatic-chipmunk'},
+ {n:'Bruh Sound',o:'인터넷 효과음',t:'sound',r:'warn',g:'1fr/1fr',c:['🗣 bruh'],m:'황당함.',u:'아주 가끔.',s:'원본 파일 대신 직접 녹음·TTS로.',l:'bruh'},
+ {n:'Windows 에러음',o:'운영체제 소리',t:'sound',r:'no',g:'1fr/1fr',c:['⚠ 딩'],m:'오류, 시스템 고장.',u:'—',s:'회사 소리라 쓰지 않음. CC0 "error" 효과음으로.',l:'windows-xp-error'},
+ {n:'Main Character Energy',o:'유행어',t:'text',r:'ok',g:'1fr/1fr',c:['✨ main character'],m:'주인공처럼 구는 태도.',u:'캐릭터가 과하게 폼 잡을 때.',s:'자막 그대로.',l:'main-character-syndrome'},
+ {n:'Rent Free',o:'유행어',t:'text',r:'ok',g:'1fr/1fr',c:['🏠 living rent free'],m:'머릿속에서 떠나지 않음.',u:'계속 떠오르는 기억 연출.',s:'자막 그대로.',l:'living-rent-free'},
+ {n:'It\'s Giving…',o:'유행어',t:'text',r:'ok',g:'1fr/1fr',c:['it\'s giving ___'],m:'~한 느낌이 난다.',u:'패션·분위기 평가.',s:'자막 그대로.',l:'its-giving'},
+ {n:'Instagram vs Reality',o:'형식',t:'text',r:'ok',g:'1fr/1fr 1fr',c:['인스타','현실'],m:'보여 주는 모습과 실제.',u:'인플루언서·광고 비꼬기.',s:'우리 그림 2장.',l:'instagram-vs-reality'},
+ {n:'Slow-Mo Fail',o:'무료 스톡',t:'reaction',r:'ok',g:'1fr/1fr',c:['🐢 슬로모션'],m:'극적인 실패.',u:'넘어지기·떨어뜨리기 순간.',s:'Pexels·Pixabay 슬로모션 영상(인물 조롱 금지).',l:'slow-motion'},
+ {n:'Crowd Gasp',o:'무료 효과음',t:'reaction',r:'ok',g:'1fr/1fr',c:['😲 관중 "헉"'],m:'모두가 충격.',u:'금기를 깼을 때.',s:'Gracie Soundeffect 소리.',l:'gasp'}
+);
+// compact rows: name | origin | type | risk | meaning | when | our way | kym slug | grid | cells
+const C=(n,o,t,r,m,u,s,l,g,c)=>({n,o,t,r,m,u,s,l,g:g||'1fr/1fr',c:c||['그림 1칸']});
+M.push(
+ C('Bernie Mittens','2021 · 보도 사진','image','no','팔짱 끼고 털장갑 낀 채 무심히 앉음.','어디에나 끼어드는 무심한 인물.','캐릭터 A가 접이식 의자에 팔짱.','bernie-sanders-wearing-mittens-sitting-in-a-chair','1fr/1fr',['🧤 팔짱']),
+ C('I Am Once Again Asking','2020 · 캠페인 영상','image','no','같은 부탁을 또 함.','반복되는 잔소리.','캐릭터 A 정면 컷 + 자막.','i-am-once-again-asking-for-your-financial-support'),
+ C('Stonks','2017 · 3D 두상 그림','image','no','엉터리 투자 성공 자랑.','인물이 손해를 이익이라 착각.','우리 캐릭터 + 화살표 그래프.','stonks','1fr/1fr',['📈 stonks']),
+ C('Bad Luck Brian','2012 · 학교 사진','image','no','운이 지독하게 나쁨.','연달아 실패할 때.','쓰지 않음.','bad-luck-brian'),
+ C('Boardroom Suggestion','웹 만화','image','no','좋은 제안을 한 사람이 창밖으로 던져짐.','회의·가족회의 장면.','가족 식탁 4칸으로.','boardroom-suggestion','1fr 1fr/1fr 1fr',['제안1','제안2','정답','🪟 던짐']),
+ C('Squidward Window','애니메이션 장면','image','no','창밖의 즐거운 무리를 부러워함.','혼자 소외된 인물.','캐릭터 B가 창밖 헬스장을 바라봄.','squidward-window'),
+ C('Mr. Krabs Blur','애니메이션 장면','image','no','혼란, 정신없음.','정보가 쏟아질 때.','흐림 효과 + 우리 캐릭터.','confused-mr-krabs'),
+ C('Spider-Man Pointing','1967 애니메이션','image','no','똑같은 둘이 서로 가리킴.','두 인물이 같은 잘못을 했을 때.','두 캐릭터가 서로 가리킴.','spider-man-pointing-at-spider-man','1fr/1fr 1fr',['👉','👈']),
+ C('Batman Slapping Robin','만화 장면','image','no','말 끊고 따귀.','헛소리를 끊을 때.','캐릭터 A 엉뚱하게 툭(폭력적이지 않게).','batman-slapping-robin','1fr/1fr 1fr',['말 중…','👋']),
+ C('One Does Not Simply','영화 장면','image','no','"그리 쉽게 ~할 순 없지".','쉬워 보이는 일의 어려움.','문구만 자막으로.','one-does-not-simply-walk-into-mordor'),
+ C('Ancient Aliens Guy','방송 장면','image','no','모든 걸 외계인 탓.','황당한 이유 붙이기.','"Aliens." 자막 + 우리 캐릭터 머리.','ancient-aliens'),
+ C('Not Sure If (Fry)','애니메이션 장면','image','no','실눈 뜨고 의심.','진짜인지 농담인지 모를 때.','캐릭터 A 실눈.','futurama-fry-not-sure-if'),
+ C('Overly Attached Girlfriend','2012 · 유튜브 영상','image','no','집착하는 눈빛.','—','쓰지 않음.','overly-attached-girlfriend'),
+ C('First World Problems','스톡 사진','image','warn','사소한 걸로 괴로워함.','배부른 고민.','"First world problems" 문구만, 사진은 구매 시.','first-world-problems'),
+ C('Condescending Wonka','1971 영화 장면','image','no','비꼬는 말투로 "그래, 말해 봐".','허세를 비꼴 때.','캐릭터 A 턱 괴고 비꼬는 표정.','condescending-wonka-creepy-wonka'),
+ C('Arthur Fist','애니메이션 장면','image','no','꾹 참는 분노의 주먹.','화를 참는 순간.','캐릭터 A 주먹 클로즈업.','arthurs-fist'),
+ C('Kermit Sipping Tea','광고 사진','image','no','"그건 내 알 바 아니지만…" 은근한 디스.','돌려 까기.','캐릭터 C가 차 마시며 한마디.','but-thats-none-of-my-business'),
+ C('Evil Kermit','영화 장면','image','no','속삭이는 나쁜 나.','유혹에 넘어가기 직전.','캐릭터 B + 검은 후드 캐릭터 B.','evil-kermit','1fr/1fr 1fr',['나','나쁜 나']),
+ C('Blinking White Guy','2017 · 방송 장면','image','no','믿기지 않아 눈 깜빡.','황당한 말을 들었을 때.','캐릭터 A 눈 깜빡 2프레임.','drew-scanlon-reaction'),
+ C('Crying Jordan','2012 · 보도 사진','image','no','패배의 눈물.','—','쓰지 않음.','crying-michael-jordan'),
+ C('Salt Bae','2017 · 영상','image','no','폼 잡으며 소금 뿌리기.','과장된 요리 동작.','캐릭터 A가 고춧가루를 같은 포즈로.','salt-bae'),
+ C('Sad Pablo Escobar','드라마 장면','image','no','혼자 쓸쓸히 기다림.','아무도 안 올 때.','혼자 기다리는 캐릭터 .','sad-pablo-escobar','repeat(3,1fr)/1fr',['기다림','기다림','기다림']),
+ C('Virgin vs Chad','2016 · 그림 형식','image','warn','찌질 vs 당당 비교.','두 인물 대조.','형식만, 우리 그림.','virgin-vs-chad','1fr/1fr 1fr',['찌질','당당']),
+ C('Wojak (Feels Guy)','그림 캐릭터','image','warn','다양한 감정의 단순 얼굴.','—','원 캐릭터 대신 우리 캐릭터.','wojak'),
+ C('Hard to Swallow Pills','2017 · 그림','image','no','받아들이기 힘든 사실.','팩트 폭격.','캐릭터 A가 "Pizza is not protein" 알약 상자.','hard-to-swallow-pills'),
+ C('Epic Handshake','1987 영화 장면','image','no','서로 다른 둘이 공통점으로 손잡음.','의외의 동맹.','두 캐릭터가 "Hate noise" 악수.','epic-handshake','1fr/1fr 1fr 1fr',['A','🤝 공통점','B']),
+ C('Tuxedo Winnie the Pooh','애니메이션 장면','image','no','같은 것의 고급 버전.','이름만 바꿔 부를 때.','"Snack" vs "Pre-workout fuel".','tuxedo-winnie-the-pooh','1fr 1fr/1fr 2fr',['🐻','평범','🎩','고급']),
+ C('Clown Makeup','형식 그림','image','no','단계마다 바보가 되어 감.','변명이 쌓일 때.','캐릭터 B 얼굴에 점점 광대 분장.','putting-on-clown-makeup','repeat(4,1fr)/1fr 1fr',['1','🤡','2','🤡','3','🤡','4','🤡']),
+ C('American Chopper Argument','2003 · 방송 장면','image','no','5칸 말싸움.','가족 논쟁.','캐릭터 A vs B 5칸 말싸움.','american-chopper-argument','repeat(5,1fr)/1fr',['말','말','말','말','말']),
+ C('Always Has Been','2016 웹 만화','image','no','"원래 다 그랬어" 충격적 진실.','진실이 밝혀질 때.','우주복 대신 부엌에서 소품 들고.','wait-its-all-ohio-always-has-been','1fr/1fr 1fr',['🌍 Wait, it\'s all…','🔫 Always has been']),
+ C('Running Away Balloon','2018 · 그림','image','no','원하는 것이 손에서 멀어짐.','계획이 막힐 때.','캐릭터 B ↔ 근육 풍선 사이를 피자가 막음.','running-away-balloon'),
+ C('Sleeping Shaq','방송 장면','image','no','관심 없음 → 갑자기 관심.','특정 단어에 반응.','캐릭터 A 졸다가 "free food"에 번쩍.','sleeping-shaq','1fr 1fr/1fr',['😴','😳']),
+ C('Imagination (SpongeBob Rainbow)','애니메이션 장면','image','no','"상상력" 무지개 손짓.','허황된 꿈.','캐릭터 B가 무지개 손짓 + "GAINS".','imagination-spongebob'),
+ C('Literally Me','영화 인물 사진','image','no','"이건 그냥 나잖아" 동일시.','—','문구만.','literally-me'),
+ C('Vibing Cat','2020 · 영상','reaction','no','음악에 고개 까딱.','—','무료 고양이 영상 + 우리 음악으로.','vibing-cat'),
+ C('Who Would Win','형식','text','ok','두 대상 대결.','대결 구도 소개.','우리 디자인 대결 카드.','who-would-win','1fr/1fr 1fr',['A','VS B']),
+ C('Me Explaining to My Mom','형식','text','ok','열심히 설명, 상대는 이해 못함.','세대 차이.','캐릭터 B가 캐릭터 A에게 화이트보드 설명.','me-explaining-to-my-mom'),
+ C('Day 1 vs Day 100','형식','text','ok','변화 전후.','운동·습관 소재.','캐릭터 B Day 1 / Day 100(그대로).','day-1-vs-day-100','1fr/1fr 1fr',['Day 1','Day 100']),
+ C('Red Flag 🚩','유행어','text','ok','위험 신호.','수상한 습관 열거.','🚩 아이콘 + 자막.','red-flag'),
+ C('Understood the Assignment','유행어','text','ok','기대 이상으로 잘함.','캐릭터 A가 완벽히 해낼 때.','자막 그대로.','understood-the-assignment'),
+ C('Touch Grass','유행어','text','ok','인터넷 그만하고 밖에 나가라.','폰만 보는 인물에게.','캐릭터 A 대사로.','touch-grass'),
+ C('Core Memory','유행어','text','ok','평생 기억될 순간.','감동·충격 장면.','구슬 아이콘 + 자막.','core-memory'),
+ C('We\'re So Back / It\'s So Over','유행어','text','ok','희망과 절망을 오감.','감정 롤러코스터.','자막 교대로.','its-over-were-back'),
+ C('Delulu','유행어','text','ok','망상에 빠짐.','허황된 자신감.','자막 도장.','delulu'),
+ C('NPC','유행어','text','ok','반복 대사만 하는 사람.','기계적인 대답.','이웃 캐릭터가 같은 말 반복 + NPC 표시.','npc-wojak'),
+ C('Facepalm','무료 스톡','reaction','ok','어이없음.','황당한 실수 직후.','Pexels·Pixabay 이마 짚기(인물 조롱 X).','facepalm'),
+ C('Mic Drop','무료 스톡','reaction','ok','할 말 다 했다.','결정적 한마디 직후.','실사 마이크 떨어지기 0.5초.','mic-drop'),
+ C('Eye Roll','무료 스톡','reaction','ok','짜증, 무시.','뻔한 변명에.','실사 또는 우리 캐릭터 눈 굴리기.','eye-roll'),
+ C('Dramatic Zoom','연출 기법','reaction','ok','급줌으로 긴장.','반전 직전.','코드 카메라 효과(무료).','dramatic-chipmunk')
+);
+const S=(n,o,r,m,u,s,l)=>({n,o,t:'sound',r,m,u,s,l,g:'1fr/1fr',c:['🔊 '+n]});
+M.push(
+ S('Rimshot (Ba-dum-tss)','관용 효과음','ok','농담 끝 드럼.','말장난 직후.','CC0 드럼 효과음.','rimshot'),
+ S('Correct Ding','관용 효과음','ok','정답.','캐릭터 A가 맞혔을 때.','Gracie Soundeffect 소리.','ding'),
+ S('Wrong Buzzer','관용 효과음','ok','오답.','캐릭터 B 변명에.','Gracie Soundeffect 소리.','wrong-buzzer'),
+ S('Ka-ching','관용 효과음','ok','돈 들어옴/나감.','벌금·계산 장면.','Gracie Soundeffect 소리.','ka-ching'),
+ S('Boing','관용 효과음','ok','튕김, 출렁.','튕기거나 출렁이는 장면.','Gracie Soundeffect 소리.','boing'),
+ S('Slide Whistle','관용 효과음','ok','올라가다/떨어지다.','기대가 무너질 때.','CC0 효과음.','slide-whistle'),
+ S('Orchestra Hit','관용 효과음','ok','드라마틱한 "쾅".','반전 공개.','CC0.','orchestra-hit'),
+ S('Heartbeat','관용 효과음','ok','긴장.','들키기 직전.','Gracie Soundeffect 소리.','heartbeat'),
+ S('Clock Ticking','관용 효과음','ok','시간 압박.','기다림·마감.','CC0.','ticking'),
+ S('Cartoon Run','관용 효과음','ok','허둥지둥 도망.','인물이 줄행랑.','CC0.','cartoon-running'),
+ S('Glass Shatter','관용 효과음','ok','희망이 깨짐.','환상이 깨질 때.','Gracie Soundeffect 소리.','glass-breaking'),
+ S('Heavenly Choir "Ahh"','관용 효과음','ok','천국 같은 순간.','음식·근육이 빛날 때.','CC0 합창.','heavenly-choir'),
+ S('Goat Scream','무료 스톡','ok','황당한 비명.','과장된 놀람.','동물 효과음 CC0.','screaming-goat'),
+ S('Wilhelm Scream','영화 효과음','warn','고전 비명.','아주 가끔.','원본 출처·라이선스 확인 후. 보통 비슷한 CC0 비명으로.','wilhelm-scream'),
+ S('Metal Pipe Falling','인터넷 효과음','warn','쨍강 과장음.','물건 떨어질 때.','특정 원본 파일 대신 CC0 금속 소리.','metal-pipe-falling'),
+ S('Emotional Damage','유튜버 대사','no','"감정적 피해!".','—','남의 목소리라 쓰지 않음. 문구만 자막으로.','emotional-damage'),
+ S('Taco Bell Bong','광고 효과음','no','묵직한 "봉".','—','브랜드 소리라 쓰지 않음.','taco-bell-bong'),
+ S('Mario Coin','게임 효과음','no','코인 획득.','—','게임 회사 소리라 쓰지 않음. CC0 코인 소리로.','super-mario'),
+ S('Minecraft Oof','게임 효과음','no','아야.','—','쓰지 않음.','roblox-death-sound'),
+ S('"A Few Moments Later"','방송 내레이션','no','잠시 후….','—','원 내레이터 목소리 X. 우리 TTS + 자막으로.','a-few-moments-later'),
+ S('Jeopardy Think Music','퀴즈쇼 음악','no','생각하는 동안 음악.','—','저작권 음악. 무료 대기 음악으로.','jeopardy-think-music'),
+ S('Mission Impossible Theme','영화 음악','no','잠입 작전.','—','저작권 음악. 무료 첩보풍 곡으로.','mission-impossible')
+);
+const EN={
+"Drake Hotline Bling":"Top: Going to bed early. / Bottom: One more episode at 2 a.m.",
+"Distracted Boyfriend":"Me: my to-do list. / Also me: a video about how bridges are built.",
+"Expanding Brain":"Set an alarm. → Set two alarms. → Set ten alarms. → Just never go to sleep.",
+"This Is Fine":"\"It's fine. Everything's fine.\"",
+"Woman Yelling at Cat":"Me: WHO ATE MY LEFTOVERS? / Roommate: *chewing*",
+"Two Buttons":"[Start the project] [Reorganize my desk first]",
+"Gru's Plan":"Step 1: Make a budget. Step 2: Follow it. Step 3: Order takeout. Step 4: …wait.",
+"Surprised Pikachu":"Skips studying all week. Fails the test. *shocked*",
+"Hide the Pain Harold":"\"No, it's great, I love group projects.\"",
+"Success Kid":"Found $20 in last winter's coat.",
+"Grumpy Cat":"(skip — draw your own grumpy face)",
+"Doge":"such Monday. very tired. wow.",
+"Nyan Cat · Keyboard Cat":"(skip)",
+"Pepe the Frog":"(skip)",
+"Is This a Pigeon?":"*points at a nap* Is this… productivity?",
+"Roll Safe":"Can't be late if you never set a time.",
+"Mocking SpongeBob":"\"iT's OnLy FiVe MoRe MiNuTeS.\"",
+"Side-Eyeing Chloe":"When someone says \"quick question.\"",
+"Coffin Dance":"(skip — use your own drawing + free music)",
+"Nobody: / Me:":"Nobody: / Me at 3 a.m.: *rearranging the furniture*",
+"POV:":"POV: you said \"I'll just check one thing.\"",
+"Caught in 4K":"CAUGHT IN 4K.",
+"Expectation vs Reality":"Expectation: a cozy picnic. / Reality: ants.",
+"How It Started / How It's Going":"How it started: \"New year, new me!\" / How it's going: same me.",
+"Starter Pack":"The First-Day-of-School Starter Pack.",
+"Tier List · Alignment Chart":"Ranking every excuse for being late.",
+"Tell me ___ without telling me":"Tell me you're a morning person without telling me you're a morning person.",
+"Record Scratch / Freeze Frame":"*record scratch* Yep, that's me. You're probably wondering how I got here.",
+"Sad Trombone (wah wah)":"[sad trombone]","Crickets":"[crickets]","Laugh Track":"[audience laughter]","Airhorn · Vine Boom류":"[boom]",
+"Explosion Reaction":"[explosion]","Animal Reaction":"Even the dog is judging.","Slow Clap":"Wow. Great idea. *slow clap*",
+"Retro PSA / 1950s Ad":"\"Kids! Homework can wait!\"",
+"Buff Doge vs Cheems":"Kids in the '90s: walked to school in the snow. / Me: \"it's drizzling, I'm staying home.\"",
+"Gigachad":"Me, refusing to read the instructions.",
+"Change My Mind":"Breakfast for dinner is the best meal. Change my mind.",
+"Panik Kalm Panik":"Lost my keys. Panic. / Found them. Calm. / In the locked car. PANIC.",
+"Disaster Girl":"My little brother, after \"helping\" in the kitchen.",
+"Leonardo DiCaprio Cheers":"When someone else also hates small talk.",
+"Kombucha Girl":"Trying a new food for the first time.",
+"Monkey Puppet Side-Eye":"When the teacher asks who finished the reading.",
+"Confused Math Lady":"Me reading the parking signs.",
+"Sweating Guy (Two Buttons 변형)":"\"Yes, I definitely read the whole email.\"",
+"Left Exit 12 Off Ramp":"Straight: go to sleep. / Exit 12: watch one more video.",
+"UNO Draw 25":"Clean your room or draw 25. *draws 25*",
+"Trade Offer":"I receive: the last slice. You receive: my gratitude.",
+"Anakin & Padmé 4칸":"\"You'll text back, right?\" … \"Right?\"",
+"Ight Imma Head Out":"Ight, imma head out.",
+"Curb Your Enthusiasm 엔딩":"(use freeze frame + free jazz)","To Be Continued":"TO BE CONTINUED…","Dun Dun Duuun":"[dun dun DUNNN]",
+"Bruh Sound":"bruh.","Windows 에러음":"[error sound]",
+"Main Character Energy":"Walking in the rain with headphones on: main character energy.",
+"Rent Free":"That embarrassing thing from 2014 lives in my head rent free.",
+"It's Giving…":"It's giving… Monday.","Instagram vs Reality":"Instagram: perfect latte art. / Reality: a brown puddle.",
+"Slow-Mo Fail":"[slow motion] Nooooo…","Crowd Gasp":"[crowd gasps]",
+"Bernie Mittens":"Me at every family party.","I Am Once Again Asking":"I am once again asking you to put the dishes in the sink.",
+"Stonks":"Bought snacks on sale. Stonks.","Bad Luck Brian":"(skip)",
+"Boardroom Suggestion":"\"How do we save money?\" \"Stop buying coffee.\" *thrown out the window*",
+"Squidward Window":"Me at work, watching everyone at the beach on social media.",
+"Mr. Krabs Blur":"Me reading the terms and conditions.",
+"Spider-Man Pointing":"Two people both claiming the last cookie.",
+"Batman Slapping Robin":"\"What if we just—\" *slap*",
+"One Does Not Simply":"One does not simply eat just one chip.",
+"Ancient Aliens Guy":"Where did my other sock go? Aliens.",
+"Not Sure If (Fry)":"Not sure if hungry… or just bored.",
+"Overly Attached Girlfriend":"(skip)","First World Problems":"My phone is at 99% and won't charge to 100.",
+"Condescending Wonka":"Oh, you'll start Monday? Tell me more.",
+"Arthur Fist":"Me when someone spoils the movie.",
+"Kermit Sipping Tea":"Some people reply all. But that's none of my business.",
+"Evil Kermit":"Me: save money. / Also me: but it's on sale.",
+"Blinking White Guy":"\"So I'll start the diet after the holidays.\"",
+"Crying Jordan":"(skip)","Salt Bae":"Me, adding cheese to everything.",
+"Sad Pablo Escobar":"Me, waiting for my package.",
+"Virgin vs Chad":"The Virgin Alarm Clock vs. The Chad Natural Wake-Up.",
+"Wojak (Feels Guy)":"(draw your own simple face)",
+"Hard to Swallow Pills":"Nobody reads the group chat.",
+"Epic Handshake":"Cats 🤝 dogs: knocking things off tables.",
+"Tuxedo Winnie the Pooh":"Nap. / Strategic rest period.",
+"Clown Makeup":"\"I'll do it tomorrow.\" \"I work better under pressure.\" \"It's only 2 a.m.\" \"I'll just wing it.\"",
+"American Chopper Argument":"PINEAPPLE BELONGS ON PIZZA! / NO IT DOESN'T! / IT'S A FRUIT!",
+"Always Has Been":"Wait, it was all procrastination? Always has been.",
+"Running Away Balloon":"Me → [snacks] → my fitness goals.",
+"Sleeping Shaq":"Me in class. / Someone says \"free pizza.\"",
+"Imagination (SpongeBob Rainbow)":"Productivity.","Literally Me":"(text only)","Vibing Cat":"(use free cat video + your own music)",
+"Who Would Win":"Who would win? A full-grown adult vs. one jar lid.",
+"Me Explaining to My Mom":"Me explaining what a podcast is to my mom.",
+"Day 1 vs Day 100":"Day 1 of learning guitar. / Day 100 of learning guitar. (same song)",
+"Red Flag 🚩":"Puts milk in before cereal. 🚩","Understood the Assignment":"The dog understood the assignment.",
+"Touch Grass":"Put the phone down. Touch grass.","Core Memory":"First snow day: core memory unlocked.",
+"We're So Back / It's So Over":"Friday: we're so back. / Monday: it's so over.",
+"Delulu":"Thinks they'll wake up at 5 a.m. Delulu.","NPC":"\"Have a nice day.\" \"Have a nice day.\" \"Have a nice day.\"",
+"Facepalm":"*facepalm*","Mic Drop":"*mic drop*","Eye Roll":"*eye roll*","Dramatic Zoom":"*dramatic zoom*",
+"Rimshot (Ba-dum-tss)":"[ba-dum-tss]","Correct Ding":"[ding]","Wrong Buzzer":"[buzzer]","Ka-ching":"[ka-ching]",
+"Boing":"[boing]","Slide Whistle":"[slide whistle]","Orchestra Hit":"[orchestra hit]","Heartbeat":"[heartbeat]",
+"Clock Ticking":"[clock ticking]","Cartoon Run":"[cartoon running]","Glass Shatter":"[glass shatters]",
+"Heavenly Choir \"Ahh\"":"[heavenly choir]","Goat Scream":"[goat screams]","Wilhelm Scream":"[scream]",
+"Metal Pipe Falling":"[clang]","Emotional Damage":"EMOTIONAL DAMAGE (caption only)","Taco Bell Bong":"(skip)",
+"Mario Coin":"[coin]","Minecraft Oof":"(skip)","\"A Few Moments Later\"":"A few moments later…",
+"Jeopardy Think Music":"[thinking music]","Mission Impossible Theme":"[spy music]"
+};
+M.forEach(x=>{x.e=EN[x.n]||''});
+// X: life(h hot/s steady/r retro) plat(s shorts/l long/b both) recog US UK IN (1-3) ad(1 safe/2 caution/3 risky) hold seconds
+const X={
+"Drake Hotline Bling":"s b 333 1 2.5","Distracted Boyfriend":"s b 333 1 2.5","Expanding Brain":"s b 332 1 4","This Is Fine":"s b 332 1 2",
+"Woman Yelling at Cat":"s b 332 1 2.5","Two Buttons":"s b 333 1 2","Gru's Plan":"s b 333 1 4","Surprised Pikachu":"s b 333 1 1",
+"Hide the Pain Harold":"r l 222 1 1.5","Success Kid":"r l 222 1 1.5","Grumpy Cat":"r l 222 1 1","Doge":"r l 332 1 1.5",
+"Nyan Cat · Keyboard Cat":"r l 221 1 1","Pepe the Frog":"r l 222 3 1","Is This a Pigeon?":"s b 222 1 2","Roll Safe":"s b 232 1 1.5",
+"Mocking SpongeBob":"s b 332 1 1.5","Side-Eyeing Chloe":"h s 322 1 1","Coffin Dance":"r s 233 2 2","Nobody: / Me:":"s s 333 1 2",
+"POV:":"h s 333 1 2","Caught in 4K":"s b 322 1 1","Expectation vs Reality":"s b 333 1 2","How It Started / How It's Going":"s b 322 1 2",
+"Starter Pack":"s l 322 1 3","Tier List · Alignment Chart":"h l 332 1 4","Tell me ___ without telling me":"s s 322 1 2",
+"Record Scratch / Freeze Frame":"s b 333 1 1.5","Sad Trombone (wah wah)":"s b 332 1 1.5","Crickets":"s b 333 1 1.5","Laugh Track":"s l 332 1 1.5",
+"Airhorn · Vine Boom류":"s s 323 1 0.5","Explosion Reaction":"s b 333 1 0.8","Animal Reaction":"h b 333 1 1","Slow Clap":"h b 333 1 1.5",
+"Retro PSA / 1950s Ad":"s l 321 1 3","Buff Doge vs Cheems":"s b 323 1 3","Gigachad":"h s 333 1 1","Change My Mind":"r l 322 2 2",
+"Panik Kalm Panik":"s b 322 1 3","Disaster Girl":"s b 322 1 1.5","Leonardo DiCaprio Cheers":"s b 333 1 1","Kombucha Girl":"s s 322 1 1.5",
+"Monkey Puppet Side-Eye":"h b 333 1 1","Confused Math Lady":"s b 333 1 1.5","Sweating Guy (Two Buttons 변형)":"s b 322 1 1",
+"Left Exit 12 Off Ramp":"s b 322 1 2","UNO Draw 25":"s b 322 1 2","Trade Offer":"s s 323 1 2","Anakin & Padmé 4칸":"s l 322 1 3",
+"Ight Imma Head Out":"s b 322 1 1","Curb Your Enthusiasm 엔딩":"s b 332 1 2","To Be Continued":"s b 333 1 2","Dun Dun Duuun":"s b 333 1 1",
+"Bruh Sound":"s s 323 2 0.5","Windows 에러음":"s b 333 1 0.5","Main Character Energy":"s s 322 1 2","Rent Free":"s b 322 1 1.5",
+"It's Giving…":"h s 321 1 1.5","Instagram vs Reality":"s b 333 1 2","Slow-Mo Fail":"s b 333 1 2","Crowd Gasp":"s b 333 1 0.8",
+"Bernie Mittens":"r l 311 2 1","I Am Once Again Asking":"r l 311 2 2","Stonks":"h b 333 1 1","Bad Luck Brian":"r l 221 1 1",
+"Boardroom Suggestion":"s b 322 1 3","Squidward Window":"s b 322 1 2","Mr. Krabs Blur":"s b 332 1 1.5","Spider-Man Pointing":"s b 333 1 1.5",
+"Batman Slapping Robin":"s b 333 1 1.5","One Does Not Simply":"r l 332 1 1.5","Ancient Aliens Guy":"s b 322 1 1","Not Sure If (Fry)":"r l 322 1 1.5",
+"Overly Attached Girlfriend":"r l 221 1 1","First World Problems":"r l 322 1 1.5","Condescending Wonka":"r l 322 1 1.5","Arthur Fist":"r b 322 1 1",
+"Kermit Sipping Tea":"s b 333 1 1.5","Evil Kermit":"s b 332 1 2","Blinking White Guy":"s b 333 1 1","Crying Jordan":"r l 311 1 1",
+"Salt Bae":"r b 323 1 1","Sad Pablo Escobar":"r l 322 2 2","Virgin vs Chad":"s l 322 2 3","Wojak (Feels Guy)":"s b 322 1 1.5",
+"Hard to Swallow Pills":"s b 322 1 2","Epic Handshake":"s b 333 1 1.5","Tuxedo Winnie the Pooh":"s b 333 1 2","Clown Makeup":"s b 332 1 3",
+"American Chopper Argument":"s l 321 1 4","Always Has Been":"s b 332 1 2","Running Away Balloon":"s b 322 1 3","Sleeping Shaq":"s b 322 1 2",
+"Imagination (SpongeBob Rainbow)":"r b 322 1 1.5","Literally Me":"h s 322 1 1","Vibing Cat":"s s 333 1 2","Who Would Win":"s b 322 1 2",
+"Me Explaining to My Mom":"s b 333 1 2","Day 1 vs Day 100":"h b 333 1 2","Red Flag 🚩":"h s 333 1 1","Understood the Assignment":"h s 322 1 1",
+"Touch Grass":"h s 322 1 1","Core Memory":"s b 322 1 1.5","We're So Back / It's So Over":"h s 321 1 1.5","Delulu":"h s 323 1 1",
+"NPC":"h b 333 1 2","Facepalm":"s b 333 1 1","Mic Drop":"s b 333 1 1","Eye Roll":"s b 333 1 1","Dramatic Zoom":"s b 333 1 1",
+"Rimshot (Ba-dum-tss)":"s b 333 1 1","Correct Ding":"s b 333 1 0.5","Wrong Buzzer":"s b 333 1 0.5","Ka-ching":"s b 333 1 0.5",
+"Boing":"s b 333 1 0.5","Slide Whistle":"s b 333 1 1","Orchestra Hit":"s b 333 1 0.5","Heartbeat":"s b 333 1 3",
+"Clock Ticking":"s b 333 1 3","Cartoon Run":"s b 333 1 1","Glass Shatter":"s b 333 1 0.8","Heavenly Choir \"Ahh\"":"s b 333 1 1.5",
+"Goat Scream":"s s 322 1 1","Wilhelm Scream":"s b 322 1 1","Metal Pipe Falling":"h s 322 1 0.8","Emotional Damage":"s s 323 1 1",
+"Taco Bell Bong":"s s 311 1 0.5","Mario Coin":"s b 333 1 0.5","Minecraft Oof":"r s 333 1 0.5","\"A Few Moments Later\"":"s b 333 1 1.5",
+"Jeopardy Think Music":"s b 321 1 3","Mission Impossible Theme":"s b 333 1 3"};
+// groups of interchangeable memes → "이거 대신 이것도"
+const GROUPS=[
+['Drake Hotline Bling','Tuxedo Winnie the Pooh','Left Exit 12 Off Ramp','Two Buttons'],
+['Distracted Boyfriend','Evil Kermit','UNO Draw 25','Running Away Balloon'],
+['Expanding Brain','Clown Makeup','Gru\'s Plan','Panik Kalm Panik'],
+['Surprised Pikachu','Always Has Been','Blinking White Guy','Dun Dun Duuun'],
+['Caught in 4K','Monkey Puppet Side-Eye','Sweating Guy (Two Buttons 변형)','Side-Eyeing Chloe'],
+['Expectation vs Reality','Instagram vs Reality','How It Started / How It\'s Going','Day 1 vs Day 100'],
+['Buff Doge vs Cheems','Virgin vs Chad','Gigachad','Who Would Win'],
+['Crickets','Mr. Krabs Blur','Ight Imma Head Out','Sad Trombone (wah wah)'],
+['Explosion Reaction','Airhorn · Vine Boom류','Orchestra Hit','Metal Pipe Falling'],
+['Rimshot (Ba-dum-tss)','Laugh Track','Slow Clap','Mic Drop'],
+['Record Scratch / Freeze Frame','"A Few Moments Later"','To Be Continued','Curb Your Enthusiasm 엔딩'],
+['Kermit Sipping Tea','Roll Safe','Condescending Wonka','Mocking SpongeBob'],
+['Woman Yelling at Cat','American Chopper Argument','Batman Slapping Robin','Boardroom Suggestion'],
+['Wrong Buzzer','Windows 에러음','Bruh Sound','Minecraft Oof'],
+['Correct Ding','Ka-ching','Mario Coin','Heavenly Choir "Ahh"'],
+['Heartbeat','Clock Ticking','Jeopardy Think Music','Mission Impossible Theme'],
+['Red Flag 🚩','Delulu','Touch Grass','Understood the Assignment'],
+['Main Character Energy','Literally Me','NPC','POV:'],
+['Facepalm','Eye Roll','Arthur Fist','Confused Math Lady'],
+['Epic Handshake','Spider-Man Pointing','Leonardo DiCaprio Cheers','Trade Offer'],
+['Starter Pack','Tier List · Alignment Chart','Hard to Swallow Pills','Nobody: / Me:'],
+['Doge','Success Kid','Grumpy Cat','Bad Luck Brian'],
+['Stonks','Salt Bae','Disaster Girl','Ancient Aliens Guy'],
+['Slow-Mo Fail','Crowd Gasp','Glass Shatter','Wilhelm Scream'],
+['Boing','Slide Whistle','Cartoon Run','Goat Scream']
+];
+const LIFE={h:['🔥 지금 핫함','warn'],s:['⭐ 스테디','ok'],r:['📼 한물감 · 레트로 개그용','no']};
+const PLAT={s:'쇼츠에서 잘 먹힘',l:'롱폼에서 잘 먹힘',b:'쇼츠·롱폼 모두'};
+const DOT=n=>'●'.repeat(n)+'○'.repeat(3-n);
+const AD={1:['광고 · 문제없음','ok'],2:['광고 · 조심','warn'],3:['광고 · 피하기','no']};
+const PLACE={image:'말 끝난 직후 컷, 대사 위에 겹치지 않기',text:'대사와 함께 자막 도장으로',sound:'동작·펀치라인 프레임에 맞춰 0.1초 앞당기기',reaction:'펀치라인 직후 0.5–1초 컷어웨이'};
+const OVER={image:'한 영상에 같은 구도 1번 (콜백이면 3번까지)',text:'한 영상 2번까지, 연달아 쓰지 않기',sound:'같은 소리 3번 넘으면 시끄러움. 낭독보다 작게',reaction:'롱폼 20–40초에 1개, 연달아 2개 금지'};
+const RECIPES=[
+['정지 회상','Record Scratch / Freeze Frame','녹음 멈춤 소리 → 화면 정지 + 채도 빼기 → "Yep, that\'s me." 자막 → 0.5초 뒤 회상 장면으로 휩 전환'],
+['썰렁 정적','Crickets','펀치라인 실패 → 소리 전부 끄기 → 귀뚜라미 소리 2초 → 인물 얼굴로 느린 줌인 10%'],
+['뻔한 반전','Surprised Pikachu','결과 공개 → 1.3배 펀치 줌 → 놀란 얼굴 컷 1초 → 오케스트라 히트'],
+['박살 펀치라인','Explosion Reaction','펀치라인 마지막 단어 → 흰 번쩍임 2프레임 → 폭발 컷 0.8초 + 화면 흔들림 → 바로 원래 장면'],
+['들켰다','Caught in 4K','몰래 하는 장면 → 녹화 프레임 테두리 + REC → 빨간 도장 "CAUGHT IN 4K" 쿵 → 인물 옆눈질 컷'],
+['비교 두 칸','Drake Hotline Bling','긴 설명 대사 대신 → 두 칸 비교 그림 2.5초 → 칸마다 띵 소리 → 아래 칸에서 정지'],
+['계획 붕괴','Gru\'s Plan','4칸 그림을 한 칸씩 1초 → 4칸째 줌인 → 3칸째로 되돌아가기 → 레코드 긁힘'],
+['몇 시간 뒤','"A Few Moments Later"','장면 끝 → 검은 화면 + 해설 글씨 1.5초 → 변한 결과로 컷 (머리 엉망, 방 엉망 등)'],
+['슬로모션 실패','Slow-Mo Fail','넘어지는 순간 → 속도 25% + "Nooo" 늘어진 소리 → 착지에서 원래 속도 + 쿵'],
+['엔딩 프리즈','Curb Your Enthusiasm 엔딩','어색한 마지막 순간 → 화면 정지 → 무료 재즈 4초 → 검은 화면 타이틀']
+];
+// WebAudio synth previews for some sound memes (no files)
+const SYN={
+'Correct Ding':a=>tone(a,1320,0,.5,'sine',.3),
+'Wrong Buzzer':a=>tone(a,110,0,.7,'sawtooth',.25),
+'Boing':a=>sweep(a,180,700,0,.45,'sine'),
+'Slide Whistle':a=>sweep(a,500,1600,0,.8,'sine'),
+'Mario Coin':a=>{tone(a,988,0,.08,'square',.15);tone(a,1319,.08,.35,'square',.15)},
+'Ka-ching':a=>{tone(a,2000,0,.1,'triangle',.2);tone(a,2600,.12,.5,'triangle',.2)},
+'Sad Trombone (wah wah)':a=>{[392,370,349,330].forEach((f,i)=>tone(a,f,i*.42,i<3?.4:1,'sawtooth',.12))},
+'Dun Dun Duuun':a=>{tone(a,147,0,.3,'sawtooth',.18);tone(a,139,.4,.3,'sawtooth',.18);tone(a,131,.8,1.3,'sawtooth',.18)},
+'Heartbeat':a=>{for(let i=0;i<3;i++){tone(a,60,i*.8,.12,'sine',.6);tone(a,55,i*.8+.2,.12,'sine',.45)}},
+'Clock Ticking':a=>{for(let i=0;i<6;i++)tone(a,i%2?2400:1800,i*.5,.03,'square',.15)},
+'Orchestra Hit':a=>{[262,330,392,523].forEach(f=>tone(a,f,0,.5,'sawtooth',.08))},
+'Rimshot (Ba-dum-tss)':a=>{tone(a,200,0,.1,'sine',.4);tone(a,160,.18,.1,'sine',.4);noise(a,.4,.6,.15)},
+'Airhorn · Vine Boom류':a=>sweep(a,90,40,0,1,'sine',.6),
+'Windows 에러음':a=>{tone(a,880,0,.15,'sine',.25);tone(a,660,.15,.3,'sine',.25)}
+};
+let AC;function ac(){return AC||(AC=new (window.AudioContext||window.webkitAudioContext)())}
+function env(a,g,t0,d,v){g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+d)}
+function tone(a,f,t,d,w,v){const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+t;o.type=w;o.frequency.value=f;env(a,g,t0,d,v);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function sweep(a,f1,f2,t,d,w,v=.3){const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+t;o.type=w;o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+d);env(a,g,t0,d,v);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function noise(a,t,d,v){const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter(),t0=a.currentTime+t;f.type='highpass';f.frequency.value=5000;s.buffer=b;env(a,g,t0,d,v);s.connect(f).connect(g).connect(a.destination);s.start(t0)}
+let FAV={};try{FAV=JSON.parse(localStorage.getItem('memeFav')||'{}')}catch(e){}
+function saveFav(){try{localStorage.setItem('memeFav',JSON.stringify(FAV))}catch(e){}}
+const REL={};GROUPS.forEach(g=>g.forEach(n=>{REL[n]=(REL[n]||[]).concat(g.filter(m=>m!==n))}));
+
+M.forEach(x=>{const v=(X[x.n.replace(/\\'/g,"'")]||({image:'s b 322 1 2',text:'s b 322 1 2',sound:'s b 333 1 1',reaction:'s b 333 1 1'})[x.t]).split(' ');x.life=v[0];x.plat=v[1];x.rc=v[2];x.ad=v[3];x.hold=v[4];});
+
+
+const COUNT={};M.forEach(x=>{COUNT[x.t]=(COUNT[x.t]||0)+1});
+const SIT=[
+ ['변명할 때','Clown Makeup','Roll Safe','Mocking SpongeBob'],
+ ['들켰을 때','Caught in 4K','Monkey Puppet Side-Eye','Sweating Guy (Two Buttons 변형)'],
+ ['허세 부릴 때','Slow Clap','Main Character Energy','Condescending Wonka'],
+ ['선택·비교할 때','Drake Hotline Bling','Left Exit 12 Off Ramp','Tuxedo Winnie the Pooh'],
+ ['유혹에 넘어갈 때','Distracted Boyfriend','Evil Kermit','UNO Draw 25'],
+ ['계획이 망할 때','Gru\'s Plan','Running Away Balloon','Sad Trombone (wah wah)'],
+ ['뻔한 결과에 놀랄 때','Surprised Pikachu','Always Has Been','Dun Dun Duuun'],
+ ['어이없는 논리','Confused Math Lady','Is This a Pigeon?','Blinking White Guy'],
+ ['세대 차이','Buff Doge vs Cheems','Me Explaining to My Mom','Kombucha Girl'],
+ ['말싸움','American Chopper Argument','Woman Yelling at Cat','Batman Slapping Robin'],
+ ['펀치라인 직후','Explosion Reaction','Rimshot (Ba-dum-tss)','Laugh Track'],
+ ['썰렁한 순간','Crickets','Mr. Krabs Blur','Ight Imma Head Out'],
+ ['전후 비교','Expectation vs Reality','How It Started / How It\'s Going','Day 1 vs Day 100'],
+ ['회상 시작','Record Scratch / Freeze Frame','"A Few Moments Later"','Core Memory'],
+ ['의외의 동맹','Epic Handshake','Spider-Man Pointing','Leonardo DiCaprio Cheers']
+];
+const grid=document.getElementById('grid');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+  const q=st.q.trim().toLowerCase();
+  const list=M.filter(x=>(st.type==='all'||x.t===st.type)&&(st.risk==='all'||x.r===st.risk)&&(st.life==='all'||x.life===st.life)&&(st.fav==='all'||FAV[x.n])&&(!q||(x.n+x.m+x.u+x.s).toLowerCase().includes(q)));
+  grid.innerHTML=list.map(x=>{
+    const [rows,cols]=x.g.split('/');
+    return `<article class="card"><div class="top"><div><h3>${esc(x.n)}</h3><div class="origin">📅 처음 등장: ${esc(x.o)} · ${TL[x.t]}</div></div><span class="chip ${RL[x.r][1]}">${RL[x.r][0]}</span></div>
+    ${x.img?`<img src="${x.img}" alt="${esc(x.n)}를 우리 캐릭터로 다시 그린 그림" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--rule);background:#fff">`:`<div class="sk" style="grid-template-rows:${rows};grid-template-columns:${cols}" aria-hidden="true">${x.c.map(c=>`<i>${esc(c)}</i>`).join('')}</div>`}
+    <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="chip ${LIFE[x.life][1]}">${LIFE[x.life][0]}</span><span class="chip ${AD[x.ad][1]}">${AD[x.ad][0]}</span><span class="chip" style="background:var(--panel)">${PLAT[x.plat]}</span></div><dl class="k"><dt>뜻</dt><dd>${esc(x.m)}</dd><dt>언제</dt><dd>${esc(x.u)}</dd><dt>우리 방법</dt><dd>${esc(x.s)}</dd>${x.e?`<dt>영어 예시</dt><dd class="en">${esc(x.e)}</dd>`:''}<dt>인지도</dt><dd style="font-family:var(--mono);font-size:12px">US ${DOT(+x.rc[0])} · UK ${DOT(+x.rc[1])} · IN ${DOT(+x.rc[2])}</dd><dt>타이밍</dt><dd>약 ${x.hold}초 · ${PLACE[x.t]}</dd><dt>과다 주의</dt><dd>${OVER[x.t]}</dd>${(REL[x.n]||[]).length?`<dt>대신</dt><dd>${REL[x.n].map(r=>`<button type="button" class="rel" data-n="${esc(r)}">${esc(r)}</button>`).join(' · ')}</dd>`:''}</dl>${x.img?`<span class="chip ok" style="align-self:flex-start">우리 그림 · 영상에 바로 사용 가능</span>`:''}
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px"><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.n.split(' · ')[0]+' meme')}" target="_blank" rel="noopener">🖼 이미지로 바로 보기 ↗</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.n.split(' · ')[0]+' meme')}" target="_blank" rel="noopener">▶ 영상 예시 ↗</a><a href="${KYM+x.l}" target="_blank" rel="noopener">유래 자세히 ↗</a></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="f fav" data-fav="${esc(x.n)}" aria-pressed="${!!FAV[x.n]}">${FAV[x.n]?'★ 써 봄':'☆ 써 봄 표시'}</button>${SYN[x.n]?`<button type="button" class="f play" data-play="${esc(x.n)}">🔊 소리 미리듣기</button>`:''}</div></article>`}).join('');
+  document.getElementById('count').textContent='지금 '+list.length+'개 보는 중 · 전체 '+M.length+'개';
+  document.querySelectorAll('button.f[data-k="type"]').forEach(b=>{const v=b.dataset.v;b.textContent=(b.dataset.label||(b.dataset.label=b.textContent))+' '+(v==='all'?M.length:(COUNT[v]||0))});
+  document.getElementById('empty').hidden=list.length>0;
+  document.querySelectorAll('button.f[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.k]===b.dataset.v)));
+}
+document.querySelectorAll('button.f[data-k]').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.k]=b.dataset.v;{st.q='';document.getElementById('q').value='';}render();const g=document.getElementById('dex');if(g.getBoundingClientRect().top<0)g.scrollIntoView({block:'start'});}));
+{const R={ok:0,warn:0,no:0};M.forEach(x=>R[x.r]++);document.getElementById('tally').textContent=`전체 ${M.length}개 — 이미지 구도 ${COUNT.image||0} · 텍스트 형식 ${COUNT.text||0} · 리액션 컷 ${COUNT.reaction||0} · 소리 ${COUNT.sound||0}  |  저작권 그대로 OK ${R.ok} · 라이선스 확인 ${R.warn} · 직접 다시 그리기 ${R.no}`;}
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+document.getElementById('sit').innerHTML=SIT.map(([h,...ns])=>`<div><b>${esc(h)}</b>${ns.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`).join('');
+document.getElementById('sit').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;st.type='all';st.risk='all';st.q=b.dataset.n.split(' (')[0].split(' · ')[0];document.getElementById('q').value=st.q;render();document.getElementById('dex').scrollIntoView({behavior:'smooth'})});
+grid.addEventListener('click',e=>{const f=e.target.closest('[data-fav]'),p=e.target.closest('[data-play]'),r=e.target.closest('.rel');
+ if(f){const n=f.dataset.fav;if(FAV[n])delete FAV[n];else FAV[n]=1;saveFav();render();}
+ else if(p){try{const a=ac();if(a.state==='suspended')a.resume();SYN[p.dataset.play](a)}catch(err){}}
+ else if(r){st.type='all';st.risk='all';st.life='all';st.fav='all';st.q=r.dataset.n.split(' (')[0].split(' · ')[0];document.getElementById('q').value=st.q;render();document.getElementById('dex').scrollIntoView({block:'start'});}});
+document.getElementById('rand').addEventListener('click',()=>{const x=M[Math.floor(Math.random()*M.length)];st.type='all';st.risk='all';st.life='all';st.fav='all';st.q=x.n.split(' (')[0].split(' · ')[0];document.getElementById('q').value=st.q;render();document.getElementById('dex').scrollIntoView({block:'start'});});
+document.getElementById('rcp').innerHTML=RECIPES.map(([h,n,d],i)=>`<div><b>${i+1}. ${esc(h)}</b><p style="font-size:14px">${esc(d)}</p><button type="button" class="rel" data-n="${esc(n)}">밈: ${esc(n)} →</button></div>`).join('');
+document.getElementById('rcp').addEventListener('click',e=>{const r=e.target.closest('.rel');if(!r)return;st.type='all';st.risk='all';st.life='all';st.fav='all';st.q=r.dataset.n.split(' (')[0].split(' · ')[0];document.getElementById('q').value=st.q;render();document.getElementById('dex').scrollIntoView({block:'start'});});
+render();
+</script>

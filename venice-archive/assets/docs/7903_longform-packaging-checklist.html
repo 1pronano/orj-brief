@@ -1,0 +1,55 @@
+<!doctype html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>롱폼 포장 체크리스트</title><style>
+body{margin:0;background:#0b1220;color:#e6edf7;font-family:'Pretendard','Malgun Gothic',sans-serif}
+.w{max-width:860px;margin:auto;padding:26px 18px 80px}
+h1{font-size:24px;color:#ff9a3c;margin:0 0 6px}.lead{color:#8ea0bd;font-size:14px;margin:0 0 6px;line-height:1.6}
+h2{font-size:18px;margin:30px 0 8px;padding:10px 14px;background:#16223a;border-left:4px solid #ff9a3c;border-radius:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:5px 0;background:#111a2b;border:1px solid #243049;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.5}
+.ck input{width:18px;height:18px;margin-top:3px;accent-color:#ff9a3c;flex:none}.ck small{display:block;color:#8ea0bd;font-size:12.5px;margin-top:2px}
+.ck:has(input:checked)>span{color:#6b7a93;text-decoration:line-through}
+.bar{position:sticky;top:0;background:#0b1220ee;padding:10px 0;display:flex;gap:10px;align-items:center;z-index:2}
+.bar div{flex:1;height:8px;background:#243049;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#ff9a3c;width:0}
+button{background:#16223a;color:#e6edf7;border:1px solid #243049;border-radius:8px;padding:6px 12px;cursor:pointer}.by{color:#ffc94a;font-size:14px;margin:0 0 8px}.foot{text-align:center;color:#8ea0bd;font-size:13px;margin-top:36px}.how{background:#111a2b;border:1px solid #ff9a3c55;border-radius:10px;padding:10px 16px;margin:10px 0 14px;font-size:14px;line-height:1.7}.how summary{cursor:pointer;font-weight:700;color:#ff9a3c}.how li{margin:6px 0}.tip{color:#ffc94a;margin:6px 0 2px}</style></head><body><div class=w>
+<h1>롱폼 포장 체크리스트 — 모션 · 카메라 · 썸네일</h1>
+<p class=by>만든 사람 · <b>베네치아</b></p><p class=lead>롱폼 한 편을 만들 때 위에서부터 하나씩 체크하세요. 항목마다 «왜?»가 적혀 있어요. 체크한 내용은 이 브라우저에 저장되고, 새 영상을 시작할 땐 «새 편 시작»을 누르세요.</p>
+<details class=how open><summary>📌 사용법 (처음 한 번만 읽어 주세요)</summary><ol>
+<li><b>열기</b> — 이 파일을 PC에 저장하고 더블클릭하세요. 크롬·엣지 같은 브라우저로 열려요. (폰 카톡에서 바로 열면 깨질 수 있어요)</li>
+<li><b>언제 보나</b> — 롱폼 한 편을 만들 때 세 번 봐요.<br>① 대본을 다 쓴 뒤 → <b>1. 모션</b>, <b>2. 카메라</b>로 장면 계획 세우기<br>② 편집이 끝난 뒤 → 영상을 틀어 놓고 위에서부터 하나씩 확인<br>③ 올리기 전 → <b>3. 썸네일</b> 확인</li>
+<li><b>체크하기</b> — 지킨 항목을 누르면 줄이 그어지고, 맨 위 막대가 차올라요. 체크 안 된 항목이 고칠 곳이에요.</li>
+<li><b>«왜?» 읽기</b> — 항목마다 이유가 적혀 있어요. 이유를 알면 상황에 맞게 응용할 수 있어요.</li>
+<li><b>저장</b> — 체크는 자동 저장돼요. 창을 닫았다 열어도 남아 있어요. (같은 PC·같은 브라우저에서만)</li>
+<li><b>새 영상</b> — 다음 편을 시작할 땐 맨 위 <b>«새 편 시작»</b>을 눌러 체크를 비우세요.</li>
+</ol><p class=tip>💡 한 번에 다 지키려고 하지 마세요. 편마다 체크 개수를 조금씩 늘려 가면 돼요.</p></details><div class=bar><span id=cnt>0/0</span><div><i id=pg></i></div><button onclick="B.forEach(c=>{c.checked=false;localStorage.removeItem('lfs_'+c.dataset.k)});up()">새 편 시작</button></div>
+<h2>1. 모션 — 움직이는 그래픽</h2>
+<label class=ck><input type=checkbox data-k="c7"><span>한 화면에 한 가지만: 굵은 키워드 1줄 또는 선 1개 또는 충격 숫자 1개<small>왜? 여러 개를 한꺼번에 보여 주면 아무것도 기억 못 해요</small></span></label>
+<label class=ck><input type=checkbox data-k="c8"><span>카드 하나에 2~4단어 · 화면 여백 55~70%<small>왜? 빽빽한 화면 = PPT 발표 자료처럼 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c9"><span>2.5~3.5초마다 다음 포인트로 넘긴다<small>왜? 같은 화면이 오래 머물면 지루해져요</small></span></label>
+<label class=ck><input type=checkbox data-k="c10"><span>낭독하는 말을 화면에 글자로 전부 옮겨 적지 않는다<small>왜? 귀로 듣는 것과 눈으로 읽는 게 겹치면 피곤해요</small></span></label>
+<label class=ck><input type=checkbox data-k="c11"><span>문장의 뜻 = 화면의 뜻<small>왜? «상승»이라고 말하는데 내려가는 그래프가 나오면 신뢰가 깨져요</small></span></label>
+<label class=ck><input type=checkbox data-k="c12"><span>층을 쌓는다: 뒤 배경 · 흐린 중간 · 주 무대 · 주인공 · 앞쪽 흐린 덩어리<small>왜? 평평한 그래픽은 «학습자료» 같고, 층이 있으면 «영상»처럼 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c13"><span>모든 도형에 빛과 그림자를 준다 (밝은 면 · 어두운 면 · 작은 반짝임)<small>왜? 같은 그림도 빛 하나로 고급스러워져요</small></span></label>
+<label class=ck><input type=checkbox data-k="c14"><span>숫자는 굴러 올라가게, 도장은 쿵, 이름표는 밀려 들어오게<small>왜? 정적인 글자보다 움직이는 글자가 눈에 박혀요</small></span></label>
+<label class=ck><input type=checkbox data-k="c15"><span>멈춰 있는 그림은 전체의 25% 이하, 한 장 5초 이하<small>왜? 정지 화면이 길면 이탈이 생겨요</small></span></label>
+<label class=ck><input type=checkbox data-k="c16"><span>말이 쉬는 틈에도 화면 어딘가는 움직인다<small>왜? «멍한 순간»이 이탈 구간이 돼요</small></span></label>
+<h2>2. 카메라 효과</h2>
+<label class=ck><input type=checkbox data-k="c17"><span>처음부터 세게: 천천히 밀어 들어가기(푸시인) 25~35%<small>왜? 약하게 넣으면 시청자는 «효과가 있었나?» 하고 못 느껴요</small></span></label>
+<label class=ck><input type=checkbox data-k="c18"><span>충격 순간에 1.3배 확 당기기(펀치) + 흰 번쩍임<small>왜? 가장 중요한 말에 몸으로 느끼는 강조가 생겨요</small></span></label>
+<label class=ck><input type=checkbox data-k="c19"><span>장면 전환은 휩 팬(휙 밀기) · 줌 블러 · 확대해서 통과하기<small>왜? 뚝 끊기는 컷보다 흐름이 이어져요</small></span></label>
+<label class=ck><input type=checkbox data-k="c20"><span>효과 종류 수가 아니라 «화면에서 다르게 보이는가»로 센다<small>왜? 미세한 효과 50개보다 눈에 띄는 효과 10개가 나아요</small></span></label>
+<label class=ck><input type=checkbox data-k="c21"><span>평평한 그림에는 회전·비틀기(원근 기울이기) 금지<small>왜? 네모난 그림이 사다리꼴로 찌그러져 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c22"><span>한 그림을 여러 층으로 쪼개 따로 움직이기 금지<small>왜? 그림이 찢어져 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c23"><span>평평한 그림에는 흔들림·손떨림 금지 → 이동과 확대만<small>왜? 흔들림은 실제 촬영 영상이나 3D에서만 자연스러워요</small></span></label>
+<label class=ck><input type=checkbox data-k="c24"><span>화면을 밀거나 줄일 때 가장자리 검은 띠가 안 보이게 미리 확대<small>왜? 검은 틈이 보이면 바로 아마추어처럼 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c25"><span>굽기 전에 «계획한 효과 개수 = 실제 개수» 확인<small>왜? 빠진 게 있으면 굽기 전에 채워요</small></span></label>
+<h2>3. 썸네일</h2>
+<label class=ck><input type=checkbox data-k="c30"><span>올리기 전에 A안·B안 두 개를 만들어 고른다<small>왜? 하나만 만들면 비교할 수 없어요</small></span></label>
+<label class=ck><input type=checkbox data-k="c31"><span>올린 뒤에는 썸네일·제목을 바꾸지 않는다<small>왜? 바꾸면 유튜브가 다시 시험하느라 노출이 끊겨요</small></span></label>
+<label class=ck><input type=checkbox data-k="c32"><span>썸네일 문장을 영상 첫 10초 안에 그대로 말한다<small>왜? 썸네일 보고 들어온 사람이 «맞게 들어왔다»고 느껴요</small></span></label>
+<label class=ck><input type=checkbox data-k="c33"><span>썸네일 글자는 제목을 반복하지 말고 «제목 다음 말»로<small>왜? 제목과 썸네일이 같은 말이면 정보가 반으로 줄어요</small></span></label>
+<label class=ck><input type=checkbox data-k="c34"><span>인물은 두 눈 뜬 정면 클로즈업, 크게, 배경은 어둡고 흐리게<small>왜? 눈에 시선이 0.1초 만에 꽂혀요</small></span></label>
+<label class=ck><input type=checkbox data-k="c35"><span>멀리서 찍은 전신 · 눈 감은 사진 · 여러 명 합성 금지<small>왜? 작은 폰 화면에서는 뭔지 안 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c36"><span>글자는 2줄, 크게, 굵은 검은 테두리 · 강조색은 한 단어만<small>왜? 전부 강조하면 아무것도 강조가 안 돼요</small></span></label>
+<label class=ck><input type=checkbox data-k="c37"><span>320×180 크기로 줄여서 글자가 읽히는지 확인<small>왜? 대부분 폰에서 이 크기로 봐요</small></span></label>
+<label class=ck><input type=checkbox data-k="c38"><span>썸네일 그림을 영상 본편에 넣지 않는다<small>왜? 글자 박힌 썸네일이 본편에 나오면 어색하고 싸 보여요</small></span></label>
+<label class=ck><input type=checkbox data-k="c39"><span>채널마다 정해진 썸네일 틀(글꼴·위치)을 계속 지킨다<small>왜? 썸네일만 보고도 «그 채널이다» 알아보게</small></span></label>
+<p class=foot>© 베네치아 · 무료 배포용 · 출처를 남겨 주세요</p><script>const B=[...document.querySelectorAll('input')];function up(){const d=B.filter(c=>c.checked).length;cnt.textContent=d+'/'+B.length;pg.style.width=(100*d/B.length)+'%'}
+B.forEach(c=>{c.checked=localStorage['lfs_'+c.dataset.k]==='1';c.onchange=()=>{localStorage['lfs_'+c.dataset.k]=c.checked?'1':'0';up()}});up()</script></div></body></html>
