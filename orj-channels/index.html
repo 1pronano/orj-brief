@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오르제이님 운영 채널 리스트 &amp; 바로가기 주소</title>
+<meta name="description" content="오르제이님 운영 채널 9개(100% 확정 4개 · 유력 후보 1개 · 내부 관리명 4개) 유튜브 바로가기 주소, 대표 영상, 구독자·조회수 실측 팩트체크 정리">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오르제이님 운영 채널 리스트 &amp; 바로가기 주소">
+<meta property="og:description" content="확정 채널 4개(@2026JAMMINI · @ArtofNanse · @issuebriefing_kr · @giant_founders_kr) 및 유력 후보 1개(@untold_docu8888) 바로가기 + 대표 영상 총정리">
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #141a24;
+    --surface-2: #1c2433;
+    --surface-3: #0f141e;
+    --border: #273246;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --gold: #facc15;
+    --green: #34d399;
+    --blue: #60a5fa;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.65;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+  header {
+    background: linear-gradient(180deg, #161f30 0%, #0b0f17 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0 24px;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(250, 204, 21, .14);
+    color: var(--gold);
+    border: 1px solid rgba(250, 204, 21, .35);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; color: #fff; }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .sub code {
+    background: rgba(148, 163, 184, .14);
+    color: #e2e8f0;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 13px;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .kpi span { display: block; font-size: 12px; color: var(--muted); }
+  .kpi b { font-size: 22px; color: #fff; }
+  .kpi.ok b { color: var(--green); }
+  .kpi.cand b { color: var(--amber); }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 15, 23, .95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  .toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn.active { background: var(--gold); color: #111827; border-color: var(--gold); font-weight: 800; }
+  .search {
+    flex: 1;
+    min-width: 190px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--gold); }
+
+  main { padding: 24px 0 80px; }
+
+  .sec-title {
+    font-size: 18px;
+    margin: 28px 0 14px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Quick Links Panel */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .quick-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quick-item.ok-border { border-color: rgba(52, 211, 153, .42); }
+  .quick-item.cand-border { border-color: rgba(251, 191, 36, .42); }
+  .quick-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .quick-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-top: 4px;
+  }
+  .quick-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .url-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .url-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.2px;
+  }
+  .url-row-left {
+    min-width: 0;
+    flex: 1;
+  }
+  .url-label {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 5px;
+  }
+  .url-text {
+    color: #93c5fd;
+    text-decoration: none;
+    word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.8px;
+  }
+  .url-text:hover { text-decoration: underline; }
+  .copy-btn {
+    flex-shrink: 0;
+    background: var(--surface-2);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .quick-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .go-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: 1px solid rgba(96, 165, 250, .55);
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+  }
+  .go-btn:hover { filter: brightness(1.1); }
+  .go-btn.cand-go {
+    background: linear-gradient(135deg, #b45309, #92400e);
+    border-color: rgba(251, 191, 36, .55);
+  }
+  .go-btn.sub-go {
+    flex: 0 0 auto;
+    background: var(--surface-2);
+    color: #cbd5e1;
+    border-color: var(--border);
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  .go-btn.sub-go:hover { border-color: var(--blue); color: #fff; }
+
+  .insight-box {
+    background: rgba(250, 204, 21, .08);
+    border: 1px solid rgba(250, 204, 21, .38);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .insight-box h2 { margin: 0 0 8px; font-size: 16px; color: var(--gold); }
+  .insight-box ul { margin: 0; padding-left: 18px; }
+  .insight-box li { margin-bottom: 5px; }
+  .insight-box code {
+    background: rgba(255, 255, 255, .08);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 12.8px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 28px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+  th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--surface-2); color: var(--gold); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .num-cell { white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .ext-link { color: var(--blue); text-decoration: none; font-weight: 700; }
+  .ext-link:hover { text-decoration: underline; }
+  .tbl-url { display: block; font-size: 11.2px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; }
+  .muted { color: var(--muted); }
+
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .st-ok { background: rgba(52, 211, 153, .16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, .4); }
+  .st-cand { background: rgba(251, 191, 36, .16); color: #fde68a; border: 1px solid rgba(251, 191, 36, .4); }
+  .st-int { background: rgba(148, 163, 184, .14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, .3); }
+
+  .ch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .st-ok-card { border-color: rgba(52, 211, 153, .4); }
+  .st-cand-card { border-color: rgba(251, 191, 36, .38); }
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .no-tag {
+    display: inline-block;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+  .ch-card h3 { margin: 6px 0 0; font-size: 18px; color: #fff; line-height: 1.35; }
+  .handle-txt { font-size: 13.5px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: 1px solid rgba(96, 165, 250, .55);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .open-btn:hover { filter: brightness(1.1); }
+  .open-btn.cand-open {
+    background: linear-gradient(135deg, #b45309, #92400e);
+    border-color: rgba(251, 191, 36, .55);
+  }
+  .open-btn.disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+    border-color: var(--border);
+    cursor: default;
+  }
+
+  .card-urls {
+    margin-bottom: 12px;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .meta-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+  }
+  .meta-box span { display: block; font-size: 11px; color: var(--muted); }
+  .meta-box b { font-size: 13.2px; color: #f8fafc; }
+
+  .desc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+  }
+  .sub-head { font-size: 13.2px; font-weight: 700; color: var(--gold); margin: 12px 0 6px; }
+  .feat-list, .vid-list { margin: 0 0 10px; padding-left: 18px; font-size: 13.8px; }
+  .feat-list li, .vid-list li { margin-bottom: 6px; }
+  .vid-link { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .vid-link:hover { text-decoration: underline; }
+  .v-meta { display: inline-block; font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .ev-box {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #10b981;
+    color: #052e16;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 720px) {
+    .container { padding: 0 14px; }
+    h1 { font-size: 21px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quick-grid { grid-template-columns: 1fr; }
+    .ch-card { padding: 15px 14px; }
+    .card-top { flex-direction: column; }
+    .open-btn { width: 100%; justify-content: center; }
+    .url-row { flex-direction: column; align-items: flex-start; }
+    .copy-btn { align-self: flex-end; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="tag">2026-11-23 유튜브 실측 교차 검증 · 공개 공유본</span>
+    <h1>오르제이님 운영 채널 &amp; 채널군 바로가기 리스트</h1>
+    <p class="sub">특강 공개 캡처와 유튜브 실측 데이터(구독자수·대표 영상·공통 비즈니스 메일 <code>contact.volcanomedia@gmail.com</code>)를 교차 검증해 정리했습니다. 로그인 없이 누구나 채널 주소로 바로 이동할 수 있습니다.</p>
+    <div class="kpis">
+      <div class="kpi"><span>확인된 전체 채널군</span><b>9개</b></div>
+      <div class="kpi ok"><span>✅ 100% 본인 확정</span><b>4개</b></div>
+      <div class="kpi cand"><span>🟡 유력 후보</span><b>1개</b></div>
+      <div class="kpi"><span>⚪ 내부 관리명</span><b>4개</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="container toolbar-inner">
+    <button class="btn active" onclick="setFilter('all', this)">전체 (9)</button>
+    <button class="btn" onclick="setFilter('confirmed', this)">✅ 100% 확정 (4)</button>
+    <button class="btn" onclick="setFilter('candidate', this)">🟡 유력 후보 (1)</button>
+    <button class="btn" onclick="setFilter('internal', this)">⚪ 내부 관리명 (4)</button>
+    <input class="search" id="q" type="search" placeholder="채널명 · 핸들 · 카테고리 · 특징 검색..." oninput="applyFilter()">
+  </div>
+</div>
+
+<main class="container">
+
+  <h2 class="sec-title">🚀 채널 바로가기 빠른 링크 (실주소 확인된 5개 채널)</h2>
+  <div class="quick-grid">
+
+    <div class="quick-item ok-border ch-quick" data-status="confirmed" data-search="메인 월드 잼미니픽 @2026jammini ucuwl9wwphduzcfcurq5au0w 시장 자영업 실화 다큐 바디캠">
+      <div class="quick-head">
+        <div>
+          <span class="no-tag">메인</span><span class="badge st-ok">✅ 100% 본인 확정</span>
+          <div class="quick-name">월드 잼미니픽</div>
+          <div class="quick-sub">구독자 12,900명 · 대표 35,500회 (20분 30초)</div>
+        </div>
+      </div>
+      <div class="url-rows">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들</span><a class="url-text" href="https://www.youtube.com/@2026JAMMINI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@2026JAMMINI</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@2026JAMMINI')">복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">ID</span><a class="url-text" href="https://www.youtube.com/channel/UCUWL9WWPHduZCfCUrq5Au0w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCUWL9WWPHduZCfCUrq5Au0w</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCUWL9WWPHduZCfCUrq5Au0w')">복사</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <a class="go-btn" href="https://www.youtube.com/@2026JAMMINI" target="_blank" rel="noopener noreferrer">▶ 채널 바로가기 (@2026JAMMINI) ↗</a>
+        <a class="go-btn sub-go" href="#card-main">상세 보기</a>
+      </div>
+    </div>
+
+    <div class="quick-item ok-border ch-quick" data-status="confirmed" data-search="25번 삼국지몰아보기 처세술 난세의 기술 @artofnanse ucn76c4bnkgoaakea4mlpeva 남대문 시장 골목 장인 다큐">
+      <div class="quick-head">
+        <div>
+          <span class="no-tag">25번</span><span class="badge st-ok">✅ 100% 본인 확정</span>
+          <div class="quick-name">[삼국지몰아보기·처세술] 난세의 기술</div>
+          <div class="quick-sub">구독자 205명 · 대표 62,000회 (8분 26초)</div>
+        </div>
+      </div>
+      <div class="url-rows">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들</span><a class="url-text" href="https://www.youtube.com/@ArtofNanse" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@ArtofNanse</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@ArtofNanse')">복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">ID</span><a class="url-text" href="https://www.youtube.com/channel/UCn76c4BnKgOAAkeA4mLpEvA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCn76c4BnKgOAAkeA4mLpEvA</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCn76c4BnKgOAAkeA4mLpEvA')">복사</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <a class="go-btn" href="https://www.youtube.com/@ArtofNanse" target="_blank" rel="noopener noreferrer">▶ 채널 바로가기 (@ArtofNanse) ↗</a>
+        <a class="go-btn sub-go" href="#card-25">상세 보기</a>
+      </div>
+    </div>
+
+    <div class="quick-item ok-border ch-quick" data-status="confirmed" data-search="실록 골목실록 @issuebriefing_kr ucmcyqr-bsygklafniq7vztw 남대문 시장 골목 실화 다큐 정치 브리핑">
+      <div class="quick-head">
+        <div>
+          <span class="no-tag">실록</span><span class="badge st-ok">✅ 100% 본인 확정</span>
+          <div class="quick-name">골목실록</div>
+          <div class="quick-sub">구독자 660명 · 대표 9,800회 (15분 01초)</div>
+        </div>
+      </div>
+      <div class="url-rows">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들</span><a class="url-text" href="https://www.youtube.com/@issuebriefing_kr" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@issuebriefing_kr</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@issuebriefing_kr')">복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">ID</span><a class="url-text" href="https://www.youtube.com/channel/UCmCyqR-bsYGKlAFNIq7VzTw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCmCyqR-bsYGKlAFNIq7VzTw</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCmCyqR-bsYGKlAFNIq7VzTw')">복사</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <a class="go-btn" href="https://www.youtube.com/@issuebriefing_kr" target="_blank" rel="noopener noreferrer">▶ 채널 바로가기 (@issuebriefing_kr) ↗</a>
+        <a class="go-btn sub-go" href="#card-sillok">상세 보기</a>
+      </div>
+    </div>
+
+    <div class="quick-item ok-border ch-quick" data-status="confirmed" data-search="12번 차트맨 골목시장 대박 자영업 실화 @giant_founders_kr ucn1dwles7dmgaazfh0y8ifw 삼성전자 주식 창업가">
+      <div class="quick-head">
+        <div>
+          <span class="no-tag">12번</span><span class="badge st-ok">✅ 100% 본인 확정</span>
+          <div class="quick-name">차트맨 : 골목시장 대박 &amp; 자영업 실화</div>
+          <div class="quick-sub">구독자 54명 · 대표 8,500회 (7분 33초)</div>
+        </div>
+      </div>
+      <div class="url-rows">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들</span><a class="url-text" href="https://www.youtube.com/@giant_founders_kr" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@giant_founders_kr</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@giant_founders_kr')">복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">ID</span><a class="url-text" href="https://www.youtube.com/channel/UCn1Dwles7dMgaAZfH0Y8iFw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCn1Dwles7dMgaAZfH0Y8iFw</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCn1Dwles7dMgaAZfH0Y8iFw')">복사</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <a class="go-btn" href="https://www.youtube.com/@giant_founders_kr" target="_blank" rel="noopener noreferrer">▶ 채널 바로가기 (@giant_founders_kr) ↗</a>
+        <a class="go-btn sub-go" href="#card-12">상세 보기</a>
+      </div>
+    </div>
+
+    <div class="quick-item cand-border ch-quick" data-status="candidate" data-search="23번 트루 파일 글로벌 미제사건 추적 다큐 @untold_docu8888 uc7sxuszvxabpcqlxb9sfzmw 미국 취조실 경찰 심문 바디캠">
+      <div class="quick-head">
+        <div>
+          <span class="no-tag">23번</span><span class="badge st-cand">🟡 유력 후보 (메일 미기재)</span>
+          <div class="quick-name">트루 파일 - 글로벌 미제사건 추적 다큐</div>
+          <div class="quick-sub">구독자 4명 · 대표 3회 (24분 21초)</div>
+        </div>
+      </div>
+      <div class="url-rows">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들</span><a class="url-text" href="https://www.youtube.com/@untold_docu8888" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@untold_docu8888</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@untold_docu8888')">복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">ID</span><a class="url-text" href="https://www.youtube.com/channel/UC7SxUsZVxaBPcQLXB9sFZMw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UC7SxUsZVxaBPcQLXB9sFZMw</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UC7SxUsZVxaBPcQLXB9sFZMw')">복사</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <a class="go-btn cand-go" href="https://www.youtube.com/@untold_docu8888" target="_blank" rel="noopener noreferrer">▶ 채널 바로가기 (@untold_docu8888) ↗</a>
+        <a class="go-btn sub-go" href="#card-23">상세 보기</a>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="insight-box">
+    <h2>💡 4개 확정 채널 실측으로 드러난 오르제이님 다채널 운영 패턴</h2>
+    <ul>
+      <li><b>공통 시그니처 메일:</b> 4개 확정 채널 모두 설명란에 <code>contact.volcanomedia@gmail.com</code> 사용.</li>
+      <li><b>'묵힌 채널 갈아태우기' 실증:</b> 기존 쇼츠 채널(<code>@2026JAMMINI</code>), 정치 브리핑 채널(<code>@issuebriefing_kr</code>), 삼국지 처세술 채널(<code>@ArtofNanse</code>), 주식·창업가 채널(<code>@giant_founders_kr</code>)의 <b>설명·태그를 다큐로 수정</b>한 뒤 동일 핵심 소재(남대문 스카프 실화 롱폼)를 동시 투하!</li>
+      <li><b>'구독자 수는 의미 없다' 실증:</b> 구독자 <b>205명</b>(난세의 기술)에서 <b>6.2만 뷰</b>, 구독자 <b>54명</b>(차트맨)에서 <b>8,500 뷰</b>, 구독자 <b>660명</b>(골목실록)에서 <b>9,800 뷰</b>가 실제로 터짐.</li>
+    </ul>
+  </section>
+
+  <h2 class="sec-title">📋 한눈에 보는 전체 채널 요약표 (9개)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>관리번호</th>
+          <th>채널명</th>
+          <th>채널 바로가기 주소</th>
+          <th>카테고리</th>
+          <th>구독자 수</th>
+          <th>대표 영상 (실측)</th>
+          <th>검증 상태</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="ch-row" data-status="confirmed" data-search="메인 월드 잼미니픽 @2026jammini ucuwl9wwphduzcfcurq5au0w 시장·자영업 실화 다큐 / 해외 바디캠·블랙박스·이슈 (쇼츠→롱폼 확장)">
+          <td><b>메인</b></td>
+          <td><b>월드 잼미니픽</b></td>
+          <td>
+            <a class="ext-link" href="https://www.youtube.com/@2026JAMMINI" target="_blank" rel="noopener noreferrer">@2026JAMMINI ↗</a>
+            <span class="tbl-url">youtube.com/@2026JAMMINI</span>
+          </td>
+          <td>시장·자영업 실화 다큐 / 해외 바디캠·블랙박스·이슈 (쇼츠→롱폼 확장)</td>
+          <td class="num-cell">12,900명 (1.29만)</td>
+          <td class="num-cell"><a class="ext-link" href="https://www.youtube.com/watch?v=FvRrbepLca4" target="_blank" rel="noopener noreferrer">35,500회 (20분 30초) ↗</a></td>
+          <td><span class="badge st-ok">✅ 100% 본인 확정</span></td>
+        </tr>
+        <tr class="ch-row" data-status="confirmed" data-search="25번 [삼국지몰아보기·처세술] 난세의 기술 @artofnanse ucn76c4bnkgoaakea4mlpeva 시장·골목 장인 감동 실화 다큐 (기존: 삼국지·처세술 → 전환)">
+          <td><b>25번</b></td>
+          <td><b>[삼국지몰아보기·처세술] 난세의 기술</b></td>
+          <td>
+            <a class="ext-link" href="https://www.youtube.com/@ArtofNanse" target="_blank" rel="noopener noreferrer">@ArtofNanse ↗</a>
+            <span class="tbl-url">youtube.com/@ArtofNanse</span>
+          </td>
+          <td>시장·골목 장인 감동 실화 다큐 (기존: 삼국지·처세술 → 전환)</td>
+          <td class="num-cell">205명</td>
+          <td class="num-cell"><a class="ext-link" href="https://www.youtube.com/watch?v=ayihIjwkLfo" target="_blank" rel="noopener noreferrer">62,000회 (8분 26초) ↗</a></td>
+          <td><span class="badge st-ok">✅ 100% 본인 확정</span></td>
+        </tr>
+        <tr class="ch-row" data-status="confirmed" data-search="실록 골목실록 @issuebriefing_kr ucmcyqr-bsygklafniq7vztw 시장 골목·남대문 실화 다큐 (기존: 정치·국회 이슈브리핑 → 전환)">
+          <td><b>실록</b></td>
+          <td><b>골목실록</b></td>
+          <td>
+            <a class="ext-link" href="https://www.youtube.com/@issuebriefing_kr" target="_blank" rel="noopener noreferrer">@issuebriefing_kr ↗</a>
+            <span class="tbl-url">youtube.com/@issuebriefing_kr</span>
+          </td>
+          <td>시장 골목·남대문 실화 다큐 (기존: 정치·국회 이슈브리핑 → 전환)</td>
+          <td class="num-cell">660명</td>
+          <td class="num-cell"><a class="ext-link" href="https://www.youtube.com/watch?v=tbSBl5dFQgU" target="_blank" rel="noopener noreferrer">9,800회 (15분 01초) ↗</a></td>
+          <td><span class="badge st-ok">✅ 100% 본인 확정</span></td>
+        </tr>
+        <tr class="ch-row" data-status="confirmed" data-search="12번 차트맨 : 골목시장 대박 &amp; 자영업 실화 @giant_founders_kr ucn1dwles7dmgaazfh0y8ifw 골목시장·자영업·기업가 실화 다큐 (기존: 삼성전자·주식/창업가 → 전환)">
+          <td><b>12번</b></td>
+          <td><b>차트맨 : 골목시장 대박 &amp; 자영업 실화</b></td>
+          <td>
+            <a class="ext-link" href="https://www.youtube.com/@giant_founders_kr" target="_blank" rel="noopener noreferrer">@giant_founders_kr ↗</a>
+            <span class="tbl-url">youtube.com/@giant_founders_kr</span>
+          </td>
+          <td>골목시장·자영업·기업가 실화 다큐 (기존: 삼성전자·주식/창업가 → 전환)</td>
+          <td class="num-cell">54명</td>
+          <td class="num-cell"><a class="ext-link" href="https://www.youtube.com/watch?v=e1yDVXWpWSY" target="_blank" rel="noopener noreferrer">8,500회 (7분 33초) ↗</a></td>
+          <td><span class="badge st-ok">✅ 100% 본인 확정</span></td>
+        </tr>
+        <tr class="ch-row" data-status="candidate" data-search="23번 트루 파일 - 글로벌 미제사건 추적 다큐 @untold_docu8888 uc7sxuszvxabpcqlxb9sfzmw 미국 취조실·경찰 심문·바디캠·미제사건 추적 다큐">
+          <td><b>23번</b></td>
+          <td><b>트루 파일 - 글로벌 미제사건 추적 다큐</b></td>
+          <td>
+            <a class="ext-link" href="https://www.youtube.com/@untold_docu8888" target="_blank" rel="noopener noreferrer">@untold_docu8888 ↗</a>
+            <span class="tbl-url">youtube.com/@untold_docu8888</span>
+          </td>
+          <td>미국 취조실·경찰 심문·바디캠·미제사건 추적 다큐</td>
+          <td class="num-cell">4명</td>
+          <td class="num-cell"><a class="ext-link" href="https://www.youtube.com/watch?v=VXqvZk0jG7Q" target="_blank" rel="noopener noreferrer">3회 (24분 21초) ↗</a></td>
+          <td><span class="badge st-cand">🟡 유력 후보 (메일 미기재)</span></td>
+        </tr>
+        <tr class="ch-row" data-status="internal" data-search="21번 21. 사건파일 (내부 관리명) 미확인 미국 법정 선고 / 고속도로 추격전 / 제주 오픈카 등 사건·바디캠 실록 다큐">
+          <td><b>21번</b></td>
+          <td><b>21. 사건파일 (내부 관리명)</b></td>
+          <td><span class="muted">미확인 (내부 코드명)</span></td>
+          <td>미국 법정 선고 / 고속도로 추격전 / 제주 오픈카 등 사건·바디캠 실록 다큐</td>
+          <td class="num-cell">미확인</td>
+          <td class="num-cell">-</td>
+          <td><span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span></td>
+        </tr>
+        <tr class="ch-row" data-status="internal" data-search="22번 22. 현장검거 (내부 관리명) 미확인 미국 경찰 바디캠 · 고속도로 pit 추격전 · 블랙박스 사건 다큐">
+          <td><b>22번</b></td>
+          <td><b>22. 현장검거 (내부 관리명)</b></td>
+          <td><span class="muted">미확인 (내부 코드명)</span></td>
+          <td>미국 경찰 바디캠 · 고속도로 PIT 추격전 · 블랙박스 사건 다큐</td>
+          <td class="num-cell">미확인</td>
+          <td class="num-cell">-</td>
+          <td><span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span></td>
+        </tr>
+        <tr class="ch-row" data-status="internal" data-search="24번 24. 언더커버 (내부 관리명) 미확인 미국 법정 선고 · fbi 기밀 해제 지명수배자 잠입/체포 실화 다큐">
+          <td><b>24번</b></td>
+          <td><b>24. 언더커버 (내부 관리명)</b></td>
+          <td><span class="muted">미확인 (내부 코드명)</span></td>
+          <td>미국 법정 선고 · FBI 기밀 해제 지명수배자 잠입/체포 실화 다큐</td>
+          <td class="num-cell">미확인</td>
+          <td class="num-cell">-</td>
+          <td><span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span></td>
+        </tr>
+        <tr class="ch-row" data-status="internal" data-search="26번 26. 세계사 (내부 관리명) 미확인 글로벌 실록 · 해외 미제/fbi 기밀 사건 · 세계사 다큐">
+          <td><b>26번</b></td>
+          <td><b>26. 세계사 (내부 관리명)</b></td>
+          <td><span class="muted">미확인 (내부 코드명)</span></td>
+          <td>글로벌 실록 · 해외 미제/FBI 기밀 사건 · 세계사 다큐</td>
+          <td class="num-cell">미확인</td>
+          <td class="num-cell">-</td>
+          <td><span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">🔎 채널별 상세 정보 · 바로가기 주소 · 특징 · 대표 영상</h2>
+  <div id="cards">
+
+    <article id="card-main" class="ch-card st-ok-card" data-status="confirmed" data-search="메인 월드 잼미니픽 @2026jammini ucuwl9wwphduzcfcurq5au0w 시장·자영업 실화 다큐 / 해외 바디캠·블랙박스·이슈 (쇼츠→롱폼 확장) contact.volcanomedia@gmail.com">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">메인</span>
+          <span class="badge st-ok">✅ 100% 본인 확정</span>
+          <h3>월드 잼미니픽 <span class="handle-txt">@2026JAMMINI</span></h3>
+        </div>
+        <a class="open-btn" href="https://www.youtube.com/@2026JAMMINI" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널 바로가기 (@2026JAMMINI) ↗</a>
+      </div>
+      <div class="url-rows card-urls">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들 주소</span><a class="url-text" href="https://www.youtube.com/@2026JAMMINI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@2026JAMMINI</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@2026JAMMINI')">주소 복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">채널 ID 주소</span><a class="url-text" href="https://www.youtube.com/channel/UCUWL9WWPHduZCfCUrq5Au0w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCUWL9WWPHduZCfCUrq5Au0w</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCUWL9WWPHduZCfCUrq5Au0w')">주소 복사</button>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>시장·자영업 실화 다큐 / 해외 바디캠·블랙박스·이슈 (쇼츠→롱폼 확장)</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼(8~20분) + 기존 쇼츠</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>12,900명 (1.29만)</b></div>
+        <div class="meta-box"><span>영상 수</span><b>롱폼 18개+</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(실측/근거):</b> 전 세계 웃기고 신기하고 감동적인 순간만 골라 담는 쇼츠 채널, 월드 잼미니픽입니다 ... 📩 비즈니스 및 제보 문의: contact.volcanomedia@gmail.com</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>특강 실측 증거 1로 직접 노출된 핵심 채널 (캡처 당시 33,043회 → 시청시간 5,644.8시간, 평균 시청시간 10분 15초, CTV 시청 폭발 입증).</li>
+        <li>원래 해외 웃긴·감동 쇼츠로 1.29만 구독자를 키운 뒤, 10~20분 롱폼(남대문 스카프 실화 · 미국 경찰 바디캠 · 고속도로 추격전)을 투입해 수창·조회수 동시 폭발.</li>
+        <li>비즈니스 메일 <code>contact.volcanomedia@gmail.com</code> 기재.</li>
+      </ul>
+      <div class="sub-head">🎬 실측 주요 영상 (바로가기)</div>
+      <ul class="vid-list">
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=FvRrbepLca4" target="_blank" rel="noopener noreferrer">"그걸 왜 사" 호통치던 남대문 스카프 아저씨가 대전 손님의 성심당 빵 한 상자에 웃음 지은 진짜 이유 ↗</a> <span class="v-meta">조회수 <b>35,500회</b> · 20분 30초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=BmndmAjST-A" target="_blank" rel="noopener noreferrer">풀버전 | 남대문 스카프 사장님 실화 ↗</a> <span class="v-meta">조회수 <b>20,000회</b> · 8분 29초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=jGnaUuzZ8Qo" target="_blank" rel="noopener noreferrer">[풀버전] 오픈 첫날 3,515명이 구매한 남대문 스카프… 방문자 18만명 ↗</a> <span class="v-meta">조회수 <b>3,100회</b> · 11분 13초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=bJI46enAYVM" target="_blank" rel="noopener noreferrer">200km/h on metal rims... Real police footage (고속도로 휠 추격전) ↗</a> <span class="v-meta">조회수 <b>19회</b> · 8분 48초</span></li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 특강 실측 영상 ID(FvRrbepLca4) 직접 일치 + 오르제이님 발언('채널명 나와서 삭제') + 공통 메일 contact.volcanomedia@gmail.com</div>
+    </article>
+
+    <article id="card-25" class="ch-card st-ok-card" data-status="confirmed" data-search="25번 [삼국지몰아보기·처세술] 난세의 기술 @artofnanse ucn76c4bnkgoaakea4mlpeva 시장·골목 장인 감동 실화 다큐 contact.volcanomedia@gmail.com">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">25번</span>
+          <span class="badge st-ok">✅ 100% 본인 확정</span>
+          <h3>[삼국지몰아보기·처세술] 난세의 기술 <span class="handle-txt">@ArtofNanse</span></h3>
+        </div>
+        <a class="open-btn" href="https://www.youtube.com/@ArtofNanse" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널 바로가기 (@ArtofNanse) ↗</a>
+      </div>
+      <div class="url-rows card-urls">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들 주소</span><a class="url-text" href="https://www.youtube.com/@ArtofNanse" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@ArtofNanse</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@ArtofNanse')">주소 복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">채널 ID 주소</span><a class="url-text" href="https://www.youtube.com/channel/UCn76c4BnKgOAAkeA4mLpEvA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCn76c4BnKgOAAkeA4mLpEvA</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCn76c4BnKgOAAkeA4mLpEvA')">주소 복사</button>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>시장·골목 장인 감동 실화 다큐 (기존: 삼국지·처세술 → 전환)</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (8~15분)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>205명</b></div>
+        <div class="meta-box"><span>영상 수</span><b>롱폼 10개+</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(실측/근거):</b> 3050을 울린 대한민국 시장 골목 장인들과 남대문 상인들의 치열하고 따뜻한 인생 감동 실화 다큐멘터리 공식 채널입니다. 📩 비즈니스 및 제보 문의: contact.volcanomedia@gmail.com</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>구독자 단 205명 채널에서 6.2만 뷰 · 1.7만 뷰 폭발! 오르제이님 성적표(6.1만 · 11/21, 1.6만 · 11/20)의 실제 주인공 채널.</li>
+        <li>기존 '삼국지몰아보기·처세술' 묵힌 채널의 채널 설명·태그를 시장 골목 실화 다큐로 교체한 뒤 8분대 롱폼을 집중 투하해 대박.</li>
+        <li>내부 배정표에 '25. 난세의기술'로 표기(장보고함 3D 시뮬 등 12. 차트맨과 함께 배정).</li>
+      </ul>
+      <div class="sub-head">🎬 실측 주요 영상 (바로가기)</div>
+      <ul class="vid-list">
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=ayihIjwkLfo" target="_blank" rel="noopener noreferrer">첫 영하 한파 속 남대문 1평 노점의 기적 (남대문 사장님 실화) ↗</a> <span class="v-meta">조회수 <b>62,000회</b> · 8분 26초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=ukqP0hCoBxs" target="_blank" rel="noopener noreferrer">남대문 도매상들을 충격에 빠뜨린 사장님의 결단: '스카프 팔지 마' ↗</a> <span class="v-meta">조회수 <b>17,000회</b> · 8분 18초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=zQobP--QshI" target="_blank" rel="noopener noreferrer">새벽 5시 첫차 타고 왜 여기 오냐고 호통친 남대문 노점 단골 실화 ↗</a> <span class="v-meta">조회수 <b>4,000회</b> · 8분 45초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=eVYpANUAEVw" target="_blank" rel="noopener noreferrer">"사지 마! 집에 가면 안 써!" 0.00초 호통치던 남대문 사장님 [1부 풀버전] ↗</a> <span class="v-meta">조회수 <b>125회</b> · 15분 01초</span></li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 배정표 '25. 난세의기술' 일치 + 공통 메일 contact.volcanomedia@gmail.com + 동일 0.00초 남대문 1부 풀버전(901초) 업로드 + 성적표 6.1만/1.6만 수치 일치</div>
+    </article>
+
+    <article id="card-sillok" class="ch-card st-ok-card" data-status="confirmed" data-search="실록 골목실록 @issuebriefing_kr ucmcyqr-bsygklafniq7vztw 시장 골목·남대문 실화 다큐 정치 국회 이슈브리핑 contact.volcanomedia@gmail.com">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">실록</span>
+          <span class="badge st-ok">✅ 100% 본인 확정</span>
+          <h3>골목실록 <span class="handle-txt">@issuebriefing_kr</span></h3>
+        </div>
+        <a class="open-btn" href="https://www.youtube.com/@issuebriefing_kr" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널 바로가기 (@issuebriefing_kr) ↗</a>
+      </div>
+      <div class="url-rows card-urls">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들 주소</span><a class="url-text" href="https://www.youtube.com/@issuebriefing_kr" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@issuebriefing_kr</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@issuebriefing_kr')">주소 복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">채널 ID 주소</span><a class="url-text" href="https://www.youtube.com/channel/UCmCyqR-bsYGKlAFNIq7VzTw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCmCyqR-bsYGKlAFNIq7VzTw</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCmCyqR-bsYGKlAFNIq7VzTw')">주소 복사</button>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>시장 골목·남대문 실화 다큐 (기존: 정치·국회 이슈브리핑 → 전환)</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (8~16분)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>660명</b></div>
+        <div class="meta-box"><span>영상 수</span><b>롱폼 12개+</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(실측/근거):</b> 3050을 울린 대한민국 시장 골목 장인들과 남대문 상인들의 치열하고 따뜻한 인생 감동 실화 다큐멘터리 공식 채널입니다. 📩 비즈니스 및 제보 문의: contact.volcanomedia@gmail.com</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>특강 실측 증거 2 골목실록 1부 풀버전(tbSBl5dFQgU)으로 직접 노출된 본인 채널.</li>
+        <li>핸들(@issuebriefing_kr)에서 보듯 원래 정치·국회 청문회 브리핑으로 묵혀두었던 채널(구독자 660명)에 남대문 실화 다큐를 올려 9,800회·7,100회로 즉시 가열 성공.</li>
+        <li>⚠️ 동명 주의: 조선왕조실록 역사 채널 '@골목실록(UCZT6CcYDLAF6fQZvVBFJhHQ)'은 완전히 다른 제3자 채널입니다.</li>
+      </ul>
+      <div class="sub-head">🎬 실측 주요 영상 (바로가기)</div>
+      <ul class="vid-list">
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=tbSBl5dFQgU" target="_blank" rel="noopener noreferrer">"사지 마! 집에 가면 안 써!" 0.00초 호통치던 남대문 사장님이 대전 손님 빵 한 상자에 눈물 쏟은 이유 [1부 풀버전] ↗</a> <span class="v-meta">조회수 <b>9,800회</b> · 15분 01초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=yNFtPr9omYg" target="_blank" rel="noopener noreferrer">남대문 스카프 사장님이 이틀간 잠적한 이유 (도매상 비하인드) ↗</a> <span class="v-meta">조회수 <b>7,100회</b> · 8분 26초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=HGZ-7mWlNq4" target="_blank" rel="noopener noreferrer">국회 법사위 청문회 이슈 (기존 정치 브리핑 롱폼) ↗</a> <span class="v-meta">조회수 <b>553회</b> · 15분 54초</span></li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 특강 실측 영상 ID(tbSBl5dFQgU) 직접 일치 + 공통 메일 contact.volcanomedia@gmail.com + 난세의 기술·차트맨과 동일 0.00초 남대문 풀버전 업로드</div>
+    </article>
+
+    <article id="card-12" class="ch-card st-ok-card" data-status="confirmed" data-search="12번 차트맨 : 골목시장 대박 &amp; 자영업 실화 @giant_founders_kr ucn1dwles7dmgaazfh0y8ifw 골목시장·자영업·기업가 실화 다큐 삼성전자 주식 창업가 contact.volcanomedia@gmail.com">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">12번</span>
+          <span class="badge st-ok">✅ 100% 본인 확정</span>
+          <h3>차트맨 : 골목시장 대박 &amp; 자영업 실화 <span class="handle-txt">@giant_founders_kr</span></h3>
+        </div>
+        <a class="open-btn" href="https://www.youtube.com/@giant_founders_kr" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널 바로가기 (@giant_founders_kr) ↗</a>
+      </div>
+      <div class="url-rows card-urls">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들 주소</span><a class="url-text" href="https://www.youtube.com/@giant_founders_kr" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@giant_founders_kr</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@giant_founders_kr')">주소 복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">채널 ID 주소</span><a class="url-text" href="https://www.youtube.com/channel/UCn1Dwles7dMgaAZfH0Y8iFw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCn1Dwles7dMgaAZfH0Y8iFw</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UCn1Dwles7dMgaAZfH0Y8iFw')">주소 복사</button>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>골목시장·자영업·기업가 실화 다큐 (기존: 삼성전자·주식/창업가 → 전환)</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (7~23분)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>54명</b></div>
+        <div class="meta-box"><span>영상 수</span><b>롱폼 12개+</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(실측/근거):</b> 3050을 울린 대한민국 시장 골목 장인들과 남대문 상인들의 치열하고 따뜻한 인생 감동 실화 다큐멘터리 공식 채널입니다. 📩 비즈니스 및 제보 문의: contact.volcanomedia@gmail.com</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>구독자 단 54명 채널에서 8,500회 · 5,500회 · 4,600회 달성! ('구독자 수 상관없다, 100~1000회 묵힌 채널에 다큐 설명·태그 세팅 후 투하' 전략의 완벽한 실증).</li>
+        <li>기존 '차트맨 : 삼성전자·하이닉스 주식'(@giant_founders_kr)에서 '차트맨 : 골목시장 대박 &amp; 자영업 실화'로 채널명·설명을 리브랜딩.</li>
+        <li>난세의 기술·골목실록과 동일한 0.00초 남대문 1부 풀버전(902초)을 3채널 동시 테스트 업로드.</li>
+      </ul>
+      <div class="sub-head">🎬 실측 주요 영상 (바로가기)</div>
+      <ul class="vid-list">
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=e1yDVXWpWSY" target="_blank" rel="noopener noreferrer">남대문 스카프 아저씨 파코 | 사지 말고 집에 가라는 사장님 실화 ↗</a> <span class="v-meta">조회수 <b>8,500회</b> · 7분 33초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=NyylPtdMjTY" target="_blank" rel="noopener noreferrer">"새치기하면 안 팔아!" 새벽 남대문 골목에 500명이 몰린 이유 ↗</a> <span class="v-meta">조회수 <b>5,500회</b> · 9분 07초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=Se4n6eYo800" target="_blank" rel="noopener noreferrer">"이걸 왜 사?" 1평 가게에서 벌어진 일 ↗</a> <span class="v-meta">조회수 <b>4,600회</b> · 11분 31초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=aprLqvA_B2Y" target="_blank" rel="noopener noreferrer">미국이 반도체를 막는데, 왜 중국 수입 1위는 6개월째 한국일까? (기존 경제/주식) ↗</a> <span class="v-meta">조회수 <b>1,600회</b> · 17분 26초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=ShLB61SLgL8" target="_blank" rel="noopener noreferrer">"사지 마! 집에 가면 안 써!" 0.00초 호통 남대문 사장님 [1부 풀버전] ↗</a> <span class="v-meta">조회수 <b>63회</b> · 15분 02초</span></li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 배정표 '12. 차트맨' 일치 + 공통 메일 contact.volcanomedia@gmail.com + 동일 0.00초 남대문 풀버전(ShLB61SLgL8) 업로드</div>
+    </article>
+
+    <article id="card-23" class="ch-card st-cand-card" data-status="candidate" data-search="23번 트루 파일 - 글로벌 미제사건 추적 다큐 @untold_docu8888 uc7sxuszvxabpcqlxb9sfzmw 미국 취조실·경찰 심문·바디캠·미제사건 추적 다큐">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">23번</span>
+          <span class="badge st-cand">🟡 유력 후보 (메일 미기재)</span>
+          <h3>트루 파일 - 글로벌 미제사건 추적 다큐 <span class="handle-txt">@untold_docu8888</span></h3>
+        </div>
+        <a class="open-btn cand-open" href="https://www.youtube.com/@untold_docu8888" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널 바로가기 (@untold_docu8888) ↗</a>
+      </div>
+      <div class="url-rows card-urls">
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">핸들 주소</span><a class="url-text" href="https://www.youtube.com/@untold_docu8888" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@untold_docu8888</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/@untold_docu8888')">주소 복사</button>
+        </div>
+        <div class="url-row">
+          <div class="url-row-left"><span class="url-label">채널 ID 주소</span><a class="url-text" href="https://www.youtube.com/channel/UC7SxUsZVxaBPcQLXB9sFZMw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UC7SxUsZVxaBPcQLXB9sFZMw</a></div>
+          <button class="copy-btn" onclick="copyUrl('https://www.youtube.com/channel/UC7SxUsZVxaBPcQLXB9sFZMw')">주소 복사</button>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>미국 취조실·경찰 심문·바디캠·미제사건 추적 다큐</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (15~24분)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>4명</b></div>
+        <div class="meta-box"><span>영상 수</span><b>롱폼 2개</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(실측/근거):</b> 미국 취조실 자백 실화와 경찰 심문 영상을 한국어로 해설하는 범죄 실화 채널, 트루 파일입니다. ... ※ 본 채널은 미국 경찰·법원이 공개한 공공 기록(바디캠·대시캠·911 녹음·심문 영상·재판 기록)을 바탕으로 한 2차 해설·분석</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>내부 배정표('23. 트루파일') 및 바디캠/실록 채널군('사건파일, 현장검거, 트루파일')과 채널명·장르·15~24분 롱폼 포맷·'미국 경찰·법원 공공 기록' 문구까지 완벽히 일치.</li>
+        <li>단, 설명란에 <code>contact.volcanomedia@gmail.com</code>이 기재되어 있지 않아 100% 확정 대신 '유력 후보'로 분류.</li>
+      </ul>
+      <div class="sub-head">🎬 실측 주요 영상 (바로가기)</div>
+      <ul class="vid-list">
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=VXqvZk0jG7Q" target="_blank" rel="noopener noreferrer">철저한 몸수색과 도청 감시망을 뚫고 적진의 핵심 증거를 수집한 암호명 흑금성의 숨 막히는 심리전 실화 ↗</a> <span class="v-meta">조회수 <b>3회</b> · 24분 21초</span></li>
+        <li><a class="vid-link" href="https://www.youtube.com/watch?v=sIVjKX1QQkk" target="_blank" rel="noopener noreferrer">편의점 밖에서 행인 전화기를 빌려 "사람을 죽였다"고 신고한 남자… 5번가 주택 마룻바닥 ↗</a> <span class="v-meta">조회수 <b>1회</b> · 15분 32초</span></li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 배정표 '23. 트루파일' · 바디캠/공공기록 다큐 포맷 일치 (단, 공통 메일 미기재로 100% 단정 보류)</div>
+    </article>
+
+    <article class="ch-card st-int-card" data-status="internal" data-search="21번 21. 사건파일 (내부 관리명) 미확인 미국 법정 선고 / 고속도로 추격전 / 제주 오픈카 등 사건·바디캠 실록 다큐">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">21번</span>
+          <span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span>
+          <h3>21. 사건파일 (내부 관리명) <span class="handle-txt">URL 미확정</span></h3>
+        </div>
+        <span class="open-btn disabled">공개 채널 주소 미확정</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>미국 법정 선고 / 고속도로 추격전 / 제주 오픈카 등 사건·바디캠 실록 다큐</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (예정/운영)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>미확인</b></div>
+        <div class="meta-box"><span>영상 수</span><b>미확인</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(근거):</b> '우리 바디캠/실록 채널군(21. 사건파일)'으로 지정된 핵심 사건 다큐 타겟 채널.</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>1위 소재([실제 법정 선고] 850만 뷰) 및 3위 소재([고속도로 230km 휠 불꽃 추격전] 630만 뷰) 투입 타겟 채널로 지정.</li>
+        <li>유튜브에 TV조선 '사건파일24' 등 동명·유사 방송 채널이 다수 존재하고, 오르제이님 채널군 특성상 묵힌 채널(다른 핸들)에 얹혀 있을 가능성이 높아 실채널 URL 미확정.</li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 내부 배정표('21. 사건파일') 표기 확인 / 공개 URL 미노출</div>
+    </article>
+
+    <article class="ch-card st-int-card" data-status="internal" data-search="22번 22. 현장검거 (내부 관리명) 미확인 미국 경찰 바디캠 · 고속도로 pit 추격전 · 블랙박스 사건 다큐">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">22번</span>
+          <span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span>
+          <h3>22. 현장검거 (내부 관리명) <span class="handle-txt">URL 미확정</span></h3>
+        </div>
+        <span class="open-btn disabled">공개 채널 주소 미확정</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>미국 경찰 바디캠 · 고속도로 PIT 추격전 · 블랙박스 사건 다큐</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (예정/운영)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>미확인</b></div>
+        <div class="meta-box"><span>영상 수</span><b>미확인</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(근거):</b> '우리 바디캠/실록 채널군(22. 현장검거)'으로 지정된 경찰 바디캠·추격전 타겟 채널.</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>3위 소재([고속도로 230km 휠 불꽃 추격전] 630만 뷰) 및 제주 오픈카 블랙박스 실록 투입 채널군으로 지정.</li>
+        <li>⚠️ 동명 주의: 유튜브 검색에 나오는 '현장검거(@moonly__, 구독자 4,570명)'는 테크노/슈게이징 음악 채널로 완전히 무관한 제3자 채널입니다.</li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 내부 배정표('22. 현장검거') 표기 확인 / 공개 URL 미노출</div>
+    </article>
+
+    <article class="ch-card st-int-card" data-status="internal" data-search="24번 24. 언더커버 (내부 관리명) 미확인 미국 법정 선고 · fbi 기밀 해제 지명수배자 잠입/체포 실화 다큐">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">24번</span>
+          <span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span>
+          <h3>24. 언더커버 (내부 관리명) <span class="handle-txt">URL 미확정</span></h3>
+        </div>
+        <span class="open-btn disabled">공개 채널 주소 미확정</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>미국 법정 선고 · FBI 기밀 해제 지명수배자 잠입/체포 실화 다큐</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (예정/운영)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>미확인</b></div>
+        <div class="meta-box"><span>영상 수</span><b>미확인</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(근거):</b> '24. 언더커버'로 지정된 법정·FBI 기밀 수사 다큐 타겟 채널.</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>1위 소재([실제 법정 선고] 850만 뷰) 및 5위 소재([30년 잠적 FBI 지명수배자] 480만 뷰) 투입 타겟 채널로 지정.</li>
+        <li>공개 캡처에 핸들/영상 ID 미노출로 실채널 URL 미확정.</li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 내부 배정표('24. 언더커버') 표기 확인 / 공개 URL 미노출</div>
+    </article>
+
+    <article class="ch-card st-int-card" data-status="internal" data-search="26번 26. 세계사 (내부 관리명) 미확인 글로벌 실록 · 해외 미제/fbi 기밀 사건 · 세계사 다큐">
+      <div class="card-top">
+        <div>
+          <span class="no-tag">26번</span>
+          <span class="badge st-int">⚪ 내부 관리명 · 실URL 미확인</span>
+          <h3>26. 세계사 (내부 관리명) <span class="handle-txt">URL 미확정</span></h3>
+        </div>
+        <span class="open-btn disabled">공개 채널 주소 미확정</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box"><span>카테고리</span><b>글로벌 실록 · 해외 미제/FBI 기밀 사건 · 세계사 다큐</b></div>
+        <div class="meta-box"><span>주력 포맷</span><b>롱폼 (예정/운영)</b></div>
+        <div class="meta-box"><span>구독자 수</span><b>미확인</b></div>
+        <div class="meta-box"><span>영상 수</span><b>미확인</b></div>
+      </div>
+      <div class="desc-box"><b>채널 설명(근거):</b> '26. 세계사'로 지정된 해외 실록·기밀 사건 다큐 타겟 채널.</div>
+      <div class="sub-head">🔍 채널 특징 &amp; 오르제이님 운영 전략</div>
+      <ul class="feat-list">
+        <li>5위 소재([30년 잠적 FBI 지명수배자] 480만 뷰) 투입 타겟 채널로 '24. 언더커버'와 함께 지정.</li>
+        <li>동명 역사 채널이 많아 공개 URL 미확정.</li>
+      </ul>
+      <div class="ev-box"><b>팩트체크 근거:</b> 내부 배정표('26. 세계사') 표기 확인 / 공개 URL 미노출</div>
+    </article>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    실측 기준일: 2026-11-23 · 공개 공유용 정리 페이지 (로그인 없이 누구나 열람 가능)
+  </div>
+</footer>
+
+<div class="toast" id="toast">주소가 복사되었습니다!</div>
+
+<script>
+let curStatus = 'all';
+function setFilter(st, btn) {
+  curStatus = st;
+  document.querySelectorAll('.toolbar .btn[onclick]').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  applyFilter();
+}
+function applyFilter() {
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  document.querySelectorAll('.ch-quick, .ch-row, .ch-card').forEach(el => {
+    let ok = true;
+    if (curStatus !== 'all' && el.dataset.status !== curStatus) ok = false;
+    if (ok && q && !(el.dataset.search || '').toLowerCase().includes(q)) ok = false;
+    el.classList.toggle('hidden', !ok);
+  });
+}
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function copyUrl(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('주소 복사됨: ' + text)).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('주소 복사됨: ' + text);
+  } catch (e) {
+    showToast('복사에 실패했습니다. 링크를 길게 눌러 복사하세요.');
+  }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
